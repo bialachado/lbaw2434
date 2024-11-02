@@ -298,8 +298,7 @@ CREATE TABLE r_user_notification (
 
 -- Index for filtering questions by tags
 CREATE INDEX idx_questiontag_tag_question_filter ON r_question_tag USING btree (tag_acronym);
--- útil para queries que precisam de filtrar ou juntar questions baseadas em multiplas tags
-CREATE INDEX idx_question_multi_tags ON QuestionTag(question_id, tag_id);
+
 
 -------- Indexes for accessing user-specific data quickly
 -- gets the questions of a certain user
@@ -308,9 +307,8 @@ CREATE INDEX idx_userquestion_user_question ON r_user_question USING hash (user_
 CREATE INDEX idx_useranswer_user_answer ON r_user_answer USING hash (user_id);
 -- gets the notifications of a certain user, not clustered since the notifications table ould be updated frequently
 CREATE INDEX idx_usernotification_user_notification ON r_user_notification USING btree (user_id);
-CREATE INDEX idx_usercontent_mod ON Question(user_id);
-CREATE INDEX idx_useranswers_mod ON Answer(user_id);
-CREATE INDEX idx_user_activity ON User(activity_count);
+CREATE INDEX idx_r_user_question_user ON r_user_question(user_id);
+CREATE INDEX idx_r_user_answer_user ON r_user_answer(user_id);
 
 
 -------- Indexes for date-based access to improve retrieval of newly created or updated content
@@ -330,21 +328,15 @@ CREATE INDEX idx_fts_questions ON Question USING GIN (to_tsvector('english', con
 CREATE INDEX idx_fts_answers ON Answer USING GIN (to_tsvector('english', content));
 
 
--------- Indexes for popularity and activity metrics to support features like trending and analytics
-CREATE INDEX idx_post_popularity ON Question(vote_count);  // Assuming vote_count is a maintained column
-CREATE INDEX idx_questions_popularity ON Question(vote_count, created_date);
-
-
 ----- Additional utility indexes for moderation and administrative functionalities
 CREATE INDEX idx_tag_usage ON R_Question_Tag(tag_id);
-CREATE INDEX idx_notifications_type ON Notification(notification_type);
 
 
--- This index speeds up queries that retrieve questions posted by a specific user ( por exemplo util quando queremos dar display a todas as perguntas do user)
-CREATE INDEX idx_user_content_mod ON Question(user_id);
+-- Índice para facilitar a contagem de votos em questões
+CREATE INDEX idx_question_vote_count ON r_question_vote (question_id);
 
--- This index speeds up queries that retrieve questions posted by a specific user ( por exemplo util quando queremos dar display a todas as answers do user)
-CREATE INDEX idx_user_answers_mod ON Answer(user_id);
+-- Índice para facilitar a contagem de votos em respostas
+CREATE INDEX idx_answer_vote_count ON r_answer_vote (answer_id);
 
 
 
@@ -381,15 +373,6 @@ FOR EACH ROW
 EXECUTE PROCEDURE question_title_search_update();
 CREATE INDEX idx_question_title_tsvector ON question USING GIN (title_tsvectors);
 
--- Improves the efficiency of user search by username
--- index para procurar users pelo user name
-ALTER TABLE "user" ADD COLUMN username_tsvectors TSVECTOR;
-CREATE FUNCTION user_username_search_update() RETURNS TRIGGER AS $$
-BEGIN
-    NEW.username_tsvectors = to_tsvector('english', NEW.user_name);
-    RETURN NEW;
-END $$ LANGUAGE plpgsql;
-CREATE INDEX idx_user_username_tsvector ON "user" USING GIN (username_tsvectors);
 
 
 
@@ -397,30 +380,74 @@ CREATE INDEX idx_user_username_tsvector ON "user" USING GIN (username_tsvectors)
 
 -- Triggers 
 
-CREATE TRIGGER user_username_search_update
-BEFORE INSERT OR UPDATE ON "user"
-FOR EACH ROW
-EXECUTE PROCEDURE user_username_search_update();
+-- Melhora a eficiência da pesquisa de utilizadores pelo nome de utilizador
 
-CREATE INDEX idx_user_username_tsvector ON "user" USING GIN (username_tsvectors);
-
-
-CREATE TRIGGER VerifyAnswer
-AFTER UPDATE ON Answer
-FOR EACH ROW
-WHEN (NEW.verified_by IS NOT NULL)
+-- Adiciona a coluna `username_tsvectors` se não existir
+DO $$
 BEGIN
-UPDATE Answer SET verified = TRUE WHERE answer_id = NEW.answer_id;
+    IF NOT EXISTS (
+        SELECT 1 
+        FROM information_schema.columns 
+        WHERE table_name='user' AND column_name='username_tsvectors'
+    ) THEN
+        ALTER TABLE "user" ADD COLUMN username_tsvectors TSVECTOR;
+    END IF;
+END $$;
+
+-- Cria a função `user_username_search_update`
+CREATE OR REPLACE FUNCTION user_username_search_update() RETURNS TRIGGER AS $$
+BEGIN
+    NEW.username_tsvectors := to_tsvector('english', NEW.user_name);
+    RETURN NEW;
+END $$ LANGUAGE plpgsql;
+
+-- Cria o índice `idx_user_username_tsvector`
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 
+        FROM pg_class 
+        WHERE relname = 'idx_user_username_tsvector'
+    ) THEN
+        CREATE INDEX idx_user_username_tsvector ON "user" USING GIN (username_tsvectors);
+    END IF;
+END $$;
+
+-- Cria o trigger `user_username_search_update`
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 
+        FROM pg_trigger 
+        WHERE tgname = 'user_username_search_update'
+    ) THEN
+        CREATE TRIGGER user_username_search_update
+        BEFORE INSERT OR UPDATE ON "user"
+        FOR EACH ROW
+        EXECUTE FUNCTION user_username_search_update();
+    END IF;
+END $$;
+
+
+
+-- Função para ocultar uma pergunta automaticamente quando é reportada várias vezes
+CREATE OR REPLACE FUNCTION fn_auto_hide_post() RETURNS TRIGGER AS $$
+BEGIN
+    -- Define a pergunta como invisível se o número de reports for igual ou maior que 7
+    UPDATE question
+    SET visible = FALSE
+    WHERE question_id = NEW.question_id 
+    AND (SELECT COUNT(*) FROM report WHERE question_id = NEW.question_id) >= 7;
+
+    RETURN NEW;
 END;
+$$ LANGUAGE plpgsql;
 
-
+-- Trigger que chama a função fn_auto_hide_post após a inserção de um report
 CREATE TRIGGER AutoHidePost
-AFTER INSERT ON Report
+AFTER INSERT ON report
 FOR EACH ROW
-BEGIN
-UPDATE Question SET visible = FALSE WHERE question_id = NEW.question_id AND 
-(SELECT COUNT(*) FROM Report WHERE question_id = NEW.question_id) >= 7;
-END;
+EXECUTE FUNCTION fn_auto_hide_post();
 
 
 -- creates a notification when a new answer is added to a question, notifying the question's author
@@ -527,19 +554,16 @@ EXECUTE FUNCTION fn_notify_question_reported();
 
 CREATE OR REPLACE FUNCTION fn_verify_answer() RETURNS TRIGGER AS $$
 BEGIN
-    -- Check if verified_by is set and the answer is not already marked as verified
-    IF NEW.verified_by IS NOT NULL AND NEW.verified = FALSE THEN
-        -- Update the answer to set it as verified
-        NEW.verified := TRUE; -- Set verified directly in the NEW record to avoid an infinite loop
-        RETURN NEW;
+    IF NEW.verified_by IS NOT NULL THEN
+        UPDATE answer SET verified = TRUE WHERE answer_id = NEW.answer_id;
     END IF;
-    RETURN NULL; -- Do nothing if conditions are not met
-END;
-$$ LANGUAGE plpgsql;
+    RETURN NEW;
+END $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER trg_verify_answer
-BEFORE UPDATE ON answer
+AFTER UPDATE ON answer
 FOR EACH ROW
+WHEN (NEW.verified = TRUE)
 EXECUTE FUNCTION fn_verify_answer();
 
 
