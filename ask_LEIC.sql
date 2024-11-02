@@ -292,6 +292,7 @@ CREATE TABLE r_user_notification (
 );
 
 
+-- test this e falta tmb adiciona lo ao git lab
 ----------------------
 -- PERFORMANCE INDEXES
 ----------------------
@@ -325,7 +326,7 @@ ALTER TABLE question ADD COLUMN tag_tsvectors TSVECTOR;
 
 CREATE FUNCTION questions_tag_search_update() RETURNS TRIGGER AS $$
 BEGIN
-    NEW.tsvectors = to_tsvector('portuguese', NEW.title || ' ' || NEW.body);
+    NEW.tsvectors = to_tsvector('english', NEW.title);
     RETURN NEW;
 END $$ LANGUAGE plpgsql;
 
@@ -336,14 +337,13 @@ EXECUTE PROCEDURE questions_tag_search_update();
 
 CREATE INDEX idx_questions_tsvector ON question USING GIN (tag_tsvectors);
 
--- test this e falta tmb adiciona lo ao git lab
 
 -- index para procurar por titles das questions
 ALTER TABLE question ADD COLUMN title_tsvectors TSVECTOR;
 
 CREATE FUNCTION question_title_search_update() RETURNS TRIGGER AS $$
 BEGIN
-    NEW.title_tsvectors = to_tsvector('portuguese', NEW.title);
+    NEW.title_tsvectors = to_tsvector('english', NEW.title);
     RETURN NEW;
 END $$ LANGUAGE plpgsql;
 
@@ -353,4 +353,20 @@ FOR EACH ROW
 EXECUTE PROCEDURE question_title_search_update();
 
 CREATE INDEX idx_question_title_tsvector ON question USING GIN (title_tsvectors);
+
+-- index para procurar users pelo user name
+ALTER TABLE "user" ADD COLUMN username_tsvectors TSVECTOR;
+
+CREATE FUNCTION user_username_search_update() RETURNS TRIGGER AS $$
+BEGIN
+    NEW.username_tsvectors = to_tsvector('english', NEW.user_name);
+    RETURN NEW;
+END $$ LANGUAGE plpgsql;
+
+CREATE TRIGGER user_username_search_update
+BEFORE INSERT OR UPDATE ON "user"
+FOR EACH ROW
+EXECUTE PROCEDURE user_username_search_update();
+
+CREATE INDEX idx_user_username_tsvector ON "user" USING GIN (username_tsvectors);
 
