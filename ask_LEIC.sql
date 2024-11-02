@@ -76,7 +76,7 @@ CREATE TABLE question (
     title TEXT NOT NULL CHECK(LENGTH(title) <= 150),
     content TEXT NOT NULL CHECK(LENGTH(content) <= 1500),
     created_date TIMESTAMP NOT NULL,
-    edited_date TIMESTAMP CHECK (edited_date IS NULL OR created_date < edited_date)
+    edited_date TIMESTAMP CHECK (edited_date IS NULL OR created_date < edited_date),
     verified BOOLEAN NOT NULL DEFAULT FALSE
 );
 
@@ -256,7 +256,6 @@ CREATE TABLE r_question_tag (
     --PRIMARY KEY (question_id, tag_id),
     FOREIGN KEY (question_id) REFERENCES question(question_id),
     FOREIGN KEY (tag_id) REFERENCES tag(tag_id)
-    FOREIGN KEY (tag_acronym) REFERENCES tag(acronym)
 );
 
 CREATE TABLE r_question_vote (
