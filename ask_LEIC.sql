@@ -109,7 +109,7 @@ CREATE TABLE answer (
 
 CREATE TABLE vote (
     vote_id SERIAL PRIMARY KEY NOT NULL,
-    vote_type BOOLEAN NOT NULL CHECK(vote_type IN (TRUE, FALSE))
+    vote_type BOOLEAN NOT NULL
 );
 
 
@@ -296,30 +296,62 @@ CREATE TABLE r_user_notification (
 -- PERFORMANCE INDEXES
 ----------------------
 
--- tag filtering
+-- Index for filtering questions by tags
 CREATE INDEX idx_questiontag_tag_question_filter ON r_question_tag USING btree (tag_acronym);
+-- útil para queries que precisam de filtrar ou juntar questions baseadas em multiplas tags
+CREATE INDEX idx_question_multi_tags ON QuestionTag(question_id, tag_id);
 
---gets the questions of a certain user
+-------- Indexes for accessing user-specific data quickly
+-- gets the questions of a certain user
 CREATE INDEX idx_userquestion_user_question ON r_user_question USING hash (user_id);
-
 --gets the answers of a certain user
 CREATE INDEX idx_useranswer_user_answer ON r_user_answer USING hash (user_id);
-
 -- gets the notifications of a certain user, not clustered since the notifications table ould be updated frequently
 CREATE INDEX idx_usernotification_user_notification ON r_user_notification USING btree (user_id);
+CREATE INDEX idx_usercontent_mod ON Question(user_id);
+CREATE INDEX idx_useranswers_mod ON Answer(user_id);
+CREATE INDEX idx_user_activity ON User(activity_count);
 
--- gets the votes of a question, nao e clustered ja que vai mudar frequentemente
+
+-------- Indexes for date-based access to improve retrieval of newly created or updated content
+CREATE INDEX idx_question_creation ON Question(created_date);
+CREATE INDEX idx_answer_creation ON Answer(created_date);
+
+
+-------- Indexes to optimize the performance of voting functionality
+-- gets the votes of a question, não é clustered já que vai mudar frequentemente
 CREATE INDEX idx_questionvote_question_vote ON r_question_vote USING btree (question_id);
-
 -- gets the votes of an answer, not clustered since it will be updated frequently
 CREATE INDEX idx_answervote_answer_vote ON r_answer_vote USING btree (answer_id);
 
+
+-------- Full-text search capabilities to enhance content discoverability
+CREATE INDEX idx_fts_questions ON Question USING GIN (to_tsvector('english', content));
+CREATE INDEX idx_fts_answers ON Answer USING GIN (to_tsvector('english', content));
+
+
+-------- Indexes for popularity and activity metrics to support features like trending and analytics
+CREATE INDEX idx_post_popularity ON Question(vote_count);  // Assuming vote_count is a maintained column
+CREATE INDEX idx_questions_popularity ON Question(vote_count, created_date);
+
+
+----- Additional utility indexes for moderation and administrative functionalities
+CREATE INDEX idx_tag_usage ON R_Question_Tag(tag_id);
+CREATE INDEX idx_notifications_type ON Notification(notification_type);
+
+
+-- This index speeds up queries that retrieve questions posted by a specific user ( por exemplo util quando queremos dar display a todas as perguntas do user)
+CREATE INDEX idx_user_content_mod ON Question(user_id);
+
+-- This index speeds up queries that retrieve questions posted by a specific user ( por exemplo util quando queremos dar display a todas as answers do user)
+CREATE INDEX idx_user_answers_mod ON Answer(user_id);
 
 
 
 -----------------
 -- FULL TEXT SEARCH INDEXES
 -----------------
+-- Enhances the searchability of tags and titles within the questions
 -- index das tags mas sem ser em filtro, da search das questions that have a certain tag (looks with the id)
 ALTER TABLE question ADD COLUMN tag_tsvectors TSVECTOR;
 
@@ -333,34 +365,37 @@ CREATE TRIGGER questions_tag_search_update
 BEFORE INSERT OR UPDATE ON question
 FOR EACH ROW
 EXECUTE PROCEDURE questions_tag_search_update();
-
 CREATE INDEX idx_questions_tsvector ON question USING GIN (tag_tsvectors);
 
 
 -- index para procurar por titles das questions
 ALTER TABLE question ADD COLUMN title_tsvectors TSVECTOR;
-
 CREATE FUNCTION question_title_search_update() RETURNS TRIGGER AS $$
 BEGIN
-    NEW.title_tsvectors = to_tsvector('english', NEW.title);
+    NEW.title_tsvectors = to_tsvector('english', coalesce(NEW.title, ''));
     RETURN NEW;
 END $$ LANGUAGE plpgsql;
-
 CREATE TRIGGER question_title_search_update
 BEFORE INSERT OR UPDATE ON question
 FOR EACH ROW
 EXECUTE PROCEDURE question_title_search_update();
-
 CREATE INDEX idx_question_title_tsvector ON question USING GIN (title_tsvectors);
 
+-- Improves the efficiency of user search by username
 -- index para procurar users pelo user name
 ALTER TABLE "user" ADD COLUMN username_tsvectors TSVECTOR;
-
 CREATE FUNCTION user_username_search_update() RETURNS TRIGGER AS $$
 BEGIN
     NEW.username_tsvectors = to_tsvector('english', NEW.user_name);
     RETURN NEW;
 END $$ LANGUAGE plpgsql;
+CREATE INDEX idx_user_username_tsvector ON "user" USING GIN (username_tsvectors);
+
+
+
+
+
+-- Triggers 
 
 CREATE TRIGGER user_username_search_update
 BEFORE INSERT OR UPDATE ON "user"
@@ -369,3 +404,204 @@ EXECUTE PROCEDURE user_username_search_update();
 
 CREATE INDEX idx_user_username_tsvector ON "user" USING GIN (username_tsvectors);
 
+
+CREATE TRIGGER VerifyAnswer
+AFTER UPDATE ON Answer
+FOR EACH ROW
+WHEN (NEW.verified_by IS NOT NULL)
+BEGIN
+UPDATE Answer SET verified = TRUE WHERE answer_id = NEW.answer_id;
+END;
+
+
+CREATE TRIGGER AutoHidePost
+AFTER INSERT ON Report
+FOR EACH ROW
+BEGIN
+UPDATE Question SET visible = FALSE WHERE question_id = NEW.question_id AND 
+(SELECT COUNT(*) FROM Report WHERE question_id = NEW.question_id) >= 7;
+END;
+
+
+-- creates a notification when a new answer is added to a question, notifying the question's author
+CREATE OR REPLACE FUNCTION fn_notify_new_answer() RETURNS TRIGGER AS $$
+BEGIN
+    INSERT INTO notifications (user_id, message, date)
+    VALUES ((SELECT user_id FROM question WHERE question_id = NEW.question_id), 
+            'A new answer has been posted to your question!', CURRENT_TIMESTAMP);
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_notify_new_answer
+AFTER INSERT ON answer
+FOR EACH ROW
+EXECUTE FUNCTION fn_notify_new_answer();
+
+
+
+-- Creates a notification when a new vote is added to a question
+CREATE OR REPLACE FUNCTION fn_notify_new_vote() RETURNS TRIGGER AS $$
+BEGIN
+    INSERT INTO notifications (user_id, message, date)
+    VALUES (
+        (SELECT user_id FROM question WHERE question_id = NEW.question_id), 
+        'Your question has received a new vote!', 
+        CURRENT_TIMESTAMP
+    );
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_notify_new_vote
+AFTER INSERT ON r_question_vote
+FOR EACH ROW
+EXECUTE FUNCTION fn_notify_new_vote();
+
+
+-- Creates a notification when a new answer is added as a reply to another answer
+CREATE OR REPLACE FUNCTION fn_notify_new_reply() RETURNS TRIGGER AS $$
+BEGIN
+    INSERT INTO notifications (user_id, message, date)
+    VALUES (
+        (SELECT user_id FROM answer WHERE answer_id = NEW.answer_reply_id), 
+        'Your answer has received a new reply!', 
+        CURRENT_TIMESTAMP
+    );
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_notify_new_reply
+AFTER INSERT ON r_answer_answer
+FOR EACH ROW
+EXECUTE FUNCTION fn_notify_new_reply();
+
+
+-- Creates a notification when a new vote is added to an answer
+CREATE OR REPLACE FUNCTION fn_notify_new_vote_on_answer() RETURNS TRIGGER AS $$
+BEGIN
+    INSERT INTO notifications (user_id, message, date)
+    VALUES (
+        (SELECT user_id FROM answer WHERE answer_id = NEW.answer_id), 
+        'Your answer has received a new vote!', 
+        CURRENT_TIMESTAMP
+    );
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_notify_new_vote_on_answer
+AFTER INSERT ON r_answer_vote
+FOR EACH ROW
+EXECUTE FUNCTION fn_notify_new_vote_on_answer();
+
+
+
+CREATE OR REPLACE FUNCTION fn_notify_question_reported() RETURNS TRIGGER AS $$
+DECLARE
+    admin_or_mod INTEGER;
+BEGIN
+    -- Notify all admins
+    FOR admin_or_mod IN SELECT admin_id AS user_id FROM admin LOOP
+        INSERT INTO notifications (user_id, message, date)
+        VALUES (admin_or_mod, 'A question has been reported and needs review.', CURRENT_TIMESTAMP);
+    END LOOP;
+
+    -- Notify all moderators
+    FOR admin_or_mod IN SELECT moderator_id AS user_id FROM moderator LOOP
+        INSERT INTO notifications (user_id, message, date)
+        VALUES (admin_or_mod, 'A question has been reported and needs review.', CURRENT_TIMESTAMP);
+    END LOOP;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_notify_question_reported
+AFTER INSERT ON question_report
+FOR EACH ROW
+EXECUTE FUNCTION fn_notify_question_reported();
+
+
+
+CREATE OR REPLACE FUNCTION fn_verify_answer() RETURNS TRIGGER AS $$
+BEGIN
+    -- Check if verified_by is set and the answer is not already marked as verified
+    IF NEW.verified_by IS NOT NULL AND NEW.verified = FALSE THEN
+        -- Update the answer to set it as verified
+        NEW.verified := TRUE; -- Set verified directly in the NEW record to avoid an infinite loop
+        RETURN NEW;
+    END IF;
+    RETURN NULL; -- Do nothing if conditions are not met
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_verify_answer
+BEFORE UPDATE ON answer
+FOR EACH ROW
+EXECUTE FUNCTION fn_verify_answer();
+
+
+-- Creates a notification when an answer is verified
+CREATE OR REPLACE FUNCTION fn_notify_answer_verified() RETURNS TRIGGER AS $$
+BEGIN
+    -- Check if the answer is being set to verified
+    IF NEW.verified = TRUE AND OLD.verified = FALSE THEN
+        INSERT INTO notifications (user_id, message, date)
+        VALUES (
+            NEW.user_id, -- Assuming there is a user_id field in the answer table directly
+            'Your answer has been verified!', 
+            CURRENT_TIMESTAMP
+        );
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_notify_answer_verified
+AFTER UPDATE ON answer
+FOR EACH ROW
+EXECUTE FUNCTION fn_notify_answer_verified();
+
+
+-- So pode reportar um post uma vez 
+CREATE OR REPLACE FUNCTION enforce_one_report_per_user() RETURNS TRIGGER AS $$
+DECLARE
+    count INT;
+BEGIN
+    -- Verificar se já existe um report para esta combinação de user_id e question_id ou answer_id
+    SELECT COUNT(*) INTO count FROM report
+    WHERE user_id = NEW.user_id AND (question_id = NEW.question_id OR answer_id = NEW.answer_id);
+    
+    IF count > 0 THEN
+        RAISE EXCEPTION 'You can only report once per question or answer.';
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER check_user_report_before_insert
+BEFORE INSERT ON report
+FOR EACH ROW
+EXECUTE FUNCTION enforce_one_report_per_user();
+
+
+
+-- restrição para nao poder editar answers se forem verificadas
+CREATE OR REPLACE FUNCTION enforce_edit_unverified_answer() RETURNS TRIGGER AS $$
+BEGIN
+    -- Verifica se a resposta já foi verificada
+    IF OLD.verified THEN
+        RAISE EXCEPTION 'You cannot edit a verified answer.';
+    END IF;
+    
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER check_answer_edit_before_update
+BEFORE UPDATE ON answer
+FOR EACH ROW
+EXECUTE FUNCTION enforce_edit_unverified_answer();
