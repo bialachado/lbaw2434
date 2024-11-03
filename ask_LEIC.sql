@@ -53,10 +53,13 @@ CREATE TABLE "user" (
 
 CREATE TABLE admin (
     admin_id SERIAL PRIMARY KEY NOT NULL
+    FOREIGN KEY (admin_id) REFERENCES "user"(user_id)
 );
 
 CREATE TABLE moderator (
     moderator_id SERIAL PRIMARY KEY NOT NULL
+    FOREIGN KEY (user_id) REFERENCES "user"(user_id)
+
 );
 
 CREATE TABLE authenticated_user (
@@ -77,7 +80,6 @@ CREATE TABLE question (
     content TEXT NOT NULL CHECK(LENGTH(content) <= 1500),
     created_date TIMESTAMP NOT NULL,
     edited_date TIMESTAMP CHECK (edited_date IS NULL OR created_date < edited_date),
-    verified BOOLEAN NOT NULL DEFAULT FALSE
 );
 
 CREATE TABLE tag (
