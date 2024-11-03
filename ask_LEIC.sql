@@ -293,7 +293,24 @@ CREATE TABLE r_user_notification (
 );
 
 
--- test this e falta tmb adiciona lo ao git lab
+
+----------------------
+-- Types
+----------------------
+-- Tipo ENUM para tipos de notificação de perguntas
+CREATE TYPE question_notification_types AS ENUM ('Voted_up', 'Voted_down', 'Reply');
+
+-- Tipo ENUM para tipos de notificação de respostas
+CREATE TYPE answer_notification_types AS ENUM ('Voted_up', 'Voted_down', 'Reply', 'Verified');
+
+-- Tipo ENUM para tipos de votos
+CREATE TYPE vote_types AS ENUM ('upvote', 'downvote');
+
+-- Tipo ENUM para tipos de reports
+CREATE TYPE report_types AS ENUM ('answer_report', 'question_report');
+
+
+
 ----------------------
 -- PERFORMANCE INDEXES
 ----------------------
