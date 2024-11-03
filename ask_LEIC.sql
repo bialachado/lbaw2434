@@ -38,6 +38,13 @@ DROP TABLE IF EXISTS r_answer_vote; -- R29
 DROP TABLE IF EXISTS r_answer_answer; -- R30
 DROP TABLE IF EXISTS r_user_notification; -- R31
 
+
+DROP TYPE IF EXISTS question_notification_types;
+DROP TYPE IF EXISTS answer_notification_types;
+DROP TYPE IF EXISTS vote_types ;
+DROP TYPE IF EXISTS report_types;
+
+
 ----------------------
 -- TABLE CREATION
 ----------------------
@@ -98,6 +105,7 @@ CREATE TABLE badge (
 CREATE TABLE report (
     report_id SERIAL PRIMARY KEY NOT NULL,
     motive TEXT NOT NULL CHECK(LENGTH(motive) <= 500),
+    report_type report_types NOT NULL,
     date TIMESTAMP NOT NULL
 );
 
@@ -137,6 +145,7 @@ CREATE TABLE replied_answer (
     FOREIGN KEY (user_id) REFERENCES "user"(user_id),
     FOREIGN KEY (answer_id) REFERENCES answer(answer_id)
 );
+
 CREATE TABLE badge_notification (
     notification_id INTEGER,
     badge_id INTEGER,
@@ -149,14 +158,16 @@ CREATE TABLE badge_notification (
 CREATE TABLE question_notification (
     notification_id INTEGER,
     question_id INTEGER,
+    notification_type question_notification_types NOT NULL,
     PRIMARY KEY (notification_id, question_id),
     FOREIGN KEY (notification_id) REFERENCES notification(notification_id),
-    FOREIGN KEY (question_id) REFERENCES question(question_id)
+    FOREIGN KEY (question_id) REFERENCES question(question_id)  
 );
 
 CREATE TABLE answer_notification (
     notification_id INTEGER,
     answer_id INTEGER,
+    notification_type answer_notification_types NOT NULL,
     PRIMARY KEY (notification_id, answer_id),
     FOREIGN KEY (notification_id) REFERENCES notification(notification_id),
     FOREIGN KEY (answer_id) REFERENCES answer(answer_id)
