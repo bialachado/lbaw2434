@@ -242,11 +242,6 @@ VALUES
 ('Queixa sobre assédio.', 'answer_report', '2024-01-21 16:00:00', 7),
 ('Erro factual na resposta.', 'answer_report', '2024-01-22 09:00:00', 8);
 
---INSERT INTO askLeic.vote (vote_type)
---VALUES
---TRUE, FALSE;
---('upvote'),
---('downvote');
 
 INSERT INTO askLeic.vote (vote_type, user_id) VALUES
 (TRUE, 1),   -- Example: User with ID 1 liked a post
@@ -255,15 +250,6 @@ INSERT INTO askLeic.vote (vote_type, user_id) VALUES
 (FALSE, 1),  -- Example: User with ID 1 disliked a different post
 (TRUE, 4);   -- Example: User with ID 4 liked a post
 
-/*
-INSERT INTO askLeic.notification (date, message)
-VALUES 
-(NOW() - INTERVAL '1 day', 'Recebeste um novo badge!'),
-(NOW() - INTERVAL '2 days', 'Novo comentário na tua pergunta.'),
-(NOW() - INTERVAL '3 days', 'Novo comentário na tua resposta.'),
-(NOW() - INTERVAL '4 days', 'Foste mencionado numa resposta.'),
-(NOW() - INTERVAL '5 days', 'Um novo badge foi adicionado à tua conta.');
-*/
 
 INSERT INTO askLeic.notification (date)
 VALUES 
