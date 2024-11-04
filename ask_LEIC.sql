@@ -77,25 +77,25 @@ CREATE TABLE "user" ( -- R01
 
 CREATE TABLE admin ( -- R02
     admin_id INTEGER PRIMARY KEY NOT NULL,
-    FOREIGN KEY (admin_id) REFERENCES "user"(user_id)
+    FOREIGN KEY (admin_id) REFERENCES askLeic."user"(user_id)
 );
 
 
 CREATE TABLE moderator ( -- R03
     moderator_id INTEGER PRIMARY KEY NOT NULL,
-    FOREIGN KEY (moderator_id) REFERENCES "user"(user_id)
+    FOREIGN KEY (moderator_id) REFERENCES askLeic."user"(user_id)
 );
 
 CREATE TABLE authenticated_user ( -- R04
     user_id INTEGER PRIMARY KEY NOT NULL,
-    FOREIGN KEY (user_id) REFERENCES "user"(user_id)
+    FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id)
 );
 
 CREATE TABLE verified_user ( -- R05
     user_id INTEGER PRIMARY KEY NOT NULL,
     degree TEXT NOT NULL,
     school TEXT NOT NULL,
-    FOREIGN KEY (user_id) REFERENCES "user"(user_id)
+    FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id)
 );
 
 CREATE TABLE question ( -- R06
@@ -105,7 +105,7 @@ CREATE TABLE question ( -- R06
     created_date TIMESTAMP NOT NULL CHECK (created_date <= CURRENT_DATE),
     edited_date TIMESTAMP CHECK (edited_date IS NULL OR created_date < edited_date),
     author_id INTEGER NOT NULL,
-    FOREIGN KEY (author_id) REFERENCES "user"(user_id)
+    FOREIGN KEY (author_id) REFERENCES askLeic."user"(user_id)
 );
 
 CREATE TABLE tag ( --R07
@@ -127,10 +127,10 @@ CREATE TABLE report ( -- R09
     report_type report_types NOT NULL, -- confirmar
     date TIMESTAMP NOT NULL,
     reporter_id INTEGER NOT NULL,
-    FOREIGN KEY (reporter_id) REFERENCES "user"(user_id)
+    FOREIGN KEY (reporter_id) REFERENCES askLeic."user"(user_id)
 );
 
-CREATE TABLE answer (
+CREATE TABLE answer ( --R10
     answer_id SERIAL PRIMARY KEY NOT NULL,
     content TEXT NOT NULL CHECK(LENGTH(content) <= 1500),
     created_date TIMESTAMP NOT NULL CHECK (created_date <= CURRENT_DATE),
@@ -142,7 +142,7 @@ CREATE TABLE vote ( -- R11
     vote_id SERIAL PRIMARY KEY NOT NULL,
     vote_type BOOLEAN NOT NULL,
     user_id INTEGER NOT NULL,
-    FOREIGN KEY (user_id) REFERENCES "user"(user_id)
+    FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id)
 );
 
 
@@ -156,8 +156,8 @@ CREATE TABLE badge_notification ( -- R13
     notification_id INTEGER NOT NULL,
     badge_id INTEGER NOT NULL,
     PRIMARY KEY (notification_id, badge_id),
-    FOREIGN KEY (notification_id) REFERENCES notification(notification_id),
-    FOREIGN KEY (badge_id) REFERENCES badge(badge_id)
+    FOREIGN KEY (notification_id) REFERENCES askLeic.notification(notification_id),
+    FOREIGN KEY (badge_id) REFERENCES askLeic.badge(badge_id)
 );
 
 CREATE TABLE question_notification ( -- R14
@@ -165,9 +165,9 @@ CREATE TABLE question_notification ( -- R14
     question_id INTEGER NOT NULL,
     vote_id INTEGER,
     PRIMARY KEY (notification_id, question_id),
-    FOREIGN KEY (notification_id) REFERENCES notification(notification_id),
-    FOREIGN KEY (question_id) REFERENCES question(question_id),
-    FOREIGN KEY (vote_id) REFERENCES vote(vote_id)
+    FOREIGN KEY (notification_id) REFERENCES askLeic.notification(notification_id),
+    FOREIGN KEY (question_id) REFERENCES askLeic.question(question_id),
+    FOREIGN KEY (vote_id) REFERENCES askLeic.vote(vote_id)
 );
 
 CREATE TABLE answer_notification ( -- R15
@@ -175,157 +175,168 @@ CREATE TABLE answer_notification ( -- R15
     answer_id INTEGER NOT NULL,
     vote_id INTEGER,
     PRIMARY KEY (notification_id, answer_id),
-    FOREIGN KEY (notification_id) REFERENCES notification(notification_id),
-    FOREIGN KEY (answer_id) REFERENCES answer(answer_id),
-    FOREIGN KEY (vote_id) REFERENCES vote(vote_id)
+    FOREIGN KEY (notification_id) REFERENCES askLeic.notification(notification_id),
+    FOREIGN KEY (answer_id) REFERENCES askLeic.answer(answer_id),
+    FOREIGN KEY (vote_id) REFERENCES askLeic.vote(vote_id)
 );
 
 CREATE TABLE awarded_badges ( -- R16
     user_id INTEGER NOT NULL,
     badge_id INTEGER NOT NULL,
     PRIMARY KEY (user_id, badge_id),
-    FOREIGN KEY (user_id) REFERENCES "user"(user_id),
-    FOREIGN KEY (badge_id) REFERENCES badge(badge_id)
+    FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id),
+    FOREIGN KEY (badge_id) REFERENCES askLeic.badge(badge_id)
 );
 
 CREATE TABLE answer_to_question ( -- R17
     answer_id INTEGER NOT NULL,
     question_id INTEGER NOT NULL,
     PRIMARY KEY (answer_id, question_id),
-    FOREIGN KEY (answer_id) REFERENCES answer(answer_id),
-    FOREIGN KEY (question_id) REFERENCES question(question_id)
+    FOREIGN KEY (answer_id) REFERENCES askLeic.answer(answer_id),
+    FOREIGN KEY (question_id) REFERENCES askLeic.question(question_id)
 );
 
 CREATE TABLE answer_to_answer ( -- R18
     answer_reply INTEGER NOT NULL,
     answer INTEGER NOT NULL,
     PRIMARY KEY (answer_reply, answer),
-    FOREIGN KEY (answer_reply) REFERENCES answer(answer_id),
-    FOREIGN KEY (answer) REFERENCES answer(answer_id)
+    FOREIGN KEY (answer_reply) REFERENCES askLeic.answer(answer_id),
+    FOREIGN KEY (answer) REFERENCES askLeic.answer(answer_id)
 );
 
 CREATE TABLE user_verifies_answer ( -- R19
     answer_id INTEGER NOT NULL,
     user_id INTEGER NOT NULL,
     PRIMARY KEY (answer_id, user_id),
-    FOREIGN KEY (answer_id) REFERENCES answer(answer_id),
-    FOREIGN KEY (user_id) REFERENCES "user"(user_id)
+    FOREIGN KEY (answer_id) REFERENCES askLeic.answer(answer_id),
+    FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id)
 );
 
 CREATE TABLE user_posts_answer ( -- R20
     answer_id INTEGER NOT NULL,
     user_id INTEGER NOT NULL,
     PRIMARY KEY (answer_id, user_id),
-    FOREIGN KEY (answer_id) REFERENCES answer(answer_id),
-    FOREIGN KEY (user_id) REFERENCES "user"(user_id)
+    FOREIGN KEY (answer_id) REFERENCES askLeic.answer(answer_id),
+    FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id)
 );
 
 CREATE TABLE question_reports ( -- R21
     report_id INTEGER NOT NULL,
     question_id INTEGER NOT NULL,
     PRIMARY KEY (report_id, question_id),
-    FOREIGN KEY (report_id) REFERENCES report(report_id),
-    FOREIGN KEY (question_id) REFERENCES question(question_id)
+    FOREIGN KEY (report_id) REFERENCES askLeic.report(report_id),
+    FOREIGN KEY (question_id) REFERENCES askLeic.question(question_id)
 );
 
 CREATE TABLE answer_reports ( -- R22
     report_id INTEGER NOT NULL,
     answer_id INTEGER NOT NULL,
     PRIMARY KEY (report_id, answer_id),
-    FOREIGN KEY (report_id) REFERENCES report(report_id),
-    FOREIGN KEY (answer_id) REFERENCES answer(answer_id)
+    FOREIGN KEY (report_id) REFERENCES askLeic.report(report_id),
+    FOREIGN KEY (answer_id) REFERENCES askLeic.answer(answer_id)
 );
 
 CREATE TABLE question_has_tag ( -- R23
     question_id INTEGER NOT NULL,
     tag_id INTEGER NOT NULL,
     PRIMARY KEY (question_id, tag_id),
-    FOREIGN KEY (question_id) REFERENCES question(question_id),
-    FOREIGN KEY (tag_id) REFERENCES tag(tag_id)
+    FOREIGN KEY (question_id) REFERENCES askLeic.question(question_id),
+    FOREIGN KEY (tag_id) REFERENCES askLeic.tag(tag_id)
 );
 
 CREATE TABLE vote_on_question ( -- R24
     vote_id INTEGER NOT NULL,
     question_id INTEGER NOT NULL,
     PRIMARY KEY (vote_id, question_id),
-    FOREIGN KEY (vote_id) REFERENCES vote(vote_id),
-    FOREIGN KEY (question_id) REFERENCES question(question_id)
+    FOREIGN KEY (vote_id) REFERENCES askLeic.vote(vote_id),
+    FOREIGN KEY (question_id) REFERENCES askLeic.question(question_id)
 );
 
 CREATE TABLE vote_on_answer ( -- R25
     vote_id INTEGER NOT NULL,
     answer_id INTEGER NOT NULL,
     PRIMARY KEY (vote_id, answer_id),
-    FOREIGN KEY (vote_id) REFERENCES vote(vote_id),
-    FOREIGN KEY (answer_id) REFERENCES answer(answer_id)
+    FOREIGN KEY (vote_id) REFERENCES askLeic.vote(vote_id),
+    FOREIGN KEY (answer_id) REFERENCES askLeic.answer(answer_id)
 );
 
 CREATE TABLE user_has_notification ( -- R26
     notification_id INTEGER NOT NULL,
     user_id INTEGER NOT NULL,
     PRIMARY KEY (notification_id, user_id),
-    FOREIGN KEY (notification_id) REFERENCES notification(notification_id),
-    FOREIGN KEY (user_id) REFERENCES "user"(user_id)
+    FOREIGN KEY (notification_id) REFERENCES askLeic.notification(notification_id),
+    FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id)
 );
 
 
 
 
 
-----------------------
--- PERFORMANCE INDEXES
-----------------------
+----------------------------------
+-- INDICES
+----------------------------------
+
+---------------------------
+-- PERFORMANCE INDICES
+
 
 -- Index for filtering questions by tags
-CREATE INDEX idx_questiontag_tag_question_filter ON question_has_tag USING btree (tag_id);
--------- Indexes for date-based access to improve retrieval of newly created or updated content
-CREATE INDEX idx_question_creation ON question(created_date);
-CREATE INDEX idx_answer_creation ON answer(created_date);
--- Índice para facilitar a contagem de votos em questões
-CREATE INDEX idx_question_vote ON vote_on_question USING btree (question_id);
--- Índice para facilitar a contagem de votos em respostas
-CREATE INDEX idx_answer_vote ON vote_on_answer USING btree (answer_id);
--------- Full-text search capabilities to enhance content discoverability
-CREATE INDEX idx_fts_questions ON question USING GIN (to_tsvector('english', content));
-CREATE INDEX idx_fts_answers ON answer USING GIN (to_tsvector('english', content));
------ Additional utility indexes for moderation and administrative functionalities
-CREATE INDEX idx_tag_usage ON question_has_tag(tag_id);
--------- Indexes for accessing user-specific data quickly
--- gets the questions of a certain user
-CREATE INDEX idx_user_posts_question ON question USING hash (author_id);
---gets the answers of a certain user
-CREATE INDEX idx_user_posts_answer ON user_posts_answer USING hash (user_id);
--- gets the notifications of a certain user, not clustered since the notifications table ould be updated frequently
-CREATE INDEX idx_user_notification_user ON user_has_notification USING btree (user_id);
+CREATE INDEX idx_questiontag_tag_question_filter ON askLeic.question_has_tag USING hash (tag_id); -- later may be change to btree
+
+-------- Indices for date-based access to improve retrieval of newly created or updated content
+CREATE INDEX idx_question_creation ON askLeic.question USING btree (created_date);
+CREATE INDEX idx_answer_creation ON askLeic.answer USING btree (created_date);
+
+--Index to facilitate vote counting in questions
+CREATE INDEX idx_question_vote ON askLeic.vote_on_question USING hash (question_id);-- later may be change to btree
+
+-- Index to facilitate vote counting in answers
+CREATE INDEX idx_answer_vote ON askLeic.vote_on_answer USING hash (answer_id);-- later may be change to btree
+
+
+----- Additional utility index for moderation and administrative functionalities
+CREATE INDEX idx_tag_usage ON askLeic.question_has_tag USING btree (tag_id);
+
+----- Indices for accessing user-specific data quickly:
+-- get the questions of a certain user
+CREATE INDEX idx_user_posts_question ON askLeic.question USING hash (author_id);
+--get the answers of a certain user
+CREATE INDEX idx_user_posts_answer ON askLeic.user_posts_answer USING hash (user_id);
+-- get the notifications of a certain user, not clustered since the notifications table should be updated frequently
+CREATE INDEX idx_user_notification_user ON askLeic.user_has_notification USING btree (user_id);
 
 
 
 
+---------------------------
+-- FULL TEXT SEARCH INDICES
 
 
+-- Full-text search capabilities to enhance content discoverability
+CREATE INDEX idx_fts_questions ON askLeic.question USING GIN (to_tsvector('english', content));
+CREATE INDEX idx_fts_answers ON askLeic.answer USING GIN (to_tsvector('english', content));
 
------------------
--- FULL TEXT SEARCH INDEXES
------------------
 -- Enhances the searchability of tags and titles within the questions
--- index das tags mas sem ser em filtro, da search das questions that have a certain tag (looks with the id)
-ALTER TABLE question ADD COLUMN tag_tsvectors TSVECTOR;
+-- tag index w/o filter of question search that possess specific tags(looks with the id)
 
-CREATE FUNCTION questions_tag_search_update() RETURNS TRIGGER AS $$
+ALTER TABLE askLeic.question ADD COLUMN tag_tsvectors TSVECTOR; --add the tsvector column for tags and titles in the question table
+
+CREATE FUNCTION questions_tag_search_update() RETURNS TRIGGER AS $$ --populate ts vector
 BEGIN
-    NEW.tsvectors = to_tsvector('english', NEW.title);
+    NEW.tag_tsvectors = to_tsvector('english', NEW.title);
     RETURN NEW;
 END $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER questions_tag_search_update
-BEFORE INSERT OR UPDATE ON question
+BEFORE INSERT OR UPDATE ON askLeic.question
 FOR EACH ROW
 EXECUTE PROCEDURE questions_tag_search_update();
-CREATE INDEX idx_questions_tsvector ON question USING GIN (tag_tsvectors);
+
+CREATE INDEX idx_questions_tsvector ON askLeic.question USING GIN (tag_tsvectors);--gin index
 
 
 -- index para procurar por titles das questions
-ALTER TABLE question ADD COLUMN title_tsvectors TSVECTOR;
+ALTER TABLE askLeic.question ADD COLUMN title_tsvectors TSVECTOR;
 CREATE FUNCTION question_title_search_update() RETURNS TRIGGER AS $$
 BEGIN
     NEW.title_tsvectors := to_tsvector('english', coalesce(NEW.title, ''));
@@ -334,17 +345,14 @@ END $$ LANGUAGE plpgsql;
 
 
 CREATE TRIGGER question_title_search_update
-BEFORE INSERT OR UPDATE ON question
+BEFORE INSERT OR UPDATE ON askLeic.question
 FOR EACH ROW
 EXECUTE PROCEDURE question_title_search_update();
-CREATE INDEX idx_question_title_tsvector ON question USING GIN (title_tsvectors);
+CREATE INDEX idx_question_title_tsvector ON askLeic.question USING GIN (title_tsvectors);
 
-
-
-
-
-
--- Triggers 
+------------------------------------------------
+-- TRIGGERS
+------------------------------------------------
 
 -- Melhora a eficiência da pesquisa de utilizadores pelo nome de utilizador
 
@@ -655,3 +663,91 @@ CREATE TRIGGER check_answer_edit_before_update
 BEFORE UPDATE ON answer
 FOR EACH ROW
 EXECUTE FUNCTION enforce_edit_unverified_answer();
+
+-------------------------------------
+-- TRANSACTIONS
+-------------------------------------
+-- transaction when an answer is added to a question
+
+CREATE OR REPLACE FUNCTION submit_answer(
+    p_content TEXT,                 -- Content of the answer
+    p_question_id INTEGER,          -- ID of the question
+    p_question_owner_id INTEGER      -- ID of the question owner for notifications
+) 
+RETURNS VOID AS $$
+DECLARE
+    v_answer_id INT;                -- Variable to hold the new answer ID
+BEGIN
+    -- Insert the new answer into the answer table
+    INSERT INTO answer (content, created_date, verified)
+    VALUES (p_content, CURRENT_TIMESTAMP, FALSE) -- Assuming verified is set to FALSE initially
+    RETURNING answer_id INTO v_answer_id; -- Get the new answer ID
+
+    -- Insert into answer_to_question linking the new answer with the provided question ID
+    INSERT INTO answer_to_question (answer_id, question_id)
+    VALUES (v_answer_id, p_question_id); -- Use the new answer ID and the provided question ID
+
+    -- Insert a notification for the question owner
+    INSERT INTO notification (user_id, created_date, related_id)
+    VALUES (p_question_owner_id,  
+            CURRENT_TIMESTAMP, 
+            v_answer_id); -- Use the new answer ID
+
+    -- No need to explicitly commit, as PL/pgSQL functions are transactional
+
+EXCEPTION
+    WHEN OTHERS THEN
+        -- Handle the error: log it, rollback, etc.
+        RAISE; -- Optionally re-raise the exception for further handling
+END;
+$$ LANGUAGE plpgsql;
+
+
+-- transaction that manages the voting process and notifications for both questions and answers
+CREATE OR REPLACE FUNCTION submit_vote(
+    p_user_id INTEGER,                 -- ID of the user casting the vote
+    p_item_id INTEGER,                 -- ID of the item being voted on (question or answer)
+    p_vote_type BOOLEAN,               -- Vote type (TRUE for upvote, FALSE for downvote)
+    p_is_question BOOLEAN               -- Flag to indicate if the item is a question (TRUE) or answer (FALSE)
+) 
+RETURNS VOID AS $$
+DECLARE
+    v_vote_id INT;                     -- Variable to hold the new vote ID
+    v_notification_id INT;             -- Variable to hold the new notification ID
+BEGIN
+    -- Insert a new vote into the vote table
+    INSERT INTO vote (vote_type, user_id)
+    VALUES (p_vote_type, p_user_id)
+    RETURNING vote_id INTO v_vote_id;  -- Get the new vote ID
+
+    -- Update the respective vote table
+    IF p_is_question THEN
+        INSERT INTO vote_on_question (vote_id, question_id)
+        VALUES (v_vote_id, p_item_id);  -- Use the new vote ID and question ID
+
+        -- Create a notification for the question vote
+        INSERT INTO notification (date)
+        VALUES (CURRENT_TIMESTAMP)
+        RETURNING notification_id INTO v_notification_id; -- Get the new notification ID
+
+        INSERT INTO question_notification (notification_id, question_id, vote_id)
+        VALUES (v_notification_id, p_item_id, v_vote_id);  -- Link notification with question and vote
+    ELSE
+        INSERT INTO vote_on_answer (vote_id, answer_id)
+        VALUES (v_vote_id, p_item_id);  -- Use the new vote ID and answer ID
+
+        -- Create a notification for the answer vote
+        INSERT INTO notification (date)
+        VALUES (CURRENT_TIMESTAMP)
+        RETURNING notification_id INTO v_notification_id; -- Get the new notification ID
+
+        INSERT INTO answer_notification (notification_id, answer_id, vote_id)
+        VALUES (v_notification_id, p_item_id, v_vote_id);  -- Link notification with answer and vote
+    END IF;
+
+EXCEPTION
+    WHEN OTHERS THEN
+        -- Handle the error: log it, rollback, etc.
+        RAISE;  -- Optionally re-raise the exception for further handling
+END;
+$$ LANGUAGE plpgsql;
