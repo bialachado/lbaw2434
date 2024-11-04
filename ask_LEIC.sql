@@ -403,6 +403,7 @@ END $$;
 
 
 -- Função para ocultar uma pergunta automaticamente quando é reportada várias vezes
+/*
 CREATE OR REPLACE FUNCTION fn_auto_hide_post() RETURNS TRIGGER AS $$
 BEGIN
     -- Define a pergunta como invisível se o número de reports for igual ou maior que 7
@@ -414,12 +415,12 @@ BEGIN
     RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
-
 -- Trigger que chama a função fn_auto_hide_post após a inserção de um report
 CREATE TRIGGER AutoHidePost
 AFTER INSERT ON askLeic.question_reports
 FOR EACH ROW
 EXECUTE FUNCTION fn_auto_hide_post();
+*/
 
 /*
 -- creates a notification when a new answer is added to a question, notifying the question's author
@@ -757,7 +758,7 @@ CREATE OR REPLACE FUNCTION verify_answer_and_notify(
 RETURNS VOID AS $$
 DECLARE
     v_author_id INTEGER;          
-    v_notification_id INTEGER;
+    v_notification_id INTEGER;                                                                                                                                                                                      
 BEGIN
     -- Update the answer to set it as verified and get the author ID
     SELECT author_id INTO v_author_id
@@ -786,5 +787,42 @@ BEGIN
 EXCEPTION
     WHEN OTHERS THEN
         RAISE; 
+END;
+$$ LANGUAGE plpgsql;
+
+
+-- transaction to when we delete a user
+CREATE OR REPLACE FUNCTION delete_user_transaction(p_user_id INTEGER)
+RETURNS VOID AS $$
+DECLARE
+    v_deleted_user_id INTEGER; 
+BEGIN
+    -- Check if the user exists
+    PERFORM 1 FROM askLeic."user" WHERE user_id = p_user_id AND deleted = FALSE;
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'User with ID % does not exist or is already marked as deleted.', p_user_id;
+    END IF;
+
+    -- Mark user as deleted
+    UPDATE askLeic."user"
+    SET deleted = TRUE
+    WHERE user_id = p_user_id;
+
+    -- Maintain questions
+    UPDATE askLeic.question
+    SET author_id = COALESCE(v_deleted_user_id, author_id) 
+    WHERE author_id = p_user_id;
+
+    -- Maintain answers
+    UPDATE askLeic.answer
+    SET author_id = COALESCE(v_deleted_user_id, author_id) 
+    WHERE answer_id IN (
+        SELECT answer_id FROM askLeic.user_posts_answer WHERE user_id = p_user_id
+    );
+
+    RAISE NOTICE 'User with ID % marked as deleted, and data retention actions completed.', p_user_id;
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE; -- Raise the error if something goes wrong
 END;
 $$ LANGUAGE plpgsql;
