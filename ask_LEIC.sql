@@ -757,7 +757,7 @@ CREATE OR REPLACE FUNCTION verify_answer_and_notify(
 RETURNS VOID AS $$
 DECLARE
     v_author_id INTEGER;          
-    v_notification_id INTEGER;     -
+    v_notification_id INTEGER;
 BEGIN
     -- Update the answer to set it as verified and get the author ID
     SELECT author_id INTO v_author_id
