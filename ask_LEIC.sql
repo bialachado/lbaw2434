@@ -6,32 +6,32 @@ SET search_path TO askLeic;
 ----------------------
 -- DROP TABLES
 ----------------------
-DROP TABLE IF EXISTS "user"; -- R01
-DROP TABLE IF EXISTS admin; -- R02
-DROP TABLE IF EXISTS moderator; -- R03
-DROP TABLE IF EXISTS authenticated_user; -- R04
-DROP TABLE IF EXISTS verified_user; -- R05
-DROP TABLE IF EXISTS question; -- R06
-DROP TABLE IF EXISTS tag; -- R07
-DROP TABLE IF EXISTS badge; -- R08
-DROP TABLE IF EXISTS report; -- R09
-DROP TABLE IF EXISTS answer; -- R10
-DROP TABLE IF EXISTS vote; -- R11
-DROP TABLE IF EXISTS notification; -- R12
-DROP TABLE IF EXISTS badge_notification; -- R13
-DROP TABLE IF EXISTS question_notification; -- R14
-DROP TABLE IF EXISTS answer_notification; -- R15
-DROP TABLE IF EXISTS awarded_badges; -- R16
-DROP TABLE IF EXISTS answer_to_question; -- R17 
-DROP TABLE IF EXISTS answer_to_answer; -- R18
-DROP TABLE IF EXISTS user_verifies_answer; -- R19 
-DROP TABLE IF EXISTS user_posts_answer; -- R20
-DROP TABLE IF EXISTS question_reports; -- R21
-DROP TABLE IF EXISTS answer_reports; -- R22
-DROP TABLE IF EXISTS question_has_tag; -- R23
-DROP TABLE IF EXISTS vote_on_question; -- R24
-DROP TABLE IF EXISTS vote_on_answer; -- R25
-DROP TABLE IF EXISTS user_has_notification; -- R26
+DROP TABLE IF EXISTS askLeic."user"; -- R01
+DROP TABLE IF EXISTS askLeic.admin; -- R02
+DROP TABLE IF EXISTS askLeic.moderator; -- R03
+DROP TABLE IF EXISTS askLeic.authenticated_user; -- R04
+DROP TABLE IF EXISTS askLeic.verified_user; -- R05
+DROP TABLE IF EXISTS askLeic.question; -- R06
+DROP TABLE IF EXISTS askLeic.tag; -- R07
+DROP TABLE IF EXISTS askLeic.badge; -- R08
+DROP TABLE IF EXISTS askLeic.report; -- R09
+DROP TABLE IF EXISTS askLeic.answer; -- R10
+DROP TABLE IF EXISTS askLeic.vote; -- R11
+DROP TABLE IF EXISTS askLeic.notification; -- R12
+DROP TABLE IF EXISTS askLeic.badge_notification; -- R13
+DROP TABLE IF EXISTS askLeic.question_notification; -- R14
+DROP TABLE IF EXISTS askLeic.answer_notification; -- R15
+DROP TABLE IF EXISTS askLeic.awarded_badges; -- R16
+DROP TABLE IF EXISTS askLeic.answer_to_question; -- R17 
+DROP TABLE IF EXISTS askLeic.answer_to_answer; -- R18
+DROP TABLE IF EXISTS askLeic.user_verifies_answer; -- R19 
+DROP TABLE IF EXISTS askLeic.user_posts_answer; -- R20
+DROP TABLE IF EXISTS askLeic.question_reports; -- R21
+DROP TABLE IF EXISTS askLeic.answer_reports; -- R22
+DROP TABLE IF EXISTS askLeic.question_has_tag; -- R23
+DROP TABLE IF EXISTS askLeic.vote_on_question; -- R24
+DROP TABLE IF EXISTS askLeic.vote_on_answer; -- R25
+DROP TABLE IF EXISTS askLeic.user_has_notification; -- R26
 
 
 
