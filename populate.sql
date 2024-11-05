@@ -305,16 +305,16 @@ VALUES
 (3, 1),  -- User ID 1 posted Answer ID 3
 (4, 3);  -- User ID 3 posted Answer ID 4
 
-INSERT INTO askLeic.question_reports (report_id, question_id)
-VALUES 
-(1, 1),  -- Report ID 1 linked to Question ID 1
-(2, 2),  -- Report ID 2 linked to Question ID 2
-(1, 3);  -- Report ID 1 also linked to Question ID 3
+--INSERT INTO askLeic.question_reports (report_id, question_id)
+--VALUES 
+--(1, 1),  -- Report ID 1 linked to Question ID 1
+--(2, 2),  -- Report ID 2 linked to Question ID 2
+--(1, 3);  -- Report ID 1 also linked to Question ID 3
 
-INSERT INTO askLeic.answer_reports (report_id, answer_id)
-VALUES 
-(1, 1),  -- Report ID 1 linked to Answer ID 1
-(2, 2);  -- Report ID 2 linked to Answer ID 2
+--INSERT INTO askLeic.answer_reports (report_id, answer_id)
+--VALUES 
+--(1, 1),  -- Report ID 1 linked to Answer ID 1
+--(2, 2);  -- Report ID 2 linked to Answer ID 2
 --(3, 3);  -- Report ID 3 linked to Answer ID 3
 
 INSERT INTO askLeic.question_has_tag (question_id, tag_id)
