@@ -119,88 +119,100 @@ VALUES
 (2),
 (3),
 (4),
-(5),
+(5);
+
+INSERT INTO askLeic.moderator (moderator_id)
+VALUES
 (6),
 (7),
 (8),
 (9),
-(10);
-
-INSERT INTO askLeic.moderator (moderator_id)
-VALUES
+(10),
 (11),
 (12),
 (13),
 (14),
-(15),
-(16),
-(17),
-(18),
-(19),
-(20);
+(15);
 
 
 INSERT INTO askLeic.verified_user (user_id, degree, school)
 VALUES
-(5, 'Bachelor in Computer Engineering', 'University of Porto'),
-(6, 'Master in Computer Science', 'University of Lisbon'),
-(7, 'Bachelor in Information Systems', 'University of Porto'),
-(8, 'Master in Data Science', 'University of Porto');
+(50, 'Licenciatura em Engenharia Informática', 'Universidade do Porto'),
+(22, 'Mestrado em Ciência da Computação', 'Universidade de Lisboa'),
+(37, 'Licenciatura em Sistemas de Informação', 'Universidade do Porto'),
+(91, 'Mestrado em Ciência de Dados', 'Universidade do Porto');
 
 
 INSERT INTO askLeic.question (title, content, created_date, edited_date, author_id)
 VALUES
-    ('Avaliação de Sistemas Operativos', 'Como funciona a avaliação na cadeira de Sistemas Operativos? Alguém pode partilhar as datas dos testes?', '2024-04-01 10:30:00', NULL, 1),
-    ('Datas de Entregas em Programação', 'Quando são as entregas dos projetos em Programação? Alguém sabe as datas?', '2024-03-10 14:00:00', NULL, 2),
-    ('Horários de Aulas', 'Pessoal, alguém tem o horário das aulas de Estruturas de Dados? Não consigo encontrar!', '2024-04-15 11:15:00', NULL, 3),
-    ('Espaço de Estudo na FEUP', 'Onde é que costumam estudar na FEUP? Algum espaço tranquilo que recomendem?', '2024-03-20 16:45:00', NULL, 4),
-    ('Funcionamento da Biblioteca', 'A biblioteca da FEUP tem algum horário específico para o estudo em grupo? Quais as regras?', '2024-02-25 13:20:00', NULL, 5),
-    ('Bares e Cafés da FEUP', 'Quais são os melhores bares ou cafés na FEUP? Algum que tenham experimentado recentemente?', '2024-04-22 09:50:00', NULL, 6),
-    ('Dúvidas sobre Avaliação', 'Alguém tem dúvidas sobre como funcionam os critérios de avaliação em Desenvolvimento Web?', '2024-03-28 15:00:00', NULL, 7),
-    ('Seminários e Workshops', 'Quando são os seminários e workshops que temos de participar? Alguma informação sobre isso?', '2024-01-15 10:10:00', NULL, 8),
-    ('Uso do Moodle', 'Como funcionam os recursos do Moodle para as cadeiras? Alguém pode explicar como aceder?', '2024-02-10 14:30:00', NULL, 9),
-    ('Testes de Redes de Computadores', 'Alguém já fez o teste de Redes de Computadores? Como é a dinâmica? O que estudar?', '2024-05-05 11:45:00', NULL, 10),
-    ('Mentorias com Professores', 'Como funcionam as mentorias com os professores? Alguém já participou?', '2024-03-12 13:30:00', NULL, 11),
-    ('Atividades Extra-Curriculares', 'Que atividades extra-curriculares têm? Alguma que valha a pena?', '2024-04-05 17:00:00', NULL, 12),
-    ('Materiais de Estudo', 'Alguém tem recomendações de livros ou sites úteis para a cadeira de Análise de Algoritmos?', '2024-05-01 12:30:00', NULL, 13),
-    ('Eventos na FEUP', 'Sabem de eventos interessantes que vão acontecer na FEUP? Algum que devemos participar?', '2024-03-22 15:50:00', NULL, 14),
-    ('Faltas e Justificações', 'Como devemos proceder se tivermos faltas? O que é necessário para justificar?', '2024-02-14 11:00:00', NULL, 15),
-    ('Utilização de Laboratórios', 'Como é que funciona a utilização dos laboratórios de informática? Tem que reservar?', '2024-01-30 10:15:00', NULL, 16),
-    ('Convivência entre Alunos', 'Alguém tem dicas sobre como fazer novas amizades na FEUP? Estou um pouco perdido!', '2024-04-09 14:20:00', NULL, 17),
-    ('Ambiente da FEUP', 'Como é o ambiente geral na FEUP? O que devemos esperar como caloiros?', '2024-05-10 12:00:00', NULL, 18),
-    ('Entregas em Gestão de Projetos', 'Quando é que são as entregas para a cadeira de Gestão de Projetos? E como são avaliadas?', '2024-03-18 13:50:00', NULL, 19),
-    ('Cursos de Verão', 'Algum de vocês vai participar nos cursos de verão? Quais são os mais recomendados?', '2024-04-25 16:30:00', NULL, 20),
-    ('Suporte Técnico na FEUP', 'Como posso aceder ao suporte técnico da FEUP para problemas com o Wi-Fi?', '2024-05-15 10:00:00', NULL, 1),
-    ('Atividades de Integração', 'Quando acontecem as atividades de integração para os caloiros? Como funcionam?', '2024-01-20 14:45:00', NULL, 2),
-    ('Bolsa de Estudo', 'Alguém sabe como funciona o processo de candidatura à bolsa de estudo? É complicado?', '2024-02-02 11:30:00', NULL, 3),
-    ('Estágios e Oportunidades', 'Quando começam as candidaturas para estágios? Alguma dica sobre como se preparar?', '2024-06-03 09:00:00', NULL, 4);
+    ('Avaliação de Sistemas Operativos', 'Como funciona a avaliação na cadeira de Sistemas Operativos? Alguém pode partilhar as datas dos testes?', '2024-04-01 10:30:00', NULL, 6),
+    ('Datas de Entregas em Programação', 'Quando são as entregas dos projetos em Programação? Alguém sabe as datas?', '2024-03-10 14:00:00', NULL, 7),
+    ('Horários de Aulas', 'Pessoal, alguém tem o horário das aulas de Estruturas de Dados? Não consigo encontrar!', '2024-04-15 11:15:00', NULL, 8),
+    ('Espaço de Estudo na FEUP', 'Onde é que costumam estudar na FEUP? Algum espaço tranquilo que recomendem?', '2024-03-20 16:45:00', NULL, 9),
+    ('Funcionamento da Biblioteca', 'A biblioteca da FEUP tem algum horário específico?', '2024-02-25 13:20:00', NULL, 10),
+    ('Bares e Cafés da FEUP', 'Quais são os melhores bares ou cafés na FEUP? Algum que tenham experimentado recentemente?', '2024-04-22 09:50:00', NULL, 11),
+    ('Dúvidas sobre Avaliação', 'Alguém tem dúvidas sobre como funcionam os critérios de avaliação em Desenvolvimento Web?', '2024-03-28 15:00:00', NULL, 12),
+    ('Seminários e Workshops', 'Quando são os seminários e workshops que temos de participar? Alguma informação sobre isso?', '2024-01-15 10:10:00', NULL, 13),
+    ('Uso do Moodle', 'Como funcionam os recursos do Moodle para as cadeiras? Alguém pode explicar como aceder?', '2024-02-10 14:30:00', NULL, 14),
+    ('Testes de Redes de Computadores', 'Alguém já fez o teste de Redes de Computadores? Como é a dinâmica? O que estudar?', '2024-05-05 11:45:00', NULL, 15),
+    ('Mentorias com Professores', 'Como funcionam as mentorias com os professores? Alguém já participou?', '2024-03-12 13:30:00', NULL, 16),
+    ('Atividades Extra-Curriculares', 'Que atividades extra-curriculares têm? Alguma que valha a pena?', '2024-04-05 17:00:00', NULL, 17),
+    ('Materiais de Estudo', 'Alguém tem recomendações de livros ou sites úteis para a cadeira de Análise de Algoritmos?', '2024-05-01 12:30:00', NULL, 18),
+    ('Eventos na FEUP', 'Sabem de eventos interessantes que vão acontecer na FEUP? Algum que devemos participar?', '2024-03-22 15:50:00', NULL, 19),
+    ('Faltas e Justificações', 'Como devemos proceder se tivermos faltas? O que é necessário para justificar?', '2024-02-14 11:00:00', NULL, 20),
+    ('Utilização de Laboratórios', 'Como é que funciona a utilização dos laboratórios de informática? Tem que reservar?', '2024-01-30 10:15:00', NULL, 21),
+    ('Convivência entre Alunos', 'Alguém tem dicas sobre como fazer novas amizades na FEUP? Estou um pouco perdido!', '2024-04-09 14:20:00', NULL, 23),
+    ('Ambiente da FEUP', 'Como é o ambiente geral na FEUP? O que devemos esperar como caloiros?', '2024-05-10 12:00:00', NULL, 24),
+    ('Entregas em Gestão de Projetos', 'Quando é que são as entregas para a cadeira de Gestão de Projetos? E como são avaliadas?', '2024-03-18 13:50:00', NULL, 25),
+    ('Cursos de Verão', 'Algum de vocês vai participar nos cursos de verão? Quais são os mais recomendados?', '2024-04-25 16:30:00', NULL, 26),
+    ('Suporte Técnico na FEUP', 'Como posso aceder ao suporte técnico da FEUP para problemas com o Wi-Fi?', '2024-05-15 10:00:00', NULL, 27),
+    ('Atividades de Integração', 'Quando acontecem as atividades de integração para os caloiros? Como funcionam?', '2024-01-20 14:45:00', NULL, 28),
+    ('Bolsa de Estudo', 'Alguém sabe como funciona o processo de candidatura à bolsa de estudo? É complicado?', '2024-02-02 11:30:00', NULL, 29),
+    ('Estágios e Oportunidades', 'Quando começam as candidaturas para estágios? Alguma dica sobre como se preparar?', '2024-06-03 09:00:00', NULL, 30);
+
 
 
 INSERT INTO askLeic.tag(acronym, full_name, description)
 VALUES
-    ('AC', 'Algoritmos e Estruturas de Dados', 'Estudo de algoritmos e suas implementações em estruturas de dados.'),
-    ('BD', 'Bases de Dados', 'Gerenciamento e manipulação de dados em sistemas de banco de dados.'),
-    ('CA', 'Comunicações e Arquitetura de Computadores', 'Fundamentos de comunicação de dados e arquitetura de sistemas computacionais.'),
-    ('ED', 'Engenharia de Software', 'Processos e métodos para o desenvolvimento de software de qualidade.'),
-    ('ES', 'Engenharia de Sistemas', 'Projeto e análise de sistemas complexos e suas interações.'),
-    ('IA', 'Inteligência Artificial', 'Técnicas e algoritmos que permitem máquinas aprenderem e tomarem decisões.'),
-    ('MG', 'Matemática e Geometria', 'Conceitos matemáticos aplicados à resolução de problemas geométricos.'),
-    ('MC', 'Métodos de Computação', 'Abordagens e técnicas para a resolução de problemas computacionais.'),
-    ('PA', 'Programação Avançada', 'Técnicas e práticas em programação de alto nível e design de software.'),
-    ('POO', 'Programação Orientada a Objetos', 'Paradigma de programação baseado em objetos e classes.'),
-    ('RE', 'Redes de Computadores', 'Estudo de redes e protocolos de comunicação de dados.'),
-    ('SO', 'Sistemas Operativos', 'Fundamentos e funcionamento de sistemas operacionais.'),
-    ('TE', 'Teoria da Computação', 'Estudo de modelos computacionais e complexidade computacional.'),
-    ('TP', 'Trabalho de Projeto', 'Desenvolvimento e gestão de projetos de software.'),
-    ('FCE', 'Fundamentos de Computação e Engenharia', 'Fundamentos essenciais em computação e engenharia.'),
-    
+    ('AED', 'Algoritmos e Estruturas de Dados', ' '),
+    ('BD', 'Bases de Dados', ' '),
+    ('AC', 'Arquitetura de Computadores', ' '),
+    ('ESOF', 'Engenharia de Software', ' '),
+    ('IPC', 'Interação Pessoa Computador', ' '),
+    ('IA', 'Inteligência Artificial', ' '),
+    ('ALGA', 'Álgebra Linear e Geometria Analítica', ' '),
+    ('LCOM', 'Laboratórios de Computadores', ' '),
+    ('P', 'Programação', ' '),
+    ('RE', 'Redes de Computadores', ' '),
+    ('SO', 'Sistemas Operativos', ' '),
+    ('TC', 'Teoria da Computação', ' '),
+    ('PI', 'Projeto Integrador', ' '),
+    ('FSI', 'Fundamentos de Segurança Informática', ' '),
+    ('C', 'Compiladores', ' '),
+    ('CPD', 'Computação Paralela e Distribuída', ' '),
+    ('AMI', 'Análise Matemática I', ' '),
+    ('AMII', 'Análise Matemática II', ' '),
+    ('MD', 'Matemática Discreta', ' '),
+    ('LTW', 'Linguagens e Tecnologias Web', ' '),
+    ('LBAW', 'Laboratório de Bases de Dados e Aplicações Web', ' '),
+    ('DA', 'Desenho de Algoritmos', ' '),
+    ('ME', 'Métodos Estatísticos', ' '),
+    ('LDTS', 'Laboratório de Desenho e Teste de Software', ' '),
+    ('F I', 'Física I', ' '),
+    ('F II', 'Física II', ' '),
+    ('PUP', 'Projeto UP', ' '),
+    ('PFL', 'Programação Funcional e Lógica', ' '),
+    ('CG', 'Computação Gráfica', ' '),
+    ('FP', 'Fundamentos da Programação', ' '),
+    ('FSC', 'Fundamentos de Sistemas Computacionais', ' '),
+
     -- Tags sociais
-    ('Eventos', 'Eventos e Atividades', 'Informações sobre eventos e atividades na comunidade.'),
-    ('Grupos', 'Grupos de Estudo', 'Formação de grupos para estudo colaborativo.'),
-    ('Sociais', 'Interações Sociais', 'Atividades e interações sociais entre estudantes.'),
-    ('Mentoria', 'Mentoria e Apoio Académico', 'Programas de mentoria para apoio acadêmico.'),
-    ('Estágios', 'Oportunidades de Estágio', 'Informações sobre oportunidades de estágio.'),
-    ('Voluntariado', 'Atividades de Voluntariado', 'Oportunidades de envolvimento em atividades de voluntariado.');
+    ('Eventos', 'Eventos e Atividades', ' '),
+    ('Grupos', 'Grupos de Estudo', ' '),
+    ('Sociais', 'Interações Sociais', ' '),
+    ('Mentoria', 'Mentoria e Apoio Académico', ' '),
+    ('Estágios', 'Oportunidades de Estágio', ' '),
+    ('Voluntariado', 'Atividades de Voluntariado', ' ');
 
 
 INSERT INTO askLeic.badge (name, description)
@@ -217,30 +229,19 @@ VALUES
 ('Super Utilizador', 'Recebeste 100 upvotes no total nas tuas perguntas e respostas!');
 
 
-
-
 INSERT INTO askLeic.answer (content, created_date, edited_date, verified)
 VALUES
 ('A avaliação consiste em um exame final e dois minitestes. As datas são anunciadas no início do semestre.', '2024-09-12 14:00:00', NULL, TRUE),
-('O exame de ALGA é no dia 15 de dezembro. Precisamos de estar atentos aos conteúdos abordados.', '2024-10-05 09:30:00', NULL, FALSE),
+('Sim, já fiz! Normalmente saem perguntas teóricas e exercícios práticos sobre os modelos OSI/TCP-IP, endereçamento IP e subnetting. Foca nos exemplos das aulas e exercícios de redes. Boa sorte!', '2024-10-05 09:30:00', NULL, FALSE),
 ('Os projetos têm de ser entregues na última semana do semestre. Não se esqueçam de verificar as datas específicas na plataforma Moodle!', '2024-10-10 11:15:00', NULL, TRUE),
-('O espaço da FEUP é bastante agradável, especialmente a nova área de estudo. Vale a pena conhecer!', '2024-09-20 16:45:00', NULL, TRUE),
+('O espaço da FEUP é bastante agradável, especialmente a nova área de estudo. Vale a pena conhecer!', '2024-09-20 16:45:00', NULL, FALSE),
 ('A biblioteca está aberta até às 22h durante a semana e até às 18h aos fins de semana.', '2024-09-18 12:00:00', NULL, TRUE),
-('No bar da FEUP, a comida é razoável, mas os preços são um pouco elevados. Uma boa opção para um lanche rápido.', '2024-09-25 15:00:00', NULL, FALSE),
-('O teste de Algoritmos é no dia 8 de novembro. É importante começar a estudar com antecedência.', '2024-10-12 10:30:00', NULL, TRUE),
-('As aulas práticas de Programação são na segunda-feira à tarde. Não se esqueçam de levar o portátil!', '2024-09-30 14:20:00', NULL, FALSE),
-('Os professores costumam ser acessíveis e estão dispostos a ajudar. Não hesitem em perguntar!', '2024-10-02 17:00:00', NULL, TRUE),
 ('O novo espaço de coworking da FEUP é ótimo para fazer trabalho de grupo. Tem muitas tomadas e boa internet!', '2024-09-28 13:40:00', NULL, TRUE);
 
 INSERT INTO askLeic.report (motive, report_type, date, reporter_id)
 VALUES
 ('Postagem considerada ofensiva.', 'answer_report', '2024-01-15 10:30:00', 1),
-('Conteúdo que promove spam.', 'question_report', '2024-01-16 11:00:00', 2),
 ('Pergunta não relevante ao tópico.', 'question_report', '2024-01-18 13:15:00', 4),
-('Postagem com informações falsas.', 'answer_report', '2024-01-19 14:45:00', 5),
-('Solicitação de exclusão de resposta.', 'question_report', '2024-01-20 15:30:00', 6),
-('Queixa sobre assédio.', 'answer_report', '2024-01-21 16:00:00', 7),
-('Erro factual na resposta.', 'answer_report', '2024-01-22 09:00:00', 8);
 
 
 INSERT INTO askLeic.vote (vote_type, user_id) VALUES
@@ -263,88 +264,269 @@ VALUES
 
 INSERT INTO askLeic.badge_notification (notification_id, badge_id)
 VALUES 
-(1, 1),  -- Linking the first notification to badge ID 1
-(5, 2);  -- Linking the fifth notification to badge ID 2
+(1, 1),
+(2, 2);
 
 INSERT INTO askLeic.question_notification (notification_id, question_id, vote_id)
 VALUES 
-(2, 1, NULL),  -- Linking the second notification to question ID 1 without a vote
-(3, 2, 1);     -- Linking the third notification to question ID 2 with vote ID 1
+(3, 1, 1),
+(4, 1, 2),
+(5, 2, NULL),
+(6, 2, 1),
+(7, 3, 2),
+(8, 3, NULL),
+(9, 4, 1),
+(10, 4, 2),
+(11, 5, NULL),
+(12, 5, 1);
+
+INSERT INTO askLeic.answer_notification (notification_id, answer_id, vote_id)
+VALUES
+(13, 1, 1),
+(14, 1, 2),
+(15, 2, NULL),  
+(16, 2, 1),
+(17, 3, 2),
+(18, 3, NULL), 
+(19, 4, 1),
+(20, 4, 2),
+(21, 5, NULL);
+
 
 INSERT INTO askLeic.awarded_badges (user_id, badge_id)
-VALUES 
-(1, 1),  -- User ID 1 has been awarded Badge ID 1
-(1, 2),  -- User ID 1 has been awarded Badge ID 2
-(2, 1),  -- User ID 2 has been awarded Badge ID 1
-(3, 3);  -- User ID 3 has been awarded Badge ID 3
+VALUES
+(23, 1),
+(45, 2),
+(67, 3),
+(12, 4),
+(89, 5),
+(34, 6),
+(56, 7),
+(78, 8),
+(90, 9),
+(11, 10),
+(22, 1),
+(33, 2),
+(44, 3),
+(55, 4),
+(66, 5),
+(77, 6),
+(88, 7),
+(99, 8),
+(10, 9),
+(21, 10),
+(32, 1),
+(43, 2),
+(54, 3),
+(65, 4),
+(76, 5),
+(87, 6),
+(98, 7),
+(9, 8),
+(20, 9),
+(31, 10),
+(42, 1),
+(53, 2),
+(64, 3),
+(75, 4),
+(86, 5),
+(97, 6),
+(8, 7),
+(19, 8),
+(30, 9),
+(41, 10),
+(52, 1),
+(63, 2),
+(74, 3),
+(85, 4),
+(96, 5),
+(7, 6),
+(18, 7),
+(29, 8),
+(40, 9),
+(51, 10),
+(62, 1),
+(73, 2),
+(84, 3),
+(95, 4),
+(6, 5),
+(17, 6),
+(28, 7),
+(39, 8),
+(50, 9),
+(61, 10);
 
 INSERT INTO askLeic.answer_to_question (answer_id, question_id)
 VALUES 
-(1, 1),  -- Answer ID 1 corresponds to Question ID 1
-(2, 1),  -- Answer ID 2 also corresponds to Question ID 1
-(3, 2),  -- Answer ID 3 corresponds to Question ID 2
-(4, 3);  -- Answer ID 4 corresponds to Question ID 3
+(3, 2),
+(1, 1),
+(5, 5),
+(2, 10),
+(4, 4);
 
 INSERT INTO askLeic.answer_to_answer (answer_reply, answer)
 VALUES 
-(2, 1),  -- Answer ID 2 replies to Answer ID 1
-(3, 1),  -- Answer ID 3 also replies to Answer ID 1
-(4, 2);  -- Answer ID 4 replies to Answer ID 2
+(6, 4);
 
 INSERT INTO askLeic.user_verifies_answer (answer_id, user_id)
 VALUES 
-(1, 1),  -- User ID 1 verifies Answer ID 1
-(2, 2),  -- User ID 2 verifies Answer ID 2
-(3, 1),  -- User ID 1 also verifies Answer ID 3
-(4, 3);  -- User ID 3 verifies Answer ID 4
+(3, 50),
+(7, 22),
+(12, 37),
+(15, 91),
+(18, 50),
+(5, 22),
+(9, 37),
+(21, 91),
+(14, 50),
+(2, 22);
 
 INSERT INTO askLeic.user_posts_answer (answer_id, user_id)
 VALUES 
-(1, 1),  -- User ID 1 posted Answer ID 1
-(2, 2),  -- User ID 2 posted Answer ID 2
-(3, 1),  -- User ID 1 posted Answer ID 3
-(4, 3);  -- User ID 3 posted Answer ID 4
+(1, 45),
+(2, 12),
+(3, 78),
+(4, 34),
+(5, 56),
+(6, 89);
 
 --INSERT INTO askLeic.question_reports (report_id, question_id)
 --VALUES 
---(1, 1),  -- Report ID 1 linked to Question ID 1
---(2, 2),  -- Report ID 2 linked to Question ID 2
 --(1, 3);  -- Report ID 1 also linked to Question ID 3
 
 --INSERT INTO askLeic.answer_reports (report_id, answer_id)
 --VALUES 
---(1, 1),  -- Report ID 1 linked to Answer ID 1
---(2, 2);  -- Report ID 2 linked to Answer ID 2
---(3, 3);  -- Report ID 3 linked to Answer ID 3
+--(2, 3);  -- Report ID 2 linked to Answer ID 2
 
 INSERT INTO askLeic.question_has_tag (question_id, tag_id)
 VALUES 
-(1, 1),  -- Question ID 1 tagged with Tag ID 1
-(1, 2),  -- Question ID 1 also tagged with Tag ID 2
-(2, 1),  -- Question ID 2 tagged with Tag ID 1
-(3, 2);  -- Question ID 3 tagged with Tag ID 2
+(1, 11),
+(2, 9),
+(3, 1),
+(4, 34),
+(5, 34),
+(6, 34),
+(7, 4),
+(8, 34),
+(9, 5),
+(10, 10),
+(11, 34),
+(12, 34),
+(13, 22),
+(14, 34),
+(15, 34),
+(16, 8),
+(17, 34),
+(18, 34),
+(19, 13),
+(20, 34),
+(21, 34),
+(22, 34),
+(23, 34),
+(24, 35),
+(25, 35);
 
 INSERT INTO askLeic.vote_on_question (vote_id, question_id)
 VALUES 
-(1, 1),  -- Vote ID 1 for Question ID 1
-(2, 1),  -- Vote ID 2 for Question ID 1
-(1, 2),  -- Vote ID 1 for Question ID 2
-(3, 3);  -- Vote ID 3 for Question ID 3
+(1, 1),
+(2, 1),
+(2, 2),
+(1, 3),
+(2, 4),
+(2, 1),
+(2, 1),
+(2, 1),
+(1, 5),
+(2, 6),
+(1, 7),
+(2, 8),
+(1, 9),
+(2, 6),
+(2, 6),
+(2, 6),
+(1, 10),
+(2, 11),
+(1, 12),
+(2, 13),
+(1, 14),
+(2, 15),
+(1, 16),
+(2, 17),
+(1, 18),
+(2, 19),
+(1, 20),
+(2, 21),
+(1, 22),
+(2, 23),
+(1, 24),
+(2, 25),
+(2, 10),
+(1, 11),
+(2, 10),
+(2, 12),
+(1, 13),
+(2, 14),
+(1, 15),
+(1, 2),
+(2, 16),
+(1, 17),
+(2, 18),
+(1, 19),
+(2, 20),
+(1, 21),
+(2, 17),
+(1, 23),
+(2, 24),
+(1, 25),
+(2, 2),
+(2, 2),
+(2, 22),
+(1, 23),
+(2, 24),
+(1, 25);
 
 INSERT INTO askLeic.vote_on_answer (vote_id, answer_id)
 VALUES 
-(1, 1),  -- Vote ID 1 for Answer ID 1
-(2, 2),  -- Vote ID 2 for Answer ID 2
-(3, 3),  -- Vote ID 3 for Answer ID 3
-(1, 3);  -- Vote ID 1 for Answer ID 3
+(1, 1),
+(2, 1),
+(1, 2),
+(2, 2),
+(1, 3),
+(2, 3),
+(1, 4),
+(2, 4),
+(1, 5),
+(2, 5),
+(1, 6),
+(2, 6),
+(1, 1),
+(2, 2),
+(1, 3),
+(2, 4),
+(1, 5),
+(2, 6);
 
 INSERT INTO askLeic.user_has_notification (notification_id, user_id)
 VALUES 
-(1, 1),  -- User ID 1 has Notification ID 1
-(2, 1),  -- User ID 1 has Notification ID 2
-(1, 2),  -- User ID 2 has Notification ID 1
-(3, 3);  -- User ID 3 has Notification ID 3
-
-
-
-
+(1, 10),
+(2, 15),
+(3, 20),
+(4, 25),
+(5, 30),
+(6, 35),
+(7, 40),
+(8, 45),
+(9, 50),
+(10, 55),
+(11, 60),
+(12, 65),
+(13, 70),
+(14, 75),
+(15, 80),
+(16, 85),
+(17, 90),
+(18, 95),
+(19, 100),
+(20, 5),
+(21, 10),
+(22, 15);

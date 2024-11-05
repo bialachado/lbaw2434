@@ -618,7 +618,7 @@ BEGIN
     -- Verifica se já existe um report associado a esse user_id e question_id ou answer_id
     SELECT COUNT(*) INTO count 
     FROM askLeic.report
-    JOIN askLeic.question_reports ON report.report_id = askLeic.question_reports.report_id
+    JOIN askLeic.question_reports ON askLeic.report.report_id = askLeic.question_reports.report_id
     WHERE  askLeic.report.reporter_id = NEW.reporter_id 
     AND askLeic.question_reports.question_id = NEW.question_id;
 
