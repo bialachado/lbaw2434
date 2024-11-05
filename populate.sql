@@ -314,8 +314,8 @@ VALUES
 INSERT INTO askLeic.answer_reports (report_id, answer_id)
 VALUES 
 (1, 1),  -- Report ID 1 linked to Answer ID 1
-(2, 2),  -- Report ID 2 linked to Answer ID 2
-(3, 3);  -- Report ID 3 linked to Answer ID 3
+(2, 2);  -- Report ID 2 linked to Answer ID 2
+--(3, 3);  -- Report ID 3 linked to Answer ID 3
 
 INSERT INTO askLeic.question_has_tag (question_id, tag_id)
 VALUES 
