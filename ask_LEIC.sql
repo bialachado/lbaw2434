@@ -479,12 +479,14 @@ CREATE OR REPLACE FUNCTION fn_notify_new_reply() RETURNS TRIGGER AS $$
 DECLARE
     original_author_id INTEGER;
 BEGIN
-    -- Obtém o ID do autor da resposta original
-    SELECT author_id INTO original_author_id FROM askLeic.answer WHERE answer_id = NEW.answer_reply_id;
+    -- Obtém o ID do autor da resposta original usando a relação user_posts_answer e o campo answer_reply da tabela answer_to_answer
+    SELECT user_id INTO original_author_id
+    FROM askLeic.user_posts_answer
+    WHERE answer_id = NEW.answer;
 
-    -- Insere a notificação
-    INSERT INTO notification (date)
-    VALUES (CURRENT_TIMESTAMP);
+    -- Insere a notificação com apenas a data atual (sem hora) para satisfazer a restrição
+    INSERT INTO askLeic.notification (date)
+    VALUES (CURRENT_DATE);
 
     -- Associa a notificação ao utilizador
     INSERT INTO askLeic.user_has_notification (user_id, notification_id)
@@ -494,10 +496,6 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
-CREATE TRIGGER trg_notify_new_reply
-AFTER INSERT ON answer_to_answer
-FOR EACH ROW
-EXECUTE FUNCTION fn_notify_new_reply();
 
 /*
 -- Creates a notification when a new vote is added to an answer
@@ -615,22 +613,24 @@ CREATE OR REPLACE FUNCTION enforce_one_report_per_user() RETURNS TRIGGER AS $$
 DECLARE
     count INT;
 BEGIN
-    -- Verifica se já existe um report associado a esse user_id e question_id ou answer_id
-    SELECT COUNT(*) INTO count 
-    FROM askLeic.report
-    JOIN askLeic.question_reports ON askLeic.report.report_id = askLeic.question_reports.report_id
-    WHERE  askLeic.report.reporter_id = NEW.reporter_id 
-    AND askLeic.question_reports.question_id = NEW.question_id;
+    -- Verifica se já existe um report associado ao `reporter_id` para `question_reports`
+    IF EXISTS (SELECT 1 FROM askLeic.question_reports WHERE report_id = NEW.report_id) THEN
+        SELECT COUNT(*) INTO count
+        FROM askLeic.report
+        JOIN askLeic.question_reports ON askLeic.report.report_id = askLeic.question_reports.report_id
+        WHERE askLeic.report.reporter_id = NEW.reporter_id
+        AND askLeic.question_reports.question_id = NEW.question_id;
 
-    IF count = 0 THEN
-        SELECT COUNT(*) INTO count 
-        FROM  askLeic.report
-        JOIN  askLeic.answer_reports ON  askLeic.report.report_id =  askLeic.answer_reports.report_id
-        WHERE  askLeic.report.reporter_id = NEW.reporter_id 
-        AND  askLeic.answer_reports.answer_id = NEW.answer_id;
+    -- Caso contrário, verifica para `answer_reports`
+    ELSEIF EXISTS (SELECT 1 FROM askLeic.answer_reports WHERE report_id = NEW.report_id) THEN
+        SELECT COUNT(*) INTO count
+        FROM askLeic.report
+        JOIN askLeic.answer_reports ON askLeic.report.report_id = askLeic.answer_reports.report_id
+        WHERE askLeic.report.reporter_id = NEW.reporter_id
+        AND askLeic.answer_reports.answer_id = NEW.answer_id;
     END IF;
 
-    -- Lança uma exceção se já houver um report correspondente
+    -- Lança exceção se houver um report correspondente
     IF count > 0 THEN
         RAISE EXCEPTION 'You can only report once per question or answer.';
     END IF;

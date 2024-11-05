@@ -137,16 +137,16 @@ VALUES
 
 INSERT INTO askLeic.verified_user (user_id, degree, school)
 VALUES
-(50, 'Licenciatura em Engenharia Informática', 'Universidade do Porto'),
-(22, 'Mestrado em Ciência da Computação', 'Universidade de Lisboa'),
-(37, 'Licenciatura em Sistemas de Informação', 'Universidade do Porto'),
-(91, 'Mestrado em Ciência de Dados', 'Universidade do Porto');
+(1, 'Licenciatura em Engenharia Informática', 'Universidade do Porto'),
+(2, 'Mestrado em Ciência da Computação', 'Universidade de Lisboa'),
+(3, 'Licenciatura em Sistemas de Informação', 'Universidade do Porto');
+
 
 
 INSERT INTO askLeic.question (title, content, created_date, edited_date, author_id)
 VALUES
-    ('Avaliação de Sistemas Operativos', 'Como funciona a avaliação na cadeira de Sistemas Operativos? Alguém pode partilhar as datas dos testes?', '2024-04-01 10:30:00', NULL, 6),
-    ('Datas de Entregas em Programação', 'Quando são as entregas dos projetos em Programação? Alguém sabe as datas?', '2024-03-10 14:00:00', NULL, 7),
+    ('Avaliação de Sistemas Operativos', 'Como funciona a avaliação na cadeira de Sistemas Operativos? Alguém pode partilhar as datas dos testes?', '2024-04-01 10:30:00', NULL, 1),
+    ('Datas de Entregas em Programação', 'Quando são as entregas dos projetos em Programação? Alguém sabe as datas?', '2024-03-10 14:00:00', NULL, 2),
     ('Horários de Aulas', 'Pessoal, alguém tem o horário das aulas de Estruturas de Dados? Não consigo encontrar!', '2024-04-15 11:15:00', NULL, 8),
     ('Espaço de Estudo na FEUP', 'Onde é que costumam estudar na FEUP? Algum espaço tranquilo que recomendem?', '2024-03-20 16:45:00', NULL, 9),
     ('Funcionamento da Biblioteca', 'A biblioteca da FEUP tem algum horário específico?', '2024-02-25 13:20:00', NULL, 10),
@@ -241,7 +241,7 @@ VALUES
 INSERT INTO askLeic.report (motive, report_type, date, reporter_id)
 VALUES
 ('Postagem considerada ofensiva.', 'answer_report', '2024-01-15 10:30:00', 1),
-('Pergunta não relevante ao tópico.', 'question_report', '2024-01-18 13:15:00', 4),
+('Pergunta não relevante ao tópico.', 'question_report', '2024-01-18 13:15:00', 4);
 
 
 INSERT INTO askLeic.vote (vote_type, user_id) VALUES
@@ -254,11 +254,11 @@ INSERT INTO askLeic.vote (vote_type, user_id) VALUES
 
 INSERT INTO askLeic.notification (date)
 VALUES 
-(NOW() - INTERVAL '1 day'),
-(NOW() - INTERVAL '2 days'),
-(NOW() - INTERVAL '3 days'),
-(NOW() - INTERVAL '4 days'),
-(NOW() - INTERVAL '5 days');
+(CURRENT_DATE - INTERVAL '1 day'),
+(CURRENT_DATE - INTERVAL '2 days'),
+(CURRENT_DATE - INTERVAL '3 days'),
+(CURRENT_DATE - INTERVAL '4 days'),
+(CURRENT_DATE - INTERVAL '5 days');
 
 -- LINK RELATIONS
 
@@ -269,92 +269,25 @@ VALUES
 
 INSERT INTO askLeic.question_notification (notification_id, question_id, vote_id)
 VALUES 
-(3, 1, 1),
-(4, 1, 2),
-(5, 2, NULL),
-(6, 2, 1),
-(7, 3, 2),
-(8, 3, NULL),
-(9, 4, 1),
-(10, 4, 2),
-(11, 5, NULL),
-(12, 5, 1);
+(1, 1, 1),
+(2, 1, 2),
+(3, 2, NULL),
+(4, 2, 1),
+(5, 3, 2);
 
 INSERT INTO askLeic.answer_notification (notification_id, answer_id, vote_id)
 VALUES
-(13, 1, 1),
-(14, 1, 2),
-(15, 2, NULL),  
-(16, 2, 1),
-(17, 3, 2),
-(18, 3, NULL), 
-(19, 4, 1),
-(20, 4, 2),
-(21, 5, NULL);
+(1, 1, 1),
+(2, 1, 2),
+(3, 2, NULL),  
+(4, 2, 1),
+(5, 3, 2);
 
 
 INSERT INTO askLeic.awarded_badges (user_id, badge_id)
 VALUES
-(23, 1),
-(45, 2),
-(67, 3),
-(12, 4),
-(89, 5),
-(34, 6),
-(56, 7),
-(78, 8),
-(90, 9),
-(11, 10),
-(22, 1),
-(33, 2),
-(44, 3),
-(55, 4),
-(66, 5),
-(77, 6),
-(88, 7),
-(99, 8),
-(10, 9),
-(21, 10),
-(32, 1),
-(43, 2),
-(54, 3),
-(65, 4),
-(76, 5),
-(87, 6),
-(98, 7),
-(9, 8),
-(20, 9),
-(31, 10),
-(42, 1),
-(53, 2),
-(64, 3),
-(75, 4),
-(86, 5),
-(97, 6),
-(8, 7),
-(19, 8),
-(30, 9),
-(41, 10),
-(52, 1),
-(63, 2),
-(74, 3),
-(85, 4),
-(96, 5),
-(7, 6),
-(18, 7),
-(29, 8),
-(40, 9),
-(51, 10),
-(62, 1),
-(73, 2),
-(84, 3),
-(95, 4),
-(6, 5),
-(17, 6),
-(28, 7),
-(39, 8),
-(50, 9),
-(61, 10);
+(1, 1), (2, 2), (3, 3), (4, 4), (5, 5);
+
 
 INSERT INTO askLeic.answer_to_question (answer_id, question_id)
 VALUES 
@@ -370,25 +303,13 @@ VALUES
 
 INSERT INTO askLeic.user_verifies_answer (answer_id, user_id)
 VALUES 
-(3, 50),
-(7, 22),
-(12, 37),
-(15, 91),
-(18, 50),
-(5, 22),
-(9, 37),
-(21, 91),
-(14, 50),
-(2, 22);
+(1, 1), (2, 2), (3, 3);
+
 
 INSERT INTO askLeic.user_posts_answer (answer_id, user_id)
 VALUES 
-(1, 45),
-(2, 12),
-(3, 78),
-(4, 34),
-(5, 56),
-(6, 89);
+(1, 1), (2, 2), (3, 3);
+
 
 --INSERT INTO askLeic.question_reports (report_id, question_id)
 --VALUES 
@@ -400,111 +321,24 @@ VALUES
 
 INSERT INTO askLeic.question_has_tag (question_id, tag_id)
 VALUES 
-(1, 11),
-(2, 9),
-(3, 1),
-(4, 34),
-(5, 34),
-(6, 34),
-(7, 4),
-(8, 34),
-(9, 5),
-(10, 10),
-(11, 34),
-(12, 34),
-(13, 22),
-(14, 34),
-(15, 34),
-(16, 8),
-(17, 34),
-(18, 34),
-(19, 13),
-(20, 34),
-(21, 34),
-(22, 34),
-(23, 34),
-(24, 35),
-(25, 35);
+(1, 1), (2, 2), (3, 3);
+
 
 INSERT INTO askLeic.vote_on_question (vote_id, question_id)
 VALUES 
 (1, 1),
-(2, 1),
 (2, 2),
-(1, 3),
-(2, 4),
-(2, 1),
-(2, 1),
-(2, 1),
-(1, 5),
-(2, 6),
-(1, 7),
-(2, 8),
-(1, 9),
-(2, 6),
-(2, 6),
-(2, 6),
-(1, 10),
-(2, 11),
-(1, 12),
-(2, 13),
-(1, 14),
-(2, 15),
-(1, 16),
-(2, 17),
-(1, 18),
-(2, 19),
-(1, 20),
-(2, 21),
-(1, 22),
-(2, 23),
-(1, 24),
-(2, 25),
-(2, 10),
-(1, 11),
-(2, 10),
-(2, 12),
-(1, 13),
-(2, 14),
-(1, 15),
-(1, 2),
-(2, 16),
-(1, 17),
-(2, 18),
-(1, 19),
-(2, 20),
-(1, 21),
-(2, 17),
-(1, 23),
-(2, 24),
-(1, 25),
-(2, 2),
-(2, 2),
-(2, 22),
-(1, 23),
-(2, 24),
-(1, 25);
+(3, 3),
+(4, 4),
+(5, 5);
 
 INSERT INTO askLeic.vote_on_answer (vote_id, answer_id)
 VALUES 
 (1, 1),
-(2, 1),
-(1, 2),
 (2, 2),
-(1, 3),
-(2, 3),
-(1, 4),
-(2, 4),
-(1, 5),
-(2, 5),
-(1, 6),
-(2, 6),
-(1, 1),
-(2, 2),
-(1, 3),
-(2, 4),
-(1, 5),
-(2, 6);
+(3, 3),
+(4, 4),
+(5, 5);
 
 INSERT INTO askLeic.user_has_notification (notification_id, user_id)
 VALUES 
@@ -512,21 +346,4 @@ VALUES
 (2, 15),
 (3, 20),
 (4, 25),
-(5, 30),
-(6, 35),
-(7, 40),
-(8, 45),
-(9, 50),
-(10, 55),
-(11, 60),
-(12, 65),
-(13, 70),
-(14, 75),
-(15, 80),
-(16, 85),
-(17, 90),
-(18, 95),
-(19, 100),
-(20, 5),
-(21, 10),
-(22, 15);
+(5, 30);
