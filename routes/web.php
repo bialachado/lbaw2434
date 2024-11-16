@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AboutController;
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\CardController;
@@ -7,6 +8,10 @@ use App\Http\Controllers\ItemController;
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\ContactsController;
+use App\Http\Controllers\MainFeatures;
+use App\Http\Controllers\MainFeaturesController;
+use App\Http\Controllers\SuggestionsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -52,4 +57,22 @@ Route::controller(LoginController::class)->group(function () {
 Route::controller(RegisterController::class)->group(function () {
     Route::get('/register', 'showRegistrationForm')->name('register');
     Route::post('/register', 'register');
+});
+
+
+//STATIC PAGES
+Route::controller(AboutController::class)->group(function () {
+    Route::get('/about','showAbout')->name('about_us');
+});
+
+Route::controller(MainFeaturesController::class)->group(function(){
+    Route::get('/mainFeatures', 'showMainFeatures')->name('main_features');
+});
+
+Route::controller(SuggestionsController::class)->group(function(){
+    Route::get('/suggestions','showSuggestions')->name('suggestions');
+});
+
+Route::controller(ContactsController::class)->group(function(){
+    Route::get('/contacts','showContacts')->name('contacts');
 });
