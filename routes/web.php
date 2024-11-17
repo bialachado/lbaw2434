@@ -12,6 +12,7 @@ use App\Http\Controllers\ContactsController;
 use App\Http\Controllers\MainFeatures;
 use App\Http\Controllers\MainFeaturesController;
 use App\Http\Controllers\SuggestionsController;
+use App\Http\Controllers\UserProfileController;
 
 /*
 |--------------------------------------------------------------------------
@@ -60,7 +61,7 @@ Route::controller(RegisterController::class)->group(function () {
 });
 
 
-//STATIC PAGES
+//STATIC PAGES-- will be changed later into a get only (no controllers)
 Route::controller(AboutController::class)->group(function () {
     Route::get('/about','showAbout')->name('about_us');
 });
@@ -75,4 +76,10 @@ Route::controller(SuggestionsController::class)->group(function(){
 
 Route::controller(ContactsController::class)->group(function(){
     Route::get('/contacts','showContacts')->name('contacts');
+});
+
+
+// USER PAGES
+Route::controller(UserProfileController::class)->group(function(){
+    Route::get('/userProfile','showUserProfile')->name('userProfile');
 });
