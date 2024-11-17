@@ -7,6 +7,10 @@ use Illuminate\Http\Request;
 class ContactsController extends Controller
 {
     public function showContacts(){
-        return view('pages.static.contacts');
+        $data = array(
+            'title' => "Contact Us",
+            'contacts' => ['eu', 'tu', 'ela', 'outra ela']   
+        );
+        return view('pages.static.contacts') -> with($data);
     }
 }

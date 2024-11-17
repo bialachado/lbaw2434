@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 class AboutController extends Controller
 {
     public function showAbout(){
-        return view('pages.static.about');
+        $title = "About Us";
+        return view('pages.static.about') -> with('title', $title);
     }
 }

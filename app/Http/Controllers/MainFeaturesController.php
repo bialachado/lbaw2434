@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 class MainFeaturesController extends Controller
 {
     public function showMainFeatures(){
-        return view('pages.static.mainFeatures');
+        $title = "Main Features";
+        return view('pages.static.mainFeatures') -> with('title',$title);
     }
 }

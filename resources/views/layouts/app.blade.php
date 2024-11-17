@@ -30,7 +30,10 @@
             </header>
             <section id="content">
                 @yield('content')
-            </section>
+            </section>     
         </main>
+        <footer id="everywhere_footer">
+            <p>Always at the bottom :D</p>
+        </footer>
     </body>
 </html>
