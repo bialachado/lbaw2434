@@ -9,10 +9,11 @@ use App\Http\Controllers\ItemController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\ContactsController;
-use App\Http\Controllers\MainFeatures;
+use App\Http\Controllers\HomePageController;
 use App\Http\Controllers\MainFeaturesController;
 use App\Http\Controllers\SuggestionsController;
 use App\Http\Controllers\UserProfileController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -25,10 +26,17 @@ use App\Http\Controllers\UserProfileController;
 |
 */
 
-// Home
-Route::redirect('/', '/login');
+//Route::redirect('/', '/login');
 
-// Cards
+Route::redirect('/', '/home');
+
+// Home
+Route::controller(HomePageController::class)->group(function(){
+    Route::get('/home', 'showHomePage')->name('home');
+});
+
+
+// Cards -- TEMPLATE (DELETE LATER)
 Route::controller(CardController::class)->group(function () {
     Route::get('/cards', 'list')->name('cards');
     Route::get('/cards/{id}', 'show');

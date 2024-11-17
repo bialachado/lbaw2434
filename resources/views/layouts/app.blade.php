@@ -23,9 +23,11 @@
     <body>
         <main>
             <header>
-                <h1><a href="{{ url('/cards') }}">Thingy!</a></h1>
+                <h1><a href="{{ url('/') }}">ASK LEIC!</a></h1>
                 @if (Auth::check())
                     <a class="button" href="{{ url('/logout') }}"> Logout </a> <span>{{ Auth::user()->name }}</span>
+                    @else
+                    <a class="button" href="{{ url('/login') }}">Login</a>
                 @endif
             </header>
             <section id="content">
@@ -33,7 +35,20 @@
             </section>     
         </main>
         <footer id="everywhere_footer">
-            <p>Always at the bottom :D</p>
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a class="nav-link" href="/about">About Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/mainFeatures">Main Features</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/suggestions">Suggestions</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/contacts">Contact Us</a>
+                </li>
+            </ul>
         </footer>
     </body>
 </html>
