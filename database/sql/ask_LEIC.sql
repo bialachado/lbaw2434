@@ -133,7 +133,7 @@ CREATE TABLE report ( -- R09
 CREATE TABLE answer ( --R10
     answer_id SERIAL PRIMARY KEY NOT NULL,
     content TEXT NOT NULL CHECK(LENGTH(content) <= 1500),
-    created_date TIMESTAMP NOT NULL CHECK (created_date <= CURRENT_DATE),
+    created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     edited_date TIMESTAMP CHECK (edited_date IS NULL OR edited_date > created_date),
     verified BOOLEAN NOT NULL DEFAULT FALSE
 );
