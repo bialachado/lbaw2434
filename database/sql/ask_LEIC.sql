@@ -65,7 +65,7 @@ CREATE TYPE report_types AS ENUM ('answer_report', 'question_report');
 ----------------------
 -- TABLE CREATION
 ----------------------
-CREATE TABLE "user" ( -- R01
+CREATE TABLE "user" ( -- R01 -- as aspas significa que e case sensitive
     user_id SERIAL PRIMARY KEY NOT NULL,
     user_name TEXT UNIQUE NOT NULL CHECK (LENGTH(user_name) BETWEEN 3 AND 20),
     first_name TEXT NOT NULL,
