@@ -160,6 +160,135 @@ paths:
       responses:
         '200':
           description: 'Ok. Show view profile UI'
- 
+        '404':
+          description: 'User not found.'
 
  
+ /questions:
+    get:
+      operationId: R107
+      summary: 'R107: List Questions'
+      description: 'Retrieve a list of questions posted on the platform. Access: PUB'
+      tags:
+        - 'M03: Questions'
+      parameters:
+        - in: query
+          name: tag
+          schema:
+            type: string
+          required: false
+          description: 'Filter questions by tag.'
+      responses:
+        '200':
+          description: 'List of questions retrieved successfully.'
+        '400':
+          description: 'Invalid request.'
+post:
+      operationId: R108
+      summary: 'R108: Post a Question'
+      description: 'Allows authenticated users to post a new question. Access: USR'
+      tags:
+        - 'M03: Questions'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                content:
+                  type: string
+                tags:
+                  type: array
+                  items:
+                    type: string
+              required:
+                - title
+                - content
+      responses:
+        '201':
+          description: 'Question posted successfully.'
+        '403':
+          description: 'Unauthorized action.'
+
+  /questions/{id}:
+    get:
+      operationId: R109
+      summary: 'R109: View Question'
+      description: 'View the details of a specific question. Access: PUB'
+      tags:
+        - 'M03: Questions'
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: 'ID of the question to retrieve.'
+      responses:
+        '200':
+          description: 'Question retrieved successfully.'
+        '404':
+          description: 'Question not found.'
+
+  /answers:
+    post:
+      operationId: R110
+      summary: 'R110: Post an Answer'
+      description: 'Allows authenticated users to post an answer to a question. Access: USR'
+      tags:
+        - 'M04: Answers'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                content:
+                  type: string
+                question_id:
+                  type: integer
+              required:
+                - content
+                - question_id
+      responses:
+        '201':
+          description: 'Answer posted successfully.'
+        '403':
+          description: 'Unauthorized action.'
+
+  /search:
+    get:
+      operationId: R111
+      summary: 'R111: Search'
+      description: 'Search for questions or answers using keywords. Access: PUB'
+      tags:
+        - 'M05: Search'
+      parameters:
+        - in: query
+          name: query
+          schema:
+            type: string
+          required: true
+          description: 'Search term.'
+      responses:
+        '200':
+          description: 'Search results returned successfully.'
+        '400':
+          description: 'Invalid search term.'
+
+  /admin/users:
+    get:
+      operationId: R112
+      summary: 'R112: List Users'
+      description: 'Retrieve a list of all users. Access: ADM'
+      tags:
+        - 'M06: User Administration and Static Pages'
+      responses:
+        '200':
+          description: 'List of users retrieved successfully.'
+        '403':
+          description: 'Unauthorized access.'
