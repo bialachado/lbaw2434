@@ -8,11 +8,11 @@ use App\Models\User;
 
 class ModeratorUser extends Model
 {
-    protected $table = 'moderator';
+    protected $table = 'askleic.moderator';
 
     protected $primaryKey = 'moderator_id';
 
-    public $timestamp = false;
+    public $timestamps = false;
 
     protected $fillable = [
         'moderator_id',

@@ -4,10 +4,13 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\AdminUser;
+use App\Models\ModeratorUser;
+use App\Models\VerifiedUser;
 
 class User extends Model
 {
-    protected $table = '"user"';
+    protected $table = 'askleic.user';
 
     protected $primaryKey = 'user_id';
 
@@ -25,5 +28,20 @@ class User extends Model
     public function setPasswordAttribute($value)
     {
         $this->attributes['password'] = bcrypt($value);
+    }
+
+    public function admin()
+    {
+        return $this->hasOne(AdminUser::class, 'user_id', 'admin_id');
+    }
+
+    public function moderator()
+    {
+        return $this->hasOne(ModeratorUser::class, 'user_id', 'moderator_id');
+    }
+
+    public function verifiedUser()
+    {
+        return $this->hasOne(VerifiedUser::class, 'user_id', 'user_id');
     }
 }
