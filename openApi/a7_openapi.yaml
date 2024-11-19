@@ -19,7 +19,8 @@ tags:
   - name: 'M03: Questions'
   - name: 'M04: Answer'
   - name: 'M05: Search'
-  - name: 'M06: User Administration, Moderation and Static pages'
+  - name: 'M06: User Administration and Static pages'
+  - name: 'M07: User Moderation'
 
 paths:
 

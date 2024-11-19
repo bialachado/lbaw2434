@@ -13,9 +13,15 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $path = base_path('database/sql/ask_LEIC.sql');
-        $sql = file_get_contents($path);
-        DB::unprepared($sql);
-        $this->command->info('Database seeded!');
+        $schemaPath = base_path('database/sql/ask_LEIC.sql');
+        $schemaSql = file_get_contents($schemaPath);
+        DB::unprepared($schemaSql);
+        $this->command->info('Database schema seeded!');
+
+        $populatePath = base_path('database/sql/populate.sql');
+        $populateSql = file_get_contents($populatePath);
+        DB::unprepared($populateSql);
+        $this->command->info('Database population seeded!');
+
     }
 }
