@@ -8,6 +8,7 @@ use App\Models\AdminUser;
 use App\Models\ModeratorUser;
 use App\Models\VerifiedUser;
 use App\Models\UserPostsAnswer;
+use App\Models\Question;
 
 class User extends Model
 {
@@ -56,5 +57,8 @@ class User extends Model
         )->using(UserPostsAnswer::class); 
     }
 
-
+    public function questions()
+    {
+        return $this->hasMany(Question::class, 'author_id', 'user_id');
+    }
 }
