@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
+use App\Models\UserPostsAnswers;
 
 class Answer extends Model
 {
@@ -50,4 +51,13 @@ class Answer extends Model
         });
     }
 
+    public function users()
+    {
+        return $this->belongsToMany(
+            User::class, 
+            'askleic.user_posts_answer', 
+            'answer_id',                 
+            'user_id'                    
+        )->using(UserPostsAnswer::class);
+    }
 }

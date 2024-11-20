@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models\AdminUser;
 use App\Models\ModeratorUser;
 use App\Models\VerifiedUser;
-use App\Models\
+use App\Models\UserPostsAnswer;
 
 class User extends Model
 {
@@ -49,7 +49,12 @@ class User extends Model
     public function answers()
     {
         return $this->belongsToMany(
-            Answer::class
-        )
+            Answer::class, 
+            'askleic.user_posts_answer',
+            'user_id',                  
+            'answer_id'                 
+        )->using(UserPostsAnswer::class); 
     }
+
+
 }
