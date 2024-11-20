@@ -29,7 +29,7 @@ class Vote extends Model
           return $this->belongsTo(User::class, 'user_id', 'user_id');
       }
   
-      /*
+      
       public function question()
       {
           return $this->hasOneThrough(Question::class, VoteOnQuestion::class, 'vote_id', 'question_id', 'vote_id', 'question_id');
@@ -39,5 +39,14 @@ class Vote extends Model
       {
           return $this->hasOneThrough(Answer::class, VoteOnAnswer::class, 'vote_id', 'answer_id', 'vote_id', 'answer_id');
       }
-          */
+      
+      public function scopeUpvotes($query)
+      {
+        return $query->where('vote_type', true);
+      }
+      
+      public function scopeDownvotes($query)
+      {
+        return $query->where('vote_type', false);
+      }
 }
