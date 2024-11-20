@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models\AdminUser;
 use App\Models\ModeratorUser;
 use App\Models\VerifiedUser;
+use App\Models\
 
 class User extends Model
 {
@@ -43,5 +44,12 @@ class User extends Model
     public function verifiedUser()
     {
         return $this->hasOne(VerifiedUser::class, 'user_id', 'user_id');
+    }
+
+    public function answers()
+    {
+        return $this->belongsToMany(
+            Answer::class
+        )
     }
 }

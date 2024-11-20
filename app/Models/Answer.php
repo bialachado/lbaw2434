@@ -49,4 +49,5 @@ class Answer extends Model
             $answer->edited_date = Carbon::now();  // Update the edited_date on update
         });
     }
+
 }
