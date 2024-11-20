@@ -50,4 +50,16 @@ class Question extends Model
     {
         return $this->belongsTo(User::class, 'author_id', 'user_id');
     }
+
+    public function votes()
+    {
+        return $this->hasManyThrough(
+            Vote::class, // Modelo de destino
+            VoteOnQuestion::class, // Modelo intermediário
+            'question_id', // FK no modelo intermediário para a pergunta
+            'vote_id', // FK no modelo intermediário para o voto
+            'question_id', // Chave local no modelo `Question`
+            'vote_id' // Chave no modelo `Vote`
+        );
+    }
 }
