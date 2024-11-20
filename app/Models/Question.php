@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Answer;
+use App\Models\AnswerToQuestion;
 use Carbon\Carbon;
 
 class Question extends Model
@@ -61,5 +63,15 @@ class Question extends Model
             'question_id', // Chave local no modelo `Question`
             'vote_id' // Chave no modelo `Vote`
         );
+    }
+
+    public function answers()
+    {
+        return $this->belongsToMany(
+            Answer::class,         
+            'askleic.answer_to_question', 
+            'question_id',          
+            'answer_id'             
+        )->using(AnswerToQuestion::class); 
     }
 }
