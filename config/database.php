@@ -73,8 +73,9 @@ return [
             'password' => env('DB_PASSWORD', ''),
             'charset' => 'utf8',
             'prefix' => '',
+            'schema' => env('DB_SCHEMA', 'askLeic'), // Updated this to 'askLeic'
             'prefix_indexes' => true,
-            'search_path' => env('DB_SCHEMA', 'public'),
+            //'search_path' => env('DB_SCHEMA', 'public'),
             'sslmode' => 'prefer',
         ],
 

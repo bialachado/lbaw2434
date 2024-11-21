@@ -3,7 +3,7 @@
 use App\Http\Controllers\AboutController;
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\CardController;
+
 use App\Http\Controllers\ItemController;
 
 use App\Http\Controllers\Auth\LoginController;
@@ -36,19 +36,6 @@ Route::controller(HomePageController::class)->group(function(){
 });
 
 
-// Cards -- TEMPLATE (DELETE LATER)
-Route::controller(CardController::class)->group(function () {
-    Route::get('/cards', 'list')->name('cards');
-    Route::get('/cards/{id}', 'show');
-});
-
-
-// API
-Route::controller(CardController::class)->group(function () {
-    Route::put('/api/cards', 'create');
-    Route::delete('/api/cards/{card_id}', 'delete');
-});
-
 Route::controller(ItemController::class)->group(function () {
     Route::put('/api/cards/{card_id}', 'create');
     Route::post('/api/item/{id}', 'update');
@@ -60,7 +47,8 @@ Route::controller(ItemController::class)->group(function () {
 Route::controller(LoginController::class)->middleware('guest')->group(function () {
     Route::get('/login', 'showLoginForm')->name('login');
     Route::post('/login', 'authenticate');
-    Route::get('/logout', 'logout')->name('logout');
+    //Route::get('/logout', 'logout')->name('logout');
+    Route::post('/logout', 'logout')->name('logout');
 });
 
 Route::controller(RegisterController::class)->middleware('guest')->group(function () {
@@ -69,7 +57,7 @@ Route::controller(RegisterController::class)->middleware('guest')->group(functio
 });
 
 
-//STATIC PAGES-- will be changed later into a get only (no controllers)
+//STATIC PAGES -- will be changed later into a get only (no controllers)
 Route::controller(AboutController::class)->group(function () {
     Route::get('/about','showAbout')->name('about_us');
 });

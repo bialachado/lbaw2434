@@ -15,6 +15,8 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
+    protected $table = 'askleic.user';
+    protected $primaryKey = 'user_id';
     // Don't add create and update timestamps in database.
     public $timestamps  = false;
 
@@ -49,11 +51,5 @@ class User extends Authenticatable
         'password' => 'hashed',
     ];
 
-    /**
-     * Get the cards for a user.
-     */
-    public function cards(): HasMany
-    {
-        return $this->hasMany(Card::class);
-    }
+   
 }

@@ -31,7 +31,7 @@ TRUNCATE TABLE askLeic.user_has_notification CASCADE;
 --------------------------------------------------------
 --POPULATE
 --------------------------------------------------------
-INSERT INTO askLeic."user" (user_name, first_name, last_name, email_address, password, description)
+INSERT INTO askLeic."user" (name, first_name, last_name, email, password, description)
 VALUES 
 ('ana.silva', 'Ana', 'Silva', 'ana.silva@example.com', 'Ana$1234', 'Estudante de L.EIC apaixonada por desenvolvimento de software.'),
 ('bruno.santos', 'Bruno', 'Santos', 'bruno.santos@example.com', 'Bruno@2024', 'Futuro engenheiro com interesse em machine learning.'),

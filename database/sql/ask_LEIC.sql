@@ -67,10 +67,10 @@ CREATE TYPE report_types AS ENUM ('answer_report', 'question_report');
 ----------------------
 CREATE TABLE "user" ( -- R01
     user_id SERIAL PRIMARY KEY NOT NULL,
-    user_name TEXT UNIQUE NOT NULL CHECK (LENGTH(user_name) BETWEEN 3 AND 20),
-    first_name TEXT NOT NULL,
-    last_name TEXT NOT NULL,
-    email_address TEXT UNIQUE NOT NULL,
+    name TEXT UNIQUE NOT NULL CHECK (LENGTH(name) BETWEEN 3 AND 20),
+    first_name TEXT ,--NOT NULL,
+    last_name TEXT ,--NOT NULL,
+    email TEXT UNIQUE NOT NULL,
     password TEXT NOT NULL CHECK (LENGTH(password) >= 6),
     description TEXT CHECK (LENGTH(description) <= 150)
 );
@@ -369,7 +369,7 @@ END $$;
 -- Cria a função `user_username_search_update`
 CREATE OR REPLACE FUNCTION user_username_search_update() RETURNS TRIGGER AS $$
 BEGIN
-    NEW.username_tsvectors := to_tsvector('english', NEW.user_name);
+    NEW.username_tsvectors := to_tsvector('english', NEW.name);
     RETURN NEW;
 END $$ LANGUAGE plpgsql;
 
