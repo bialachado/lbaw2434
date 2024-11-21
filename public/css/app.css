@@ -1,18 +1,34 @@
+@import url('https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&display=swap');
 body {
-    background-color: #ffffff;
-    color: #9b4dca;
+    background-color: #fafafa;
+    color: #8C0000;
   }
-  main > header {
-    display: grid;
-    grid-template-columns: 1fr auto auto;
+  header {
+    display: flex;
     align-items: center;
-    background-color: #d2afe7;
-    padding: 1em;
-    margin: 1em;
+    justify-content: space-between; /* Space between logo and button */
+    position: fixed;
+    width: 100%;
+    background-color: #ffffff; /* Header background color */
+    padding: 0.5em 1em; /* Adjust padding for spacing */
+    z-index: 1000; /* Keep header above content */
+    top: 0; /* Sticks header to the top */
+}
+
+
+  main {
+    padding-top: 110px; /* Adjust this value based on header height */
   }
-  main > header h1 {
+
+  header h1 {
     margin: 0;
-  }
+    font-size: 0; /* Hide the text visually */
+    background: url(../logo.png) no-repeat center;
+    background-size: contain; /* Ensures logo scales properly */
+    width: 150px; /* Adjust to control logo size */
+    height: 50px; /* Adjust to control logo size */
+}
+
   main > header a.button {
     margin: 1em;
     justify-self: center;
@@ -86,7 +102,7 @@ body {
     margin: 0 auto;
     padding: 1em;
     max-width: 20em;
-    border: 1px solid #d2afe7;
+    border: 1px solid #ffffff;
   }
   #content > form .error {
     font-weight: bold;
@@ -141,23 +157,23 @@ body {
    * Some styles might be missing
    **/
   button {
-    background-color: #9b4dca;
-    border-color: #9b4dca;
+    background-color: #8C0000;
+    border-color: #8C0000;
   }
   a.button {
-    background-color: #9b4dca;
-    border-color: #9b4dca;
+    background-color: #8C0000;
+    border-color: #8C0000;
   }
   a.button.button-outline {
-    color: #9b4dca;
+    color: #8C0000;
   }
   a {
-    color: #9b4dca;
+    color: #8C0000;
   }
   input[type=text]:focus,
   input[type=email]:focus,
   input[type=password]:focus {
-    border-color: #9b4dca;
+    border-color: #8C0000;
   }
   
 
@@ -166,10 +182,10 @@ body {
     bottom: 0;
     left: 0;
     width: 100%;
-    background-color: #333;
+    background-color:#8C0000;
     color: white;
     text-align: center;
-    padding: 10px 0;
+    padding: 10px 0 10px 0;
     z-index: 1000; 
 }
 

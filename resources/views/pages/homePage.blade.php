@@ -3,77 +3,94 @@
 @section('content')
 
 <!-- css so para facilitar visão -->
+
 <style>
-    .home-page {
-        padding: 20px;
-        font-family: Arial, sans-serif;
-    }
+/* General Page Style */
 
-    .home-page h1 {
-        text-align: center;
-        color: #2c3e50;
-        font-size: 2.5em;
-        margin-bottom: 10px;
-    }
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #f8f8f8;
+    color: #333;
+    line-height: 1.6;
+}
 
-    .home-page h2 {
-        text-align: center;
-        color: #34495e;
-        font-size: 1.5em;
-        margin-bottom: 30px;
-    }
 
-    .questions {
-        max-width: 800px;
-        margin: 0 auto;
-    }
+/* Main Content Styles */
+.home-page {
+    padding: 30px;
+    color: #333;
+}
 
-    .questions ul {
-        list-style-type: none;
-        padding: 0;
-    }
+.home-page h1 {
+    text-align: center;
+    color: #8C0000;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
 
-    .questions li {
-        background: #ecf0f1;
-        margin: 15px 0;
-        padding: 15px;
-        border-radius: 8px;
-        box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
+.home-page h2 {
+    text-align: center;
+    color: #8C0000;
+    font-size: 1.6em;
+    margin-bottom: 40px;
+    font-weight: 500;
+}
 
-    .questions li:hover {
-        transform: scale(1.02);
-        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
-    }
+.questions {
+    max-width: 700px;
+    margin: 0 auto;
+}
 
-    .questions li a {
-        text-decoration: none;
-        color: #2980b9;
-    }
+.questions ul {
+    list-style-type: none;
+    padding: 0;
+}
 
-    .questions li a h3 {
-        margin: 0 0 10px;
-        font-size: 1.3em;
-    }
+.questions li {
+    background: #ffffff;
+    margin: 20px 0;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
 
-    .questions p {
-        margin: 0 0 10px;
-        color: #7f8c8d;
-    }
+.questions li:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.1);
+}
 
-    .questions small {
-        color: #95a5a6;
-        font-size: 0.9em;
-    }
+.questions li a {
+    text-decoration: none;
+    color: #8C0000;
+    font-weight: 500;
+}
+
+.questions li a h3 {
+    margin: 0;
+    font-size: 1.4em;
+}
+
+.questions p {
+    margin: 10px 0;
+    color: #777;
+    font-size: 1em;
+}
+
+.questions small {
+    color: #aaa;
+    font-size: 0.85em;
+}
+
 </style>
 
 <!-- fim css -->
-
-
+<!-- Main Content -->
 <div class="home-page">
+    
     <h1>{{ $title }}</h1>
-    <h2>{{ $description }}</h2>
 
     <div class="questions">
         @if ($latestQuestions->isEmpty())
@@ -93,5 +110,6 @@
         @endif
     </div>
 </div>
+
 
 @endsection
