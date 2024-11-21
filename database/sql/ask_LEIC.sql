@@ -58,10 +58,6 @@ CREATE TYPE answer_notification_types AS ENUM ('Voted_up', 'Voted_down', 'Reply'
 -- Tipo ENUM para tipos de votos
 CREATE TYPE vote_types AS ENUM ('upvote', 'downvote');
 
--- Tipo ENUM para tipos de reports
-CREATE TYPE report_types AS ENUM ('answer_report', 'question_report');
-
-
 ----------------------
 -- TABLE CREATION
 ----------------------
@@ -124,7 +120,6 @@ CREATE TABLE badge ( --R08
 CREATE TABLE report ( -- R09
     report_id SERIAL PRIMARY KEY NOT NULL,
     motive TEXT NOT NULL CHECK(LENGTH(motive) <= 1500),
-    report_type report_types NOT NULL, -- confirmar
     date TIMESTAMP NOT NULL,
     reporter_id INTEGER NOT NULL,
     FOREIGN KEY (reporter_id) REFERENCES askLeic."user"(user_id)

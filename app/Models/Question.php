@@ -6,9 +6,13 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Answer;
 use App\Models\AnswerToQuestion;
-use App\Models\VoteOnQuestion;
 use App\Models\Vote;
+use App\Models\VoteOnQuestion;
+use App\Models\Report;
+use App\Models\QuestionReports;
+
 use Carbon\Carbon;
+
 
 class Question extends Model
 {
@@ -73,5 +77,15 @@ class Question extends Model
             'question_id',          
             'answer_id'             
         )->using(AnswerToQuestion::class); 
+    }
+
+    public function reports()
+    {
+        return $this->belongsToMany(
+            Report::class,
+            'askleic.question_reports',
+            'question_id',
+            'report_id'
+        )->using(QuestionReports::class);
     }
 }
