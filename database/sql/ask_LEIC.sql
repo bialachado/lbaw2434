@@ -120,7 +120,7 @@ CREATE TABLE badge ( --R08
 CREATE TABLE report ( -- R09
     report_id SERIAL PRIMARY KEY NOT NULL,
     motive TEXT NOT NULL CHECK(LENGTH(motive) <= 1500),
-    date TIMESTAMP NOT NULL,
+    date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     reporter_id INTEGER NOT NULL,
     FOREIGN KEY (reporter_id) REFERENCES askLeic."user"(user_id)
 );

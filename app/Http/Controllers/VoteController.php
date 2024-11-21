@@ -38,7 +38,7 @@ class VoteController extends Controller
         ], 201);
     }
 
-    public function createVoteQuestion(Request $request, $answerId)
+    public function createVoteAnswer(Request $request, $answerId)
     {
         $user = auth()->user();
 

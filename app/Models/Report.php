@@ -18,9 +18,7 @@ class Report extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'report_id',
         'motive',
-        'date',
         'reporter_id'
     ];
 
