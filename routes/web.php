@@ -95,3 +95,5 @@ Route::controller(UserProfileController::class)->group(function(){
 
 
 Route::get('/questions/{id}', [QuestionController::class, 'show'])->name('question.show');
+
+Route::post('/questions/{id}/answers', [QuestionController::class, 'storeAnswer'])->name('answers.store');
