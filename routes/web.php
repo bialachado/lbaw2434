@@ -13,7 +13,7 @@ use App\Http\Controllers\HomePageController;
 use App\Http\Controllers\MainFeaturesController;
 use App\Http\Controllers\SuggestionsController;
 use App\Http\Controllers\UserProfileController;
-
+use App\Http\Controllers\QuestionController;
 
 /*
 |--------------------------------------------------------------------------
@@ -78,3 +78,9 @@ Route::controller(ContactsController::class)->group(function(){
 Route::controller(UserProfileController::class)->group(function(){
     Route::get('/userProfile','showUserProfile')->name('userProfile');
 });
+
+
+
+Route::get('/questions/{id}', [QuestionController::class, 'show'])->name('question.show');
+
+Route::post('/questions/{id}/answers', [QuestionController::class, 'storeAnswer'])->name('answers.store');

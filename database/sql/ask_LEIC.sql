@@ -65,7 +65,7 @@ CREATE TYPE report_types AS ENUM ('answer_report', 'question_report');
 ----------------------
 -- TABLE CREATION
 ----------------------
-CREATE TABLE "user" ( -- R01
+CREATE TABLE "user" ( -- R01 -- as aspas significa que e case sensitive
     user_id SERIAL PRIMARY KEY NOT NULL,
     name TEXT UNIQUE NOT NULL CHECK (LENGTH(name) BETWEEN 3 AND 20),
     first_name TEXT ,--NOT NULL,
@@ -102,7 +102,7 @@ CREATE TABLE question ( -- R06
     question_id SERIAL PRIMARY KEY NOT NULL,
     title TEXT NOT NULL CHECK(LENGTH(title) <= 150),
     content TEXT NOT NULL CHECK(LENGTH(content) <= 1500),
-    created_date TIMESTAMP NOT NULL CHECK (created_date <= CURRENT_DATE),
+    created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     edited_date TIMESTAMP CHECK (edited_date IS NULL OR created_date < edited_date),
     author_id INTEGER NOT NULL,
     FOREIGN KEY (author_id) REFERENCES askLeic."user"(user_id)
@@ -133,7 +133,7 @@ CREATE TABLE report ( -- R09
 CREATE TABLE answer ( --R10
     answer_id SERIAL PRIMARY KEY NOT NULL,
     content TEXT NOT NULL CHECK(LENGTH(content) <= 1500),
-    created_date TIMESTAMP NOT NULL CHECK (created_date <= CURRENT_DATE),
+    created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     edited_date TIMESTAMP CHECK (edited_date IS NULL OR edited_date > created_date),
     verified BOOLEAN NOT NULL DEFAULT FALSE
 );
