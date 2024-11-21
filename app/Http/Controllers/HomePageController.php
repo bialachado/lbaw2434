@@ -3,16 +3,22 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Question;
+
 
 class HomePageController extends Controller
 {
 
     public function showHomePage(){
-        $data = array (
-            'title' => "HomePage",
-            'description' => "this is the main page, welcome"
-        );
-        return view('pages.homePage') -> with($data);
+        $title = "Home Page";
+        $description = "Welcome to our platform! Here are the latest questions.";
+
+        // 8 questões mais recentes
+        $latestQuestions = Question::orderBy('created_date', 'desc')
+                                   ->take(8)
+                                   ->get();
+
+        return view('pages.homePage', compact('title', 'description', 'latestQuestions'));
     }
 
 }
