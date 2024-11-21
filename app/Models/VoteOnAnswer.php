@@ -4,13 +4,22 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 
-class VoteOnAnswer extends Model
+class VoteOnAnswer extends Pivot
 {
     use HasFactory;
 
-    protected $table = 'askleic.vote_on_answer'; // Nome da tabela
-    public $timestamps = false; // Se a tabela não usa timestamps
+    // tabela associada
+    protected $table = 'askleic.vote_on_answer';
+
+    // Sem primary key individual (chave composta)
+    protected $primaryKey = null;
+
+    public $incrementing = false;
+
+    // Sem timestamps
+    public $timestamps = false;
 
     protected $fillable = [
         'vote_id',

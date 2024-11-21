@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Answer;
 use App\Models\AnswerToQuestion;
+use App\Models\VoteOnQuestion;
+use App\Models\Vote;
 use Carbon\Carbon;
 
 class Question extends Model
@@ -55,14 +57,12 @@ class Question extends Model
 
     public function votes()
     {
-        return $this->hasManyThrough(
-            Vote::class, // Modelo de destino
-            VoteOnQuestion::class, // Modelo intermediário
-            'question_id', // FK no modelo intermediário para a pergunta
-            'vote_id', // FK no modelo intermediário para o voto
-            'question_id', // Chave local no modelo `Question`
-            'vote_id' // Chave no modelo `Vote`
-        );
+        return $this->belongsToMany(
+            Vote::class, 
+            'askleic.vote_on_question', 
+            'question_id',  
+            'vote_id' 
+        )->using(VoteOnQuestion::class); 
     }
 
     public function answers()

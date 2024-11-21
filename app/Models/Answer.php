@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
 use App\Models\UserPostsAnswers;
+use App\Models\Vote;
+use App\Models\VoteOnAnswer;
 
 class Answer extends Model
 {
@@ -59,5 +61,15 @@ class Answer extends Model
             'answer_id',                 
             'user_id'                    
         )->using(UserPostsAnswer::class);
+    }
+
+    public function votes()
+    {
+        return $this->belongsToMany(
+            Vote::class, 
+            'askleic.vote_on_answer', 
+            'answer_id',  
+            'vote_id' 
+        )->using(VoteOnAnswer::class); 
     }
 }
