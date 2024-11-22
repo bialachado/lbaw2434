@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* Geral */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #fafafa;
+    font-family: 'Epilogue', sans-serif;
+    color: #333;
+}
+
+/* Título Principal */
+.profile-title {
+    text-align: center;
+    color: #8C0000;
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+/* Container Geral */
+.user-profile-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Caixa Geral para My Info e My Questions */
+.container-box {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    padding: 20px;
+}
+
+/* Título das Caixas */
+.container-box h2 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+    font-size: 1.8em;
+    border-bottom: 2px solid #8C0000;
+    padding-bottom: 5px;
+}
+
+/* Parágrafos */
+.container-box p {
+    margin: 10px 0;
+    color: #34495e;
+    font-size: 1.1em;
+}
+
+/* Negrito */
+.container-box strong {
+    color: #2c3e50;
+}
+
+/* Botão Primário (Editar Perfil) */
+.container-box .btn-primary {
+    margin-top: 10px;
+    display: inline-block;
+    background-color: #8C0000;
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 1em;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.container-box .btn-primary:hover {
+    background-color: #6a0000;
+}
+
+/* Lista de My Questions */
+.user-questions ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.user-questions li {
+    background: #ecf0f1;
+    margin: 15px 0;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.user-questions li:hover {
+    transform: scale(1.02);
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.user-questions li a {
+    text-decoration: none;
+    color: #8C0000;
+    font-weight: bold;
+}
+
+.user-questions li a h3 {
+    margin: 0 0 10px;
+    font-size: 1.3em;
+}
+
+.user-questions p {
+    margin: 0;
+    color: #7f8c8d;
+}
+
+.user-questions small {
+    color: #aaa;
+    font-size: 0.85em;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .user-profile-container {
+        padding: 15px;
+    }
+
+    .container-box {
+        padding: 15px;
+    }
+
+    .profile-title {
+        font-size: 2em;
+    }
+
+    .container-box h2 {
+        font-size: 1.5em;
+    }
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-left: 10px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+.change-password-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.change-password-container h1 {
+    text-align: center;
+    color: #2c3e50;
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+    color: #2c3e50;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.btn-primary {
+    background-color: #8C0000;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #6b0000;
+}
+
+.alert {
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}

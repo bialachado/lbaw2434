@@ -22,14 +22,35 @@
     </head>
     <body>
         <main>
-            <header>
-                <h1><a href="{{ url('/') }}">ASK LEIC!</a></h1>
-                @if (Auth::check())
-                    <a class="button" href="{{ url('/logout') }}"> Logout </a> <span>{{ Auth::user()->name }}</span>
-                    @else
-                    <a class="button" href="{{ url('/login') }}">Login</a>
-                @endif
-            </header>
+        
+        <header>
+    <h1>
+        <a href="{{ url('/') }}">
+            <img src="{{ asset('logo.png') }}" alt="ASK LEIC Logo" class="logo">
+        </a>
+    </h1>
+    <div class="header-right">
+        @if (Auth::check())
+            <div class="user-dropdown">
+                <span class="user-icon">
+                    <!-- Acrescentar -->
+                    <img src="{{ asset('user-icon.png') }}" alt="User Icon">
+                </span>
+                <div class="dropdown-content">
+                    <p><strong>{{ Auth::user()->first_name }} {{ Auth::user()->last_name }}</strong></p>
+                    <a href="{{ route('userProfile', ['id' => Auth::id()]) }}">O meu perfil</a>
+                    <hr>
+                    <a href="{{ url('/logout') }}" class="logout-link">Logout</a>
+                </div>
+            </div>
+        @else
+            <a class="button" href="{{ url('/login') }}">Login</a>
+        @endif
+    </div>
+</header>
+
+
+
             <section id="content">
                 @yield('content')
             </section>     

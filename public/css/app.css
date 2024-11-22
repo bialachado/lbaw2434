@@ -1,209 +1,226 @@
+/* Importação da fonte */
 @import url('https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* Global Styles */
 body {
     background-color: #fafafa;
     color: #8C0000;
-  }
-  header {
+    font-family: 'Epilogue', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header Styles */
+header {
     display: flex;
     align-items: center;
-    justify-content: space-between; /* Space between logo and button */
+    justify-content: space-between; /* Espaço entre logo e opções */
     position: fixed;
     width: 100%;
-    background-color: #ffffff; /* Header background color */
-    padding: 0.5em 1em; /* Adjust padding for spacing */
-    z-index: 1000; /* Keep header above content */
-    top: 0; /* Sticks header to the top */
+    background-color: #ffffff;
+    padding: 0.5em 1em;
+    z-index: 1000;
+    top: 0;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-
-  main {
-    padding-top: 110px; /* Adjust this value based on header height */
-  }
-
-  header h1 {
+header h1 {
     margin: 0;
-    font-size: 0; /* Hide the text visually */
-    background: url(../logo.png) no-repeat center;
-    background-size: contain; /* Ensures logo scales properly */
-    width: 150px; /* Adjust to control logo size */
-    height: 50px; /* Adjust to control logo size */
+    width: 150px;
+    height: 50px;
 }
 
-  main > header a.button {
-    margin: 1em;
-    justify-self: center;
-  }
-  main > header span {
-    margin: 1em;
-    justify-self: center;
-  }
-  #cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-  }
-  #cards article.card {
-    display: flex;
-    flex-direction: column;
-    background-color: #d3edc3;
-    padding: 1em;
-    margin: 1em;
-  }
-  #cards article.card header {
+header h1 img.logo {
+    width: 100%; /* O logo ocupará toda a largura */
+    height: auto;
+    display: block;
+}
+
+/* Header Right Section */
+.header-right {
     display: flex;
     align-items: center;
-  }
-  #cards article.card header h2 {
-    flex-grow: 1;
-  }
-  #cards article.card header a.delete {
-    display: none;
-    font-size: 2.6rem;
-    margin-top: .5rem;
-    margin-bottom: 2.5rem;
-    line-height: 1.25;
-  }
-  #cards article.card header:hover a.delete {
-    display: inline;
-  }
-  #cards article.card li {
-    list-style-type: none;
-  }
-  #cards article.card li label {
-    display: flex;
-    align-items: baseline;
-  }
-  #cards article.card li label span {
-    margin-left: .5em;
-    flex-grow: 1;
-  }
-  #cards article.card li label a {
-    display: none;
-  }
-  #cards article.card li label:hover a {
-    display: inline;
-  }
-  #cards article.card input:checked + span {
-    text-decoration: var(--primary-color) solid line-through;
-  }
-  #cards article.card ul {
-    margin: 0;
-  }
-  #cards article.card form {
-    margin: 0;
-  }
-  #cards article.card input[type=text] {
-    background-color: white;
-    margin: 0;
-  }
-  #content label {
-    font-weight: normal;
-  }
-  #content > form {
-    margin: 0 auto;
-    padding: 1em;
-    max-width: 20em;
-    border: 1px solid #ffffff;
-  }
-  #content > form .error {
-    font-weight: bold;
-    color: #ff3333;
-  }
-  #content > form .success {
-    font-weight: bold;
-    color: #106af1;
-  }
-  #content > form input {
-    background-color: white;
-  }
-  @media (max-width: 70em) {
-    #cards {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    main > header {
-      display: grid;
-      grid-template-columns: 1fr auto;
-    }
-    main > header h1 {
-      grid-row-end: span 2;
-    }
-  }
-  @media (max-width: 40em) {
-    #cards {
-      grid-template-columns: 1fr;
-    }
-  }
-  @media (max-width: 25em) {
-    body {
-      margin: 0;
-    }
-    main > header {
-      margin: 0;
-      padding: 0.5em;
-    }
-    main > header span {
-      margin: 0;
-    }
-    #content form {
-      margin: 0;
-      max-width: 25em;
-    }
-    article.card {
-      margin: 0;
-      border-bottom: 1px solid rgba(96, 108, 118, 0.4);
-    }
-  }
-  /**
-   * Override milligram colors
-   * Some styles might be missing
-   **/
-  button {
-    background-color: #8C0000;
-    border-color: #8C0000;
-  }
-  a.button {
-    background-color: #8C0000;
-    border-color: #8C0000;
-  }
-  a.button.button-outline {
-    color: #8C0000;
-  }
-  a {
-    color: #8C0000;
-  }
-  input[type=text]:focus,
-  input[type=email]:focus,
-  input[type=password]:focus {
-    border-color: #8C0000;
-  }
-  
+    position: relative;
+}
 
-  #everywhere_footer {
+/* User Dropdown */
+.user-dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.user-dropdown .user-icon img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #8C0000;
+    transition: transform 0.2s;
+}
+
+.user-dropdown .user-icon img:hover {
+    transform: scale(1.1);
+}
+
+.user-dropdown .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 10px;
+    width: 200px;
+    z-index: 1000;
+}
+
+.user-dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.dropdown-content p {
+    margin: 0 0 10px;
+    font-weight: bold;
+    color: #333;
+}
+
+.dropdown-content a {
+    text-decoration: none;
+    display: block;
+    margin: 5px 0;
+    color: #8C0000;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.dropdown-content a:hover {
+    color: #6b0000;
+}
+
+.dropdown-content .logout-link {
+    color: #d9534f;
+    font-weight: bold;
+}
+
+.dropdown-content hr {
+    border: none;
+    border-top: 1px solid #ccc;
+    margin: 10px 0;
+}
+
+/* Main Content */
+main {
+    padding-top: 110px; /* Ajuste baseado no header fixo */
+}
+
+#content {
+    padding: 20px;
+}
+
+/* Buttons */
+button, a.button {
+    background-color: #8C0000;
+    border-color: #8C0000;
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1em;
+    transition: background-color 0.2s ease;
+}
+
+button:hover, a.button:hover {
+    background-color: #6b0000;
+}
+
+a.button.button-outline {
+    background-color: transparent;
+    color: #8C0000;
+    border: 2px solid #8C0000;
+}
+
+a.button.button-outline:hover {
+    background-color: #8C0000;
+    color: #fff;
+}
+
+/* Footer */
+#everywhere_footer {
     position: fixed;
     bottom: 0;
     left: 0;
     width: 100%;
-    background-color:#8C0000;
+    background-color: #8C0000;
     color: white;
     text-align: center;
-    padding: 10px 0 10px 0;
-    z-index: 1000; 
+    padding: 10px 0;
+    z-index: 1000;
 }
 
 .nav-list {
-  display: flex; 
-  list-style: none; 
-  margin: 0;
-  padding: 0;
-  justify-content: center; 
-  align-items: center; 
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+    align-items: center;
 }
 
-
 .nav-item {
-  margin-right: 20px;
+    margin-right: 20px;
 }
 
 .nav-link {
-  text-decoration: none; 
-  color: white; 
+    text-decoration: none;
+    color: white;
+    font-size: 0.9em;
+}
+
+/* Cards Layout */
+#cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+
+#cards article.card {
+    background-color: #d3edc3;
+    padding: 1em;
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+#cards article.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+#cards article.card header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#cards article.card header h2 {
+    font-size: 1.5em;
+    margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 70em) {
+    #cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 40em) {
+    #cards {
+        grid-template-columns: 1fr;
+    }
 }

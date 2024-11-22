@@ -83,16 +83,12 @@ body {
     color: #aaa;
     font-size: 0.85em;
 }
-
 </style>
 
 <!-- fim css -->
 
-
 <div class="home-page">
-    
     <h1>{{ $title }}</h1>
-    <h2>{{ $description }}</h2>
 
     <!-- Botão para ir para o perfil -->
     @auth
@@ -119,6 +115,5 @@ body {
         @endif
     </div>
 </div>
-
 
 @endsection

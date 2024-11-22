@@ -7,7 +7,19 @@ use App\Models\User;
 
 class UserProfileController extends Controller
 {
-    // Exibe o perfil do usuário
+    public function changePassword($id)
+{
+    if (auth()->id() != $id) {
+        abort(403, 'Access denied');
+    }
+
+    $user = User::findOrFail($id);
+
+    return view('pages.changePassword', compact('user'));
+}
+
+
+    // Exibe o perfil do user
     public function showUserProfile($id)
     {
         if (auth()->id() != $id) {
@@ -46,7 +58,7 @@ class UserProfileController extends Controller
         abort(403, 'Access denied');
     }
 
-    // Mensagens personalizadas para validação
+    // Mensagens para validação
     $messages = [
         'name.required' => 'The username is required.',
         'name.max' => 'The username must not exceed 50 characters.',
@@ -78,4 +90,27 @@ class UserProfileController extends Controller
         ->with('success', 'Profile updated successfully!');
 }
 
+
+
+public function updatePassword(Request $request, $id)
+{
+    if (auth()->id() != $id) {
+        abort(403, 'Access denied');
+    }
+
+    $request->validate([
+        'current_password' => ['required', 'current_password'], // Validação Laravel 8+ para a senha atual
+        'new_password' => ['required', 'string', 'min:8', 'confirmed'],
+    ]);
+
+    $user = User::findOrFail($id);
+    $user->password = bcrypt($request->new_password);
+    $user->save();
+
+    return redirect()->route('userProfile', ['id' => $id])
+        ->with('success', 'Senha alterada com sucesso!');
 }
+
+}
+
+
