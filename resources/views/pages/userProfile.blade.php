@@ -27,24 +27,7 @@
     </div>
 
     <!-- My Questions Section -->
-    <div class="container-box">
-        <h2>My Questions</h2>
-        @if($user->questions->isEmpty())
-            <p>You haven't posted any questions yet.</p>
-        @else
-            <ul>
-                @foreach($user->questions as $question)
-                    <li>
-                        <a href="{{ url('/questions/' . $question->question_id) }}">
-                            <h3>{{ $question->title }}</h3>
-                        </a>
-                        <p>{{ Str::limit($question->content, 100) }}</p>
-                        <small>Posted on: {{ $question->created_date }}</small>
-                    </li>
-                @endforeach
-            </ul>
-        @endif
-    </div>
+   
 </div>
 
 @endsection

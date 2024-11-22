@@ -73,46 +73,7 @@ body {
     background-color: #6a0000;
 }
 
-/* Lista de My Questions */
-.user-questions ul {
-    list-style-type: none;
-    padding: 0;
-}
 
-.user-questions li {
-    background: #ecf0f1;
-    margin: 15px 0;
-    padding: 15px;
-    border-radius: 8px;
-    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.user-questions li:hover {
-    transform: scale(1.02);
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
-}
-
-.user-questions li a {
-    text-decoration: none;
-    color: #8C0000;
-    font-weight: bold;
-}
-
-.user-questions li a h3 {
-    margin: 0 0 10px;
-    font-size: 1.3em;
-}
-
-.user-questions p {
-    margin: 0;
-    color: #7f8c8d;
-}
-
-.user-questions small {
-    color: #aaa;
-    font-size: 0.85em;
-}
 
 /* Responsividade */
 @media (max-width: 768px) {
