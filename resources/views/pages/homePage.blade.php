@@ -66,14 +66,39 @@
         color: #95a5a6;
         font-size: 0.9em;
     }
+
+    .profile-link-container {
+        text-align: center;
+        margin: 20px 0;
+    }
+
+    .profile-link {
+        text-decoration: none;
+        color: #fff;
+        background-color: #3498db;
+        padding: 10px 20px;
+        border-radius: 5px;
+        font-size: 1em;
+        transition: background-color 0.2s ease;
+    }
+
+    .profile-link:hover {
+        background-color: #2980b9;
+    }
 </style>
 
 <!-- fim css -->
 
-
 <div class="home-page">
     <h1>{{ $title }}</h1>
     <h2>{{ $description }}</h2>
+
+    <!-- Botão para ir para o perfil -->
+    @auth
+        <div class="profile-link-container">
+            <a href="{{ route('userProfile', ['id' => auth()->id()]) }}" class="profile-link">Go to My Profile</a>
+        </div>
+    @endauth
 
     <div class="questions">
         @if ($latestQuestions->isEmpty())

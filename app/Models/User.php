@@ -3,24 +3,28 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 use App\Models\AdminUser;
 use App\Models\ModeratorUser;
 use App\Models\VerifiedUser;
 use App\Models\UserPostsAnswer;
 use App\Models\Question;
-use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class User extends Authenticatable
 {
-    //use HasFactory, Notifiable;
+    use HasFactory, Notifiable;
 
+    // Define a tabela associada ao modelo
     protected $table = 'askleic.user';
 
+    // Define a chave primária
     protected $primaryKey = 'user_id';
 
+    // Desativa os timestamps automáticos do Laravel
     public $timestamps = false;
 
+    // Permite apenas estes campos serem atribuídos em massa
     protected $fillable = [
         'name',
         'first_name',
@@ -30,26 +34,31 @@ class User extends Authenticatable
         'description',
     ];
 
+    // Oculta estes campos na serialização
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
+    // Relacionamento com o modelo AdminUser
     public function admin()
     {
         return $this->hasOne(AdminUser::class, 'user_id', 'admin_id');
     }
 
+    // Relacionamento com o modelo ModeratorUser
     public function moderator()
     {
         return $this->hasOne(ModeratorUser::class, 'user_id', 'moderator_id');
     }
 
+    // Relacionamento com o modelo VerifiedUser
     public function verifiedUser()
     {
         return $this->hasOne(VerifiedUser::class, 'user_id', 'user_id');
     }
 
+    // Relacionamento com as respostas do usuário
     public function answers()
     {
         return $this->belongsToMany(
@@ -60,6 +69,7 @@ class User extends Authenticatable
         )->using(UserPostsAnswer::class); 
     }
 
+    // Relacionamento com as perguntas feitas pelo usuário
     public function questions()
     {
         return $this->hasMany(Question::class, 'author_id', 'user_id');

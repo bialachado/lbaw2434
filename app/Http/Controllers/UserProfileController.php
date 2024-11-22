@@ -5,12 +5,11 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\User;
 
-
 class UserProfileController extends Controller
 {
-    public function showUserProfile($id){
-
-        // Verifica se o utilizador autenticado está a aceder à sua própria página
+    // Exibe o perfil do usuário
+    public function showUserProfile($id)
+    {
         if (auth()->id() != $id) {
             abort(403, 'Access denied');
         }
@@ -23,4 +22,60 @@ class UserProfileController extends Controller
             'user' => $user,
         ]);
     }
+
+    // Exibe a página de edição de perfil
+    public function edit($id)
+    {
+        if (auth()->id() != $id) {
+            abort(403, 'Access denied');
+        }
+
+        $user = User::findOrFail($id);
+        $title = "Edit Profile";
+
+        return view('pages.editProfile')->with([
+            'title' => $title,
+            'user' => $user,
+        ]);
+    }
+
+    // Atualiza o perfil do usuário
+    public function update(Request $request, $id)
+{
+    if (auth()->id() != $id) {
+        abort(403, 'Access denied');
+    }
+
+    // Mensagens personalizadas para validação
+    $messages = [
+        'name.required' => 'The username is required.',
+        'name.max' => 'The username must not exceed 50 characters.',
+        'email.required' => 'The email address is required.',
+        'email.email' => 'Please provide a valid email address.',
+        'email.unique' => 'The email address is already in use.',
+        'description.max' => 'The description must not exceed 150 characters.',
+    ];
+
+    $request->validate([
+        'first_name' => 'nullable|string|max:50',
+        'last_name' => 'nullable|string|max:50',
+        'name' => 'required|string|max:50',
+        'email' => 'required|email|max:250|unique:user,email,' . $id . ',user_id',
+        'description' => 'nullable|string|max:150',
+    ], $messages);
+
+    $user = User::findOrFail($id);
+
+    $user->update([
+        'first_name' => $request->first_name,
+        'last_name' => $request->last_name,
+        'name' => $request->name,
+        'email' => $request->email,
+        'description' => $request->description,
+    ]);
+
+    return redirect()->route('userProfile', ['id' => $id])
+        ->with('success', 'Profile updated successfully!');
+}
+
 }

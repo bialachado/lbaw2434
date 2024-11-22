@@ -65,12 +65,25 @@ Route::controller(ContactsController::class)->group(function(){
 
 
 // USER PAGES
+/*
 Route::controller(UserProfileController::class)->group(function(){
     Route::get('/userProfile','showUserProfile')->name('userProfile');
 });
+*/
+
+Route::get('/userProfile/{id}', [UserProfileController::class, 'showUserProfile'])->name('userProfile');
 
 
 
 Route::get('/questions/{id}', [QuestionController::class, 'show'])->name('question.show');
 
 Route::post('/questions/{id}/answers', [QuestionController::class, 'storeAnswer'])->name('answers.store');
+
+
+//Route::get('/user/{id}/edit', [UserProfileController::class, 'edit'])->name('user.edit');
+//Route::put('/user/{id}', [UserProfileController::class, 'update'])->name('user.update');
+
+
+Route::get('/userProfile/{id}', [UserProfileController::class, 'showUserProfile'])->name('userProfile');
+Route::get('/user/{id}/edit', [UserProfileController::class, 'edit'])->name('user.edit');
+Route::put('/user/{id}', [UserProfileController::class, 'update'])->name('user.update');

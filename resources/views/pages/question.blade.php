@@ -10,10 +10,6 @@
         on {{ $question->created_date }}
     </small>
 
-    <div class="votes">
-        <p>Votes: {{ $question->votes->count() }}</p>
-    </div>
-
     <hr>
 
     <div class="answers">
@@ -25,18 +21,7 @@
             @foreach ($question->answers as $answer)
                 <div class="answer">
                     <p>{{ $answer->content }}</p>
-                    @php
-                        $author = $answer->users->first();
-                    @endphp
-                    @if($author)
-                        <small>Answered by {{ $author->user_name }} on {{ $answer->created_date }}</small>
-                    @else
-                        <small>Author unknown on {{ $answer->created_date }}</small>
-                    @endif
-
-                    <div class="votes">
-                        <p>Votes: {{ $answer->votes->count() }}</p>
-                    </div>
+                    <small>Posted on {{ $answer->created_date }}</small>
                 </div>
                 <hr>
             @endforeach
