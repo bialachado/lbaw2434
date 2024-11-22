@@ -3,9 +3,6 @@
 use App\Http\Controllers\AboutController;
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\CardController;
-use App\Http\Controllers\ItemController;
-
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\ContactsController;
@@ -33,26 +30,6 @@ Route::redirect('/', '/home');
 // Home
 Route::controller(HomePageController::class)->group(function(){
     Route::get('/home', 'showHomePage')->name('home');
-});
-
-
-// Cards -- TEMPLATE (DELETE LATER)
-Route::controller(CardController::class)->group(function () {
-    Route::get('/cards', 'list')->name('cards');
-    Route::get('/cards/{id}', 'show');
-});
-
-
-// API
-Route::controller(CardController::class)->group(function () {
-    Route::put('/api/cards', 'create');
-    Route::delete('/api/cards/{card_id}', 'delete');
-});
-
-Route::controller(ItemController::class)->group(function () {
-    Route::put('/api/cards/{card_id}', 'create');
-    Route::post('/api/item/{id}', 'update');
-    Route::delete('/api/item/{id}', 'delete');
 });
 
 
@@ -95,3 +72,5 @@ Route::controller(UserProfileController::class)->group(function(){
 
 
 Route::get('/questions/{id}', [QuestionController::class, 'show'])->name('question.show');
+
+Route::post('/questions/{id}/answers', [QuestionController::class, 'storeAnswer'])->name('answers.store');

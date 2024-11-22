@@ -28,4 +28,38 @@ class QuestionController extends Controller
             'question' => $question
         ]);
     }
+
+
+    /**
+     * mostra uma questão e as respostas
+     */
+    public function show($id)
+    {
+        // Recupera a questão com suas respostas e o autor
+        $question = Question::with(['answers', 'author'])->findOrFail($id);
+
+        // Retorna a view com a questão e as respostas
+        return view('pages.question', compact('question'));
+    }
+
+    /**
+     * Armazena uma nova resposta para uma questão
+     */
+    public function storeAnswer(Request $request, $id)
+    {
+        $request->validate([
+            'content' => 'required|max:1500',
+        ]);
+
+        $question = Question::findOrFail($id);
+
+        $question->answers()->create([
+            'content' => $request->content,
+            'created_date' => now(),
+            'author_id' => auth()->id(),
+        ]);
+
+        return redirect()->route('question.show', ['id' => $id])
+                         ->with('success', 'Your answer has been posted!');
+    }
 }

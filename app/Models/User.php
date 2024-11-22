@@ -9,9 +9,12 @@ use App\Models\ModeratorUser;
 use App\Models\VerifiedUser;
 use App\Models\UserPostsAnswer;
 use App\Models\Question;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class User extends Model
+class User extends Authenticatable
 {
+    //use HasFactory, Notifiable;
+
     protected $table = 'askleic.user';
 
     protected $primaryKey = 'user_id';
@@ -19,18 +22,18 @@ class User extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'user_name',
+        'name',
         'first_name',
         'last_name',
-        'email_address',
+        'email',
         'password',
         'description',
     ];
 
-    public function setPasswordAttribute($value)
-    {
-        $this->attributes['password'] = bcrypt($value);
-    }
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
 
     public function admin()
     {
