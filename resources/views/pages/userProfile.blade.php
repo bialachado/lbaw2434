@@ -27,7 +27,26 @@
     </div>
 
     <!-- My Questions Section -->
-   
+    <div class="container-box">
+    <h2>My Questions</h2>
+    
+    @forelse ($user->questions as $question)
+        <div class="question-item">
+            <a href="{{ url('/questions/' . $question->question_id) }}" class="question-link">
+                <h3 class="question-title">{{ $question->title }}</h3>
+            </a>
+            <p class="question-snippet">
+                {{ $question->content ? Str::limit($question->content, 100) : 'No content available.' }}
+            </p>
+            <small class="question-meta">
+                Posted on {{ $question->created_date }}
+            </small>
+        </div>
+        <hr>
+    @empty
+        <p>You haven't posted any questions yet.</p>
+    @endforelse
+    </div>
 </div>
 
 @endsection
