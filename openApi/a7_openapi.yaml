@@ -20,8 +20,7 @@ tags:
   - name: 'M04: Answers'
   - name: 'M05: Search'
   - name: 'M06: User Administration and Static Pages'
-  - name: 'M07: User Moderation'
-
+  
 paths:
 
   /login:
