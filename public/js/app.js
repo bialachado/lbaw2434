@@ -177,5 +177,27 @@ function addEventListeners() {
     return new_item;
   }
   
+
+  
   addEventListeners();
   
+  document.addEventListener('DOMContentLoaded', function () {
+    const userIcon = document.querySelector('.user-icon');
+    const dropdownContent = document.getElementById('dropdownContent');
+
+    // Toggle the dropdown visibility when the user icon is clicked
+    userIcon.addEventListener('click', function (event) {
+        event.stopPropagation(); // Prevent click event from propagating to the document
+        if (dropdownContent) {
+            const isDropdownVisible = dropdownContent.style.display === 'block';
+            dropdownContent.style.display = isDropdownVisible ? 'none' : 'block';
+        }
+    });
+
+    // Close the dropdown if clicking outside of it
+    document.addEventListener('click', function (event) {
+        if (dropdownContent && !dropdownContent.contains(event.target) && !userIcon.contains(event.target)) {
+            dropdownContent.style.display = 'none';
+        }
+    });
+});

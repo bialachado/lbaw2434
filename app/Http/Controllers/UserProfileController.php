@@ -71,7 +71,7 @@ class UserProfileController extends Controller
     $request->validate([
         'first_name' => 'nullable|string|max:50',
         'last_name' => 'nullable|string|max:50',
-        'name' => 'required|string|max:50',
+        'name' => 'required|string|max:50|regex:/^[\w.]+$/ ',
         'email' => 'required|email|max:250|unique:user,email,' . $id . ',user_id',
         'description' => 'nullable|string|max:150',
     ], $messages);

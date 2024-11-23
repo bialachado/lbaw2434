@@ -13,6 +13,8 @@
         <!-- Styles -->
         <link href="{{ url('css/milligram.min.css') }}" rel="stylesheet">
         <link href="{{ url('css/app.css') }}" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
         <script type="text/javascript">
             // Fix for Firefox autofocus CSS bug
             // See: http://stackoverflow.com/questions/18943276/html-5-autofocus-messes-up-css-loading/18945951#18945951
@@ -49,22 +51,17 @@
         @if (Auth::check())
             <!-- Dropdown menu -->
             <div class="user-dropdown">
-                <span class="user-icon">
-                    <img src="{{ asset('user-icon.png') }}" alt="User Icon">
+                <span class="user-icon" onclick="toggleDropdown()">
+                    <i class="fas fa-user"></i>
                 </span>
-                <div class="dropdown-content">
+
+                <div id="dropdownContent" class="dropdown-content">
                     <p><strong>{{ Auth::user()->first_name }} {{ Auth::user()->last_name }}</strong></p>
                     <a href="{{ route('userProfile', ['id' => Auth::id()]) }}">O meu perfil</a>
                     <hr>
                     <a href="{{ url('/logout') }}" class="logout-link">Logout</a>
                 </div>
-            </div>
-
-            <!-- Botão de Logout direto -->
-            <form method="POST" action="{{ route('logout') }}" style="display: inline;">
-                @csrf
-                <button type="submit" class="button logout-button">Logout</button>
-            </form>
+            </div>            
         @else
             <a class="button" href="{{ url('/login') }}">Login</a>
         @endif
