@@ -8,6 +8,7 @@ use App\Models\Answer;
 use App\Models\AnswerToQuestion;
 use App\Models\VoteOnQuestion;
 use App\Models\Vote;
+use App\Models\Tag;
 use Carbon\Carbon;
 
 class Question extends Model
@@ -25,7 +26,8 @@ class Question extends Model
         'content', 
         'created_date', 
         'edited_date', 
-        'author_id'
+        'author_id',
+        'tag_id'
     ];
 
     protected $dates = ['created_date', 'edited_date'];
@@ -73,5 +75,10 @@ class Question extends Model
             'question_id',          
             'answer_id'             
         )->using(AnswerToQuestion::class); 
+    }
+
+    public function tag()
+    {
+        return $this->belongsTo(Tag::class, 'tag_id', 'tag_id');
     }
 }

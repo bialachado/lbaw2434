@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Question;
 use App\Models\User;
+use App\Models\Tag;
 
 class QuestionController extends Controller
 {
@@ -27,12 +28,11 @@ class QuestionController extends Controller
             'message' => 'Question created successfully',
             'question' => $question
         ]);
+
+        
     }
 
-
-    /**
-     * mostra uma questão e as respostas
-     */
+    /*
     public function show($id)
     {
         // Recupera a questão com suas respostas e o autor
@@ -41,25 +41,27 @@ class QuestionController extends Controller
         // Retorna a view com a questão e as respostas
         return view('pages.question', compact('question'));
     }
-
+    */
     /**
      * Armazena uma nova resposta para uma questão
      */
-    public function storeAnswer(Request $request, $id)
-    {
-        $request->validate([
-            'content' => 'required|max:1500',
-        ]);
+    public function storeQuestion(Request $request)
+{
+    $request->validate([
+        'title' => 'required|max:255',
+        'content' => 'required|max:1500',
+        'tag_id' => 'required|exists:tag,tag_id', // Ensure the selected tag exists
+    ]);
 
-        $question = Question::findOrFail($id);
+    $question = Question::create([
+        'title' => $request->title,
+        'content' => $request->content,
+        'created_date' => now(),
+        'author_id' => auth()->id(),
+        'tag_id' => $request->tag_id,
+    ]);
 
-        $question->answers()->create([
-            'content' => $request->content,
-            'created_date' => now(),
-            'author_id' => auth()->id(),
-        ]);
-
-        return redirect()->route('question.show', ['id' => $id])
-                         ->with('success', 'Your answer has been posted!');
-    }
+    return redirect()->route('home', ['id' => $question->question_id])
+                     ->with('success', 'Your question has been posted!');
+}
 }
