@@ -88,12 +88,19 @@ class Question extends Model
         }
 
         return $query->selectRaw(
-            "*, ts_rank(to_tsvector('english', content), to_tsquery('english', ?)) AS rank",
+            "question.*, ts_rank(to_tsvector('english', question.content), to_tsquery('english', ?)) AS rank",
             [$term]
-        )->whereRaw(
-            "to_tsvector('english', content) @@ to_tsquery('english', ?)",
-            [$term]
-        )->orderByDesc('rank');
+        )
+        ->join('answer_to_question', 'question.question_id', '=', 'answer_to_question.question_id') 
+        ->join('answer', 'answer_to_question.answer_id', '=', 'answer.answer_id')
+        ->whereRaw(
+            "(to_tsvector('english', question.content) @@ to_tsquery('english', ?)) OR 
+            (to_tsvector('english', answer.content) @@ to_tsquery('english', ?))",
+            [$term, $term]
+        )
+        ->distinct()
+        ->orderByDesc('rank');
+        
     }
 
     
