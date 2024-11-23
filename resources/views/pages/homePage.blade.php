@@ -95,6 +95,9 @@ body {
         <div class="profile-link-container">
             <a href="{{ route('userProfile', ['id' => auth()->id()]) }}" class="profile-link">Go to My Profile</a>
         </div>
+        <div class="create-question-link-container">
+            <a href="{{ route('questions.create') }}" class="create-question-link">Create a New Question</a>
+        </div>
     @endauth
 
     <div class="questions">
