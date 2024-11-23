@@ -110,4 +110,44 @@ class QuestionController extends Controller
 
         return view('search_results', ['questions' => $questions]);
     }
+
+
+    public function edit($id)
+{
+    $question = Question::with('tags')->findOrFail($id);
+    $tags = Tag::all();
+
+    if (auth()->id() !== $question->author_id && !auth()->user()->isModerator() && !auth()->user()->isAdmin()) {
+        abort(403, 'Unauthorized action.');
+    }
+
+    return view('questions.edit', compact('question', 'tags'));
+}
+
+public function update(Request $request, $id)
+{
+    $request->validate([
+        'title' => 'required|max:150',
+        'content' => 'required|max:1500',
+        'tags' => 'required|array|min:1|max:5',
+        'tags.*' => 'exists:tag,tag_id',
+    ]);
+
+    $question = Question::findOrFail($id);
+
+    if (auth()->id() !== $question->author_id && !auth()->user()->isModerator() && !auth()->user()->isAdmin()) {
+        abort(403, 'Unauthorized action.');
+    }
+
+    $question->update([
+        'title' => $request->title,
+        'content' => $request->content,
+    ]);
+
+    $question->tags()->sync($request->tags);
+
+    return redirect()->route('questions.show', $question->question_id)->with('success', 'Question updated successfully!');
+}
+
+
 }

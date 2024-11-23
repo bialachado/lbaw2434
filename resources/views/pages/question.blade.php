@@ -47,15 +47,16 @@
 
     <!-- Show delete button only if the user is the author, admin, or moderator -->
     @auth
-        @if ($question->author_id === auth()->user()->user_id || auth()->user()->isModerator() || auth()->user()->isAdmin())
-            <form action="{{ route('questions.delete', $question->question_id) }}" method="POST" style="display:inline;" id="deleteForm">
-                @csrf
-                @method('DELETE')
-                <!-- Trigger the custom confirmation modal -->
-                <button type="button" class="btn btn-danger" onclick="openModal()">Delete Question</button>
-            </form>
-        @endif
-    @endauth
+    @if ($question->author_id === auth()->user()->user_id || auth()->user()->isModerator() || auth()->user()->isAdmin())
+        <a href="{{ route('questions.edit', $question->question_id) }}" class="btn btn-warning">Edit Question</a>
+        <form action="{{ route('questions.delete', $question->question_id) }}" method="POST" style="display:inline;" id="deleteForm">
+            @csrf
+            @method('DELETE')
+            <!-- Trigger the custom confirmation modal -->
+            <button type="button" class="btn btn-danger" onclick="openModal()">Delete Question</button>
+        </form>
+    @endif
+@endauth
 </div>
 
 <!-- Custom Modal -->
