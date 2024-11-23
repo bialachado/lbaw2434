@@ -75,9 +75,6 @@ Route::controller(UserProfileController::class)->group(function(){
 Route::get('/userProfile/{id}', [UserProfileController::class, 'showUserProfile'])->name('userProfile');
 
 
-
-//Route::get('/questions/{id}', [QuestionController::class, 'show'])->name('question.show');
-
 Route::post('/questions/{id}/answers', [QuestionController::class, 'storeanswer'])->name('answers.store');
 
 
@@ -99,5 +96,16 @@ Route::get('/search', [SearchController::class, 'search'])->name('search');
 //route delete question
 Route::delete('/questions/{question_id}', [QuestionController::class, 'deleteQuestion'])->name('questions.delete');
 
+//User related
+Route::get('/user/{user}', [UserController::class, 'show'])->name('user.show');
+//search
+Route::get('/search', [SearchController::class, 'search'])->name('search');
+//route delete question
+Route::delete('/questions/{question_id}', [QuestionController::class, 'deleteQuestion'])->name('questions.delete');
+
 Route::get('/questions/create', [QuestionController::class, 'create'])->name('questions.create');
 Route::post('/questions', [QuestionController::class, 'store'])->name('questions.store');
+
+Route::get('/questions/{id}', [QuestionController::class, 'show'])
+    ->where('id', '[0-9]+')
+    ->name('questions.show');

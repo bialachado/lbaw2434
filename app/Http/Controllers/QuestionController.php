@@ -68,7 +68,7 @@ class QuestionController extends Controller
         return redirect()->route('home')->with('success', 'Question deleted successfully');
     }
 
-    /*
+
     public function show($id)
     {
         // Recupera a questão com suas respostas e o autor
@@ -77,7 +77,7 @@ class QuestionController extends Controller
         // Retorna a view com a questão e as respostas
         return view('pages.question', compact('question'));
     }
-    */
+    
     /**
      * Armazena uma nova resposta para uma questão
      */
