@@ -11,7 +11,7 @@ use App\Http\Controllers\MainFeaturesController;
 use App\Http\Controllers\SuggestionsController;
 use App\Http\Controllers\UserProfileController;
 use App\Http\Controllers\QuestionController;
-
+use App\Http\Controllers\SearchController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -90,3 +90,7 @@ Route::put('/user/{id}', [UserProfileController::class, 'update'])->name('user.u
 
 Route::get('/user/{id}/change-password', [UserProfileController::class, 'changePassword'])->name('password.change');
 Route::put('/user/{id}/update-password', [UserProfileController::class, 'updatePassword'])->name('password.update');
+
+
+//search
+Route::get('/search', [SearchController::class, 'search'])->name('search');

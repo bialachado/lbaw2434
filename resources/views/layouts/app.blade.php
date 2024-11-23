@@ -29,6 +29,22 @@
             <img src="{{ asset('logo.png') }}" alt="ASK LEIC Logo" class="logo">
         </a>
     </h1>
+    
+    <form method="GET" action="{{ route('search') }}" class="search-form">
+    <div class="search-bar">
+        <input 
+            type="text" 
+            name="search" 
+            value="{{ request('search') }}" 
+            class="search-input" 
+            placeholder="Search questions..." 
+            aria-label="Search questions">
+        <button type="submit" class="search-button" aria-label="Search">
+            🔍
+        </button>
+    </div>
+    </form>
+
     <div class="header-right">
         @if (Auth::check())
             <div class="user-dropdown">

@@ -313,6 +313,8 @@ CREATE INDEX idx_user_notification_user ON askLeic.user_has_notification USING b
 -- Full-text search capabilities to enhance content discoverability
 CREATE INDEX idx_fts_questions ON askLeic.question USING GIN (to_tsvector('english', content));
 CREATE INDEX idx_fts_answers ON askLeic.answer USING GIN (to_tsvector('english', content));
+CREATE INDEX idx_fts_users ON askLeic.user USING GIN (to_tsvector('english', name));
+
 
 -- Enhances the searchability of tags and titles within the questions
 -- tag index w/o filter of question search that possess specific tags(looks with the id)

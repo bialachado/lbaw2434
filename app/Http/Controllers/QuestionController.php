@@ -62,4 +62,12 @@ class QuestionController extends Controller
         return redirect()->route('question.show', ['id' => $id])
                          ->with('success', 'Your answer has been posted!');
     }
+
+    public function searchFT(Request $request)
+    {
+        $term = $request->input('search');
+        $questions = Question::search($term)->get();
+
+        return view('search_results', ['questions' => $questions]);
+    }
 }

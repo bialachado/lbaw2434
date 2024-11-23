@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
 use App\Models\Answer;
 use App\Models\AnswerToQuestion;
 use App\Models\VoteOnQuestion;
@@ -74,4 +75,26 @@ class Question extends Model
             'answer_id'             
         )->using(AnswerToQuestion::class); 
     }
+
+    public function scopeSearch(Builder $query, $term)
+    {
+        $term = preg_replace('/[^\w\sáàãâäéèêëíìîïóòôöúùûüç]/i', ' ', $term);
+        $term = preg_replace('/\s+/', ' & ', $term); 
+
+        if (empty($term)) {
+            // If term is empty after sanitization, return a message
+            session()->flash('error', 'Your search term is invalid or empty. Please try again with valid terms.');
+            return redirect()->route('search'); // Redirect to the search page
+        }
+
+        return $query->selectRaw(
+            "*, ts_rank(to_tsvector('english', content), to_tsquery('english', ?)) AS rank",
+            [$term]
+        )->whereRaw(
+            "to_tsvector('english', content) @@ to_tsquery('english', ?)",
+            [$term]
+        )->orderByDesc('rank');
+    }
+
+    
 }
