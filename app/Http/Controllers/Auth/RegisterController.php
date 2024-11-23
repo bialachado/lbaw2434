@@ -28,15 +28,11 @@ class RegisterController extends Controller
     public function register(Request $request)
     {
         $request->validate([
-            'field_name' => [
-                'required',
-                'string',
-                'max:250',
-                'regex:/^[\w.]+$/'
-            ]
-        ], [
-            'field_name.regex' => 'The :attribute may only contain letters, numbers, underscores, and periods.',
+            'name' => 'required|string|max:250|regex:/^[\w.]+$/' ,
+            'email' => 'required|email|max:250|unique:user,email',
+            'password' => 'required|min:8|confirmed'
         ]);
+
 
         User::create([
             'name' => $request->name,
