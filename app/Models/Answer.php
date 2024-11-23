@@ -72,4 +72,11 @@ class Answer extends Model
             'vote_id' 
         )->using(VoteOnAnswer::class); 
     }
+
+    public function isVerified()
+    {
+        return $this->verified === true;
+    }
+
+    
 }
