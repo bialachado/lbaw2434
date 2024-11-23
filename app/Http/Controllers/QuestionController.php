@@ -72,13 +72,14 @@ class QuestionController extends Controller
 
 
     public function show($id)
-    {
-        // Recupera a questão com suas respostas e o autor
-        $question = Question::with(['answers', 'author'])->findOrFail($id);
+{
+    // Recupera a questão com suas respostas, autor e tags
+    $question = Question::with(['answers', 'author', 'tags'])->findOrFail($id);
 
-        // Retorna a view com a questão e as respostas
-        return view('pages.question', compact('question'));
-    }
+    // Retorna a view com a questão, respostas e tags
+    return view('pages.question', compact('question'));
+}
+
     
     /**
      * Armazena uma nova resposta para uma questão

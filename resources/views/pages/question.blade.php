@@ -7,6 +7,7 @@
     <script src="{{ asset('js/confirm.js') }}"></script>
 </head>
 
+
 <div class="question-container">
     <h1>{{ $question->title }}</h1>
     <p>{{ $question->content }}</p>
@@ -14,6 +15,22 @@
         Asked by {{ $question->author->first_name }} {{ $question->author->last_name }} 
         on {{ $question->created_date }}
     </small>
+
+    <!-- Exibir Tags -->
+    @if ($question->tags->isNotEmpty())
+        <div class="tags">
+            <h3>Tags:</h3>
+            <ul>
+                @foreach ($question->tags as $tag)
+                    <li>
+                        <span class="tag">
+                            {{ $tag->acronym }} - {{ $tag->full_name }}
+                        </span>
+                    </li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
     <hr>
 
@@ -33,6 +50,7 @@
         @endif
     </div>
 
+    <!-- Add Answer Form -->
     <div class="add-answer">
         @auth
         <form method="POST" action="{{ url('/questions/' . $question->question_id . '/answers') }}">
@@ -45,19 +63,20 @@
         @endauth
     </div>
 
-    <!-- Show delete button only if the user is the author, admin, or moderator -->
+    <!-- Edit and Delete Buttons -->
     @auth
     @if ($question->author_id === auth()->user()->user_id || auth()->user()->isModerator() || auth()->user()->isAdmin())
         <a href="{{ route('questions.edit', $question->question_id) }}" class="btn btn-warning">Edit Question</a>
         <form action="{{ route('questions.delete', $question->question_id) }}" method="POST" style="display:inline;" id="deleteForm">
             @csrf
             @method('DELETE')
-            <!-- Trigger the custom confirmation modal -->
             <button type="button" class="btn btn-danger" onclick="openModal()">Delete Question</button>
         </form>
     @endif
-@endauth
+    @endauth
 </div>
+
+
 
 <!-- Custom Modal -->
 <div id="deleteModal" class="modal">
