@@ -19,28 +19,29 @@ class QuestionController extends Controller
         return view('questions.create', compact('tags'));
     }
 
-    public function createQuestion(Request $request)
-    {
-        $request->validate([
-            'title' => 'required|max:150',
-            'content'=> 'required|max:1500',
-        ]);
+    public function store(Request $request)
+{
+    $request->validate([
+        'title' => 'required|max:150',
+        'content'=> 'required|max:1500',
+        'tags' => 'required|array|min:1|max:5', // Deve ter entre 1 e 5 tags
+        'tags.*' => 'exists:tag,tag_id', // Certifica-se de que todas as tags existem
+    ]);
 
-        $user = auth()->user();
+    $user = auth()->user();
 
-        $question = Question::create([
-            'title' => $request->title,
-            'content' => $request->content,
-            'author_id' => $user->user_id,
-        ]);
+    $question = Question::create([
+        'title' => $request->title,
+        'content' => $request->content,
+        'author_id' => $user->user_id,
+    ]);
 
-        return response()->json([
-            'message' => 'Question created successfully',
-            'question' => $question
-        ]);
+    $question->tags()->sync($request->tags);
 
-        
-    }
+    return redirect()->route('home')
+                     ->with('success', 'Question created successfully');
+}
+
 
     public function deleteQuestion(Request $request, $question_id)
     {
@@ -60,6 +61,7 @@ class QuestionController extends Controller
             ], 403);
         }
 
+        $question->tags()->detach();
         $question->votes()->detach();
         $question->answers()->detach();
 
@@ -80,7 +82,7 @@ class QuestionController extends Controller
     
     /**
      * Armazena uma nova resposta para uma questão
-     */
+
     public function store(Request $request)
 {
     $request->validate([
@@ -99,6 +101,7 @@ class QuestionController extends Controller
     return redirect()->route('home', ['id' => $question->question_id])
                      ->with('success', 'Your question has been posted!');
 }
+                     */
 
     public function searchFT(Request $request)
     {

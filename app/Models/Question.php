@@ -14,11 +14,13 @@ use Carbon\Carbon;
 
 class Question extends Model
 {
+    use HasFactory;
+
     protected $table = 'askleic.question';
 
     protected $primaryKey = 'question_id';
 
-    public $timestamps = false;  // Disable the default timestamps as we're manually handling them
+    public $timestamps = false; // Disable default timestamps as they're manually handled
 
     protected $keyType = 'int';
 
@@ -27,37 +29,36 @@ class Question extends Model
         'content', 
         'created_date', 
         'edited_date', 
-        'author_id',
-        'tag_id'
+        'author_id'
     ];
 
     protected $dates = ['created_date', 'edited_date'];
 
+    // Boot method for automatic timestamps
     protected static function boot()
     {
         parent::boot();
 
-        static::creating(function($question)
-        {
-            // If created_date is not set, use current timestamp (though it's now handled by the database default)
-            if(!$question->created_date)
-            {
+        // Handle the `created_date` before creating
+        static::creating(function ($question) {
+            if (!$question->created_date) {
                 $question->created_date = Carbon::now();
             }
         });
 
-        static::updating(function($question)
-        {
-            $question->edited_date = Carbon::now();  // Update the edited_date on update
+        // Update the `edited_date` before updating
+        static::updating(function ($question) {
+            $question->edited_date = Carbon::now();
         });
     }
 
-    // Add relationship to user
+    // Relationship to User
     public function author()
     {
         return $this->belongsTo(User::class, 'author_id', 'user_id');
     }
 
+    // Relationship to Votes
     public function votes()
     {
         return $this->belongsToMany(
@@ -68,6 +69,7 @@ class Question extends Model
         )->using(VoteOnQuestion::class); 
     }
 
+    // Relationship to Answers
     public function answers()
     {
         return $this->belongsToMany(
@@ -78,20 +80,26 @@ class Question extends Model
         )->using(AnswerToQuestion::class); 
     }
 
-    public function tag()
+    // Relationship to Tags (many-to-many)
+    public function tags()
     {
-        return $this->belongsTo(Tag::class, 'tag_id', 'tag_id');
+        return $this->belongsToMany(
+            Tag::class,
+            'askleic.question_has_tag', // Tabela pivot
+            'question_id', // Chave estrangeira de question
+            'tag_id' // Chave estrangeira de tag
+        );
     }
 
+    // Scope for full-text search
     public function scopeSearch(Builder $query, $term)
     {
         $term = preg_replace('/[^\w\sáàãâäéèêëíìîïóòôöúùûüç]/i', ' ', $term);
         $term = preg_replace('/\s+/', ' & ', $term); 
 
         if (empty($term)) {
-            // If term is empty after sanitization, return a message
             session()->flash('error', 'Your search term is invalid or empty. Please try again with valid terms.');
-            return redirect()->route('search'); // Redirect to the search page
+            return redirect()->route('search');
         }
 
         return $query->selectRaw(
@@ -107,8 +115,5 @@ class Question extends Model
         )
         ->distinct()
         ->orderByDesc('rank');
-        
     }
-
-    
 }

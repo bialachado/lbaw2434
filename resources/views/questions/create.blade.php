@@ -8,23 +8,27 @@
     <form action="{{ route('questions.store') }}" method="POST">
         @csrf
 
-        <!-- Tag -->
+        <!-- Tags -->
         <div class="form-group mb-3">
-            <label for="tag">Tag</label>
-            <select 
-                class="form-control @error('tag_id') is-invalid @enderror" 
-                id="tag" 
-                name="tag_id" 
-                required>
-                <option value="" disabled selected>Seleciona uma tag...</option>
+            <label for="tags">Tags (Selecione entre 1 e 5)</label>
+            <div id="tags-container">
                 @foreach ($tags as $tag)
-                    <option value="{{ $tag->tag_id }}" {{ old('tag_id') == $tag->tag_id ? 'selected' : '' }}>
-                        {{ $tag->acronym }} - {{ $tag->full_name }}
-                    </option>
+                    <div class="form-check">
+                        <input 
+                            type="checkbox" 
+                            class="form-check-input tag-checkbox" 
+                            id="tag_{{ $tag->tag_id }}" 
+                            name="tags[]" 
+                            value="{{ $tag->tag_id }}" 
+                            {{ is_array(old('tags')) && in_array($tag->tag_id, old('tags')) ? 'checked' : '' }}>
+                        <label class="form-check-label" for="tag_{{ $tag->tag_id }}">
+                            {{ $tag->acronym }} - {{ $tag->full_name }}
+                        </label>
+                    </div>
                 @endforeach
-            </select>
-            @error('tag_id')
-            <div class="invalid-feedback">
+            </div>
+            @error('tags')
+            <div class="invalid-feedback d-block">
                 {{ $message }}
             </div>
             @enderror
@@ -48,7 +52,6 @@
             @enderror
         </div>
 
-
         <!-- Conteúdo -->
         <div class="form-group mb-3">
             <label for="content">Conteúdo da Pergunta</label>
@@ -69,6 +72,7 @@
         <button type="submit" class="btn btn-primary">Criar Pergunta</button>
     </form>
 </div>
+
 @endsection
 
 @section('scripts')
@@ -77,6 +81,19 @@
     <script>
         // Inicializar o CKEditor no campo de texto
         CKEDITOR.replace('content');
-    </script>
 
+        // Limitar a seleção de tags entre 1 e 5
+        const tagCheckboxes = document.querySelectorAll('.tag-checkbox');
+        tagCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+                const selectedTags = Array.from(tagCheckboxes).filter(cb => cb.checked);
+                if (selectedTags.length > 5) {
+                    alert('You can only select 5 tags per question!');
+                    checkbox.checked = false; // Desmarca a última tag
+                } else if (selectedTags.length === 0) {
+                    alert('You must select at least 1 tag for this question!');
+                }
+            });
+        });
+    </script>
 @endsection

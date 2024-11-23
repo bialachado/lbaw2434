@@ -31,25 +31,25 @@
     </h1>
     
     <form method="GET" action="{{ route('search') }}" class="search-form">
-    <div class="search-bar">
-        <input 
-            type="text" 
-            name="search" 
-            value="{{ request('search') }}" 
-            class="search-input" 
-            placeholder="Search questions..." 
-            aria-label="Search questions">
-        <button type="submit" class="search-button" aria-label="Search">
-            🔍
-        </button>
-    </div>
+        <div class="search-bar">
+            <input 
+                type="text" 
+                name="search" 
+                value="{{ request('search') }}" 
+                class="search-input" 
+                placeholder="Search questions..." 
+                aria-label="Search questions">
+            <button type="submit" class="search-button" aria-label="Search">
+                🔍
+            </button>
+        </div>
     </form>
 
     <div class="header-right">
         @if (Auth::check())
+            <!-- Dropdown menu -->
             <div class="user-dropdown">
                 <span class="user-icon">
-                    <!-- Acrescentar -->
                     <img src="{{ asset('user-icon.png') }}" alt="User Icon">
                 </span>
                 <div class="dropdown-content">
@@ -59,11 +59,18 @@
                     <a href="{{ url('/logout') }}" class="logout-link">Logout</a>
                 </div>
             </div>
+
+            <!-- Botão de Logout direto -->
+            <form method="POST" action="{{ route('logout') }}" style="display: inline;">
+                @csrf
+                <button type="submit" class="button logout-button">Logout</button>
+            </form>
         @else
             <a class="button" href="{{ url('/login') }}">Login</a>
         @endif
     </div>
 </header>
+
 
 
 

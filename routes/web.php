@@ -109,3 +109,7 @@ Route::post('/questions', [QuestionController::class, 'store'])->name('questions
 Route::get('/questions/{id}', [QuestionController::class, 'show'])
     ->where('id', '[0-9]+')
     ->name('questions.show');
+
+
+//p
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
