@@ -14,6 +14,10 @@ class SearchController extends Controller
         
         $filter = $request->input('filter', 'all');
 
+        if (empty($search)) {
+            return redirect()->back()->with('error', 'Search term cannot be empty.');
+        }
+
         // Handle the search for questions and answers
         $questions = collect();
         if ($filter === 'all' || $filter === 'questions') {
