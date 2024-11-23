@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Models;
-
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -73,5 +73,23 @@ class User extends Authenticatable
     public function questions()
     {
         return $this->hasMany(Question::class, 'author_id', 'user_id');
+    }
+
+    //FT SEARCH
+    public function scopeSearch(Builder $query, $term)
+    {
+       
+        $term = preg_replace('/[^\w\sáàãâäéèêëíìîïóòôöúùûüç]/i', ' ', $term);
+        $term = preg_replace('/\s+/', ' & ', $term); 
+
+        if (empty($term)) {
+            return $query->whereRaw('false');
+        }
+
+        // Perform the search for users based on the username (name column)
+        return $query->whereRaw(
+            "to_tsvector('english', name) @@ to_tsquery('english', ?)",
+            [$term]
+        );
     }
 }

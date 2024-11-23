@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Question;
+use App\Models\User;
 
 class SearchController extends Controller
 {
@@ -11,8 +12,20 @@ class SearchController extends Controller
     {
         $search = $request->input('search');
         
-        $questions = Question::search($search)->get();
+        $filter = $request->input('filter', 'all');
 
-        return view('search.results', compact('questions', 'search'));
+        // Handle the search for questions and answers
+        $questions = collect();
+        if ($filter === 'all' || $filter === 'questions') {
+            $questions = Question::search($search)->get();
+        }
+
+        // Handle the search for users
+        $users = collect();
+        if ($filter === 'all' || $filter === 'users') {
+            $users = User::search($search)->get();
+        }
+
+        return view('search.results', compact('questions', 'users', 'search', 'filter'));
     }
 }
