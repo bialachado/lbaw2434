@@ -117,3 +117,9 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 Route::get('/questions/{id}/edit', [QuestionController::class, 'edit'])->name('questions.edit');
 Route::put('/questions/{id}', [QuestionController::class, 'update'])->name('questions.update');
+
+
+// Rota para exibir uma pergunta específica
+Route::get('/questions/{id}', [QuestionController::class, 'show'])
+    ->where('id', '[0-9]+') // Garante que o ID seja numérico
+    ->name('questions.show');
