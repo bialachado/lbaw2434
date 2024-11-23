@@ -33,4 +33,15 @@ class Tag extends Model
             }
         });
     }
+
+    // Relationship to Questions (many-to-many)
+    public function questions()
+    {
+        return $this->belongsToMany(
+            Question::class,
+            'askleic.question_has_tag', // Tabela pivot
+            'tag_id', // Chave estrangeira de tag
+            'question_id' // Chave estrangeira de question
+        );
+    }
 }

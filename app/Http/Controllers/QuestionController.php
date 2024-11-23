@@ -19,28 +19,29 @@ class QuestionController extends Controller
         return view('questions.create', compact('tags'));
     }
 
-    public function createQuestion(Request $request)
-    {
-        $request->validate([
-            'title' => 'required|max:150',
-            'content'=> 'required|max:1500',
-        ]);
+    public function store(Request $request)
+{
+    $request->validate([
+        'title' => 'required|max:150',
+        'content'=> 'required|max:1500',
+        'tags' => 'required|array|min:1|max:5', // Deve ter entre 1 e 5 tags
+        'tags.*' => 'exists:tag,tag_id', // Certifica-se de que todas as tags existem
+    ]);
 
-        $user = auth()->user();
+    $user = auth()->user();
 
-        $question = Question::create([
-            'title' => $request->title,
-            'content' => $request->content,
-            'author_id' => $user->user_id,
-        ]);
+    $question = Question::create([
+        'title' => $request->title,
+        'content' => $request->content,
+        'author_id' => $user->user_id,
+    ]);
 
-        return response()->json([
-            'message' => 'Question created successfully',
-            'question' => $question
-        ]);
+    $question->tags()->sync($request->tags);
 
-        
-    }
+    return redirect()->route('home')
+                     ->with('success', 'Question created successfully');
+}
+
 
     public function deleteQuestion(Request $request, $question_id)
     {
@@ -60,6 +61,7 @@ class QuestionController extends Controller
             ], 403);
         }
 
+        $question->tags()->detach();
         $question->votes()->detach();
         $question->answers()->detach();
 
@@ -70,17 +72,18 @@ class QuestionController extends Controller
 
 
     public function show($id)
-    {
-        // Recupera a questão com suas respostas e o autor
-        $question = Question::with(['answers', 'author'])->findOrFail($id);
+{
+    // Recupera a questão com suas respostas, autor e tags
+    $question = Question::with(['answers', 'author', 'tags'])->findOrFail($id);
 
-        // Retorna a view com a questão e as respostas
-        return view('pages.question', compact('question'));
-    }
+    // Retorna a view com a questão, respostas e tags
+    return view('pages.question', compact('question'));
+}
+
     
     /**
      * Armazena uma nova resposta para uma questão
-     */
+
     public function store(Request $request)
 {
     $request->validate([
@@ -99,6 +102,7 @@ class QuestionController extends Controller
     return redirect()->route('home', ['id' => $question->question_id])
                      ->with('success', 'Your question has been posted!');
 }
+                     */
 
     public function searchFT(Request $request)
     {
@@ -107,4 +111,44 @@ class QuestionController extends Controller
 
         return view('search_results', ['questions' => $questions]);
     }
+
+
+    public function edit($id)
+{
+    $question = Question::with('tags')->findOrFail($id);
+    $tags = Tag::all();
+
+    if (auth()->id() !== $question->author_id && !auth()->user()->isModerator() && !auth()->user()->isAdmin()) {
+        abort(403, 'Unauthorized action.');
+    }
+
+    return view('questions.edit', compact('question', 'tags'));
+}
+
+public function update(Request $request, $id)
+{
+    $request->validate([
+        'title' => 'required|max:150',
+        'content' => 'required|max:1500',
+        'tags' => 'required|array|min:1|max:5',
+        'tags.*' => 'exists:tag,tag_id',
+    ]);
+
+    $question = Question::findOrFail($id);
+
+    if (auth()->id() !== $question->author_id && !auth()->user()->isModerator() && !auth()->user()->isAdmin()) {
+        abort(403, 'Unauthorized action.');
+    }
+
+    $question->update([
+        'title' => $request->title,
+        'content' => $request->content,
+    ]);
+
+    $question->tags()->sync($request->tags);
+
+    return redirect()->route('questions.show', $question->question_id)->with('success', 'Question updated successfully!');
+}
+
+
 }

@@ -15,7 +15,6 @@ body {
     line-height: 1.6;
 }
 
-
 /* Main Content Styles */
 .home-page {
     padding: 30px;
@@ -28,14 +27,6 @@ body {
     font-size: 2.5em;
     margin-bottom: 10px;
     font-weight: 700;
-}
-
-.home-page h2 {
-    text-align: center;
-    color: #8C0000;
-    font-size: 1.6em;
-    margin-bottom: 40px;
-    font-weight: 500;
 }
 
 .questions {
@@ -83,6 +74,22 @@ body {
     color: #aaa;
     font-size: 0.85em;
 }
+
+/* Tags Style */
+.tags {
+    margin-bottom: 10px;
+    font-size: 0.9em;
+    color: #555;
+}
+
+.tags span {
+    background-color: #f0f0f0;
+    color: #333;
+    padding: 5px 10px;
+    border-radius: 15px;
+    margin-right: 5px;
+    display: inline-block;
+}
 </style>
 
 <!-- fim css -->
@@ -107,6 +114,14 @@ body {
             <ul>
                 @foreach ($latestQuestions as $question)
                     <li>
+                        <!-- Exibir tags -->
+                        <div class="tags">
+                            Tags:
+                            @foreach ($question->tags as $tag)
+                                <span>{{ $tag->acronym }} ({{ $tag->full_name }})</span>
+                            @endforeach
+                        </div>
+                        <!-- Exibir pergunta -->
                         <a href="{{ url('/questions/' . $question->question_id) }}">
                             <h3>{{ $question->title }}</h3>
                         </a>
