@@ -80,7 +80,7 @@ class User extends Authenticatable
     {
        
         $term = preg_replace('/[^\w\sáàãâäéèêëíìîïóòôöúùûüç]/i', ' ', $term);
-        $term = preg_replace('/\s+/', ' & ', $term); 
+        $term = preg_replace('/\s+/', ' | ', $term); 
 
         if (empty($term)) {
             return $query->whereRaw('false');
@@ -88,7 +88,7 @@ class User extends Authenticatable
 
         // Perform the search for users based on the username (name column)
         return $query->whereRaw(
-            "to_tsvector('english', name) @@ to_tsquery('english', ?)",
+            "to_tsvector('simple', replace(name, '.', ' ')) @@ to_tsquery('simple', ?)",
             [$term]
         );
     }

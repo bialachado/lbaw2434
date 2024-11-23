@@ -12,6 +12,7 @@ use App\Http\Controllers\SuggestionsController;
 use App\Http\Controllers\UserProfileController;
 use App\Http\Controllers\QuestionController;
 use App\Http\Controllers\SearchController;
+use App\Http\Controllers\UserController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -70,7 +71,7 @@ Route::controller(UserProfileController::class)->group(function(){
     Route::get('/userProfile','showUserProfile')->name('userProfile');
 });
 */
-
+//UserProfile related
 Route::get('/userProfile/{id}', [UserProfileController::class, 'showUserProfile'])->name('userProfile');
 
 
@@ -83,7 +84,7 @@ Route::post('/questions/{id}/answers', [QuestionController::class, 'storeAnswer'
 //Route::get('/user/{id}/edit', [UserProfileController::class, 'edit'])->name('user.edit');
 //Route::put('/user/{id}', [UserProfileController::class, 'update'])->name('user.update');
 
-
+//UserProfile related
 Route::get('/userProfile/{id}', [UserProfileController::class, 'showUserProfile'])->name('userProfile');
 Route::get('/user/{id}/edit', [UserProfileController::class, 'edit'])->name('user.edit');
 Route::put('/user/{id}', [UserProfileController::class, 'update'])->name('user.update');
@@ -91,6 +92,7 @@ Route::put('/user/{id}', [UserProfileController::class, 'update'])->name('user.u
 Route::get('/user/{id}/change-password', [UserProfileController::class, 'changePassword'])->name('password.change');
 Route::put('/user/{id}/update-password', [UserProfileController::class, 'updatePassword'])->name('password.update');
 
-
+//User related
+Route::get('/user/{user}', [UserController::class, 'show'])->name('user.show');
 //search
 Route::get('/search', [SearchController::class, 'search'])->name('search');

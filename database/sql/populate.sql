@@ -33,8 +33,8 @@ TRUNCATE TABLE askLeic.user_has_notification CASCADE;
 --------------------------------------------------------
 INSERT INTO askLeic."user" (name, first_name, last_name, email, password, description)
 VALUES 
-('ana.silva', 'Ana', 'Silva', 'ana.silva@example.com', 'Ana$1234', 'Estudante de L.EIC apaixonada por desenvolvimento de software.'),
-('bruno.santos', 'Bruno', 'Santos', 'bruno.santos@example.com', 'Bruno@2024', 'Futuro engenheiro com interesse em machine learning.'),
+('anaSilva', 'Ana', 'Silva', 'ana.silva@example.com', 'Ana$1234', 'Estudante de L.EIC apaixonada por desenvolvimento de software.'),
+('bruno_santos', 'Bruno', 'Santos', 'bruno.santos@example.com', 'Bruno@2024', 'Futuro engenheiro com interesse em machine learning.'),
 ('catarina.martins', 'Catarina', 'Martins', 'catarina.martins@example.com', 'C@tarina5', 'Estudante de L.EIC interessada em cibersegurança.'),
 ('diego.pereira', 'Diego', 'Pereira', 'diego.pereira@example.com', 'D!ego9876', 'Entusiasta da tecnologia focado em IoT e sistemas inteligentes.'),
 ('elena.gomes', 'Elena', 'Gomes', 'elena.gomes@example.com', 'Elena!2023', 'Estudante dedicada ao desenvolvimento web e design UI/UX.'),
