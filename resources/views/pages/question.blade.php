@@ -2,6 +2,11 @@
 
 @section('content')
 
+<head>
+    <link rel="stylesheet" href="{{ asset('css/confirm.css') }}">
+    <script src="{{ asset('js/confirm.js') }}"></script>
+</head>
+
 <div class="question-container">
     <h1>{{ $question->title }}</h1>
     <p>{{ $question->content }}</p>
@@ -39,6 +44,31 @@
         <p>Please <a href="{{ route('login') }}">login</a> to add an answer.</p>
         @endauth
     </div>
+
+    <!-- Show delete button only if the user is the author, admin, or moderator -->
+    @auth
+        @if ($question->author_id === auth()->user()->user_id || auth()->user()->isModerator() || auth()->user()->isAdmin())
+            <form action="{{ route('questions.delete', $question->question_id) }}" method="POST" style="display:inline;" id="deleteForm">
+                @csrf
+                @method('DELETE')
+                <!-- Trigger the custom confirmation modal -->
+                <button type="button" class="btn btn-danger" onclick="openModal()">Delete Question</button>
+            </form>
+        @endif
+    @endauth
 </div>
+
+<!-- Custom Modal -->
+<div id="deleteModal" class="modal">
+    <div class="modal-content">
+        <h2>Are you sure?</h2>
+        <p>Are you sure you want to delete this question? This action cannot be undone.</p>
+        <div class="modal-actions">
+            <button onclick="closeModal()" class="btn btn-secondary">Cancel</button>
+            <button onclick="confirmDelete()" class="btn btn-danger">Delete</button>
+        </div>
+    </div>
+</div>
+
 
 @endsection

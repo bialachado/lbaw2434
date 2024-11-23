@@ -90,3 +90,6 @@ Route::put('/user/{id}', [UserProfileController::class, 'update'])->name('user.u
 
 Route::get('/user/{id}/change-password', [UserProfileController::class, 'changePassword'])->name('password.change');
 Route::put('/user/{id}/update-password', [UserProfileController::class, 'updatePassword'])->name('password.update');
+
+//route delete question
+Route::delete('/questions/{question_id}', [QuestionController::class, 'deleteQuestion'])->name('questions.delete');
