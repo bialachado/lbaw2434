@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
+
 <div class="container">
     <h1 class="mb-4">Criar Nova Pergunta</h1>
 
@@ -77,4 +78,5 @@
         // Inicializar o CKEditor no campo de texto
         CKEDITOR.replace('content');
     </script>
+
 @endsection

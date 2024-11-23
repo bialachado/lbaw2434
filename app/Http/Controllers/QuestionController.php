@@ -8,7 +8,17 @@ use App\Models\User;
 use App\Models\Tag;
 
 class QuestionController extends Controller
+
 {
+    public function create()
+    {
+        // Busca as tags para popular o dropdown
+        $tags = Tag::all();
+
+        // Retorna a view para criar perguntas
+        return view('questions.create', compact('tags'));
+    }
+
     public function createQuestion(Request $request)
     {
         $request->validate([
@@ -21,7 +31,7 @@ class QuestionController extends Controller
         $question = Question::create([
             'title' => $request->title,
             'content' => $request->content,
-            'author_id' => $user->user_id, 
+            'author_id' => $user->user_id,
         ]);
 
         return response()->json([
@@ -45,7 +55,7 @@ class QuestionController extends Controller
     /**
      * Armazena uma nova resposta para uma questão
      */
-    public function storeQuestion(Request $request)
+    public function store(Request $request)
 {
     $request->validate([
         'title' => 'required|max:255',
@@ -58,7 +68,6 @@ class QuestionController extends Controller
         'content' => $request->content,
         'created_date' => now(),
         'author_id' => auth()->id(),
-        'tag_id' => $request->tag_id,
     ]);
 
     return redirect()->route('home', ['id' => $question->question_id])

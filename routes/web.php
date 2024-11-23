@@ -91,5 +91,5 @@ Route::put('/user/{id}', [UserProfileController::class, 'update'])->name('user.u
 Route::get('/user/{id}/change-password', [UserProfileController::class, 'changePassword'])->name('password.change');
 Route::put('/user/{id}/update-password', [UserProfileController::class, 'updatePassword'])->name('password.update');
 
-Route::get('/questions/create', [QuestionController::class, 'createQuestion'])->name('questions.create');
-Route::post('/questions', [QuestionController::class, 'storeQuestion'])->name('questions.store');
+Route::get('/questions/create', [QuestionController::class, 'create'])->name('questions.create');
+Route::post('/questions', [QuestionController::class, 'store'])->name('questions.store');
