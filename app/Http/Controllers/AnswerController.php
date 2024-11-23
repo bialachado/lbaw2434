@@ -36,4 +36,40 @@ class AnswerController extends Controller
             'answer' => $answer
         ]);
     }
+
+    public function deleteAnswer(Request $request, $answer_id)
+    {
+        $user = auth()->user();
+
+        $answer = Answer::find($answer_id);
+
+        if (!$answer) 
+        {
+            return response()->json(['message' => 'Answer not found'], 404);
+        }
+
+        if (!($answer->users()->where('user_id', $user->user_id)->exists() && $answer->isVerified()) && !($user->isModerator() || $user->isAdmin())) 
+        {
+            return response()->json(['message' => 'You are not authorized to delete this answer'], 403);
+        }
+
+        
+        $answerToQuestion = AnswerToQuestion::where('answer_id', $answer_id)->first();
+
+        if (!$answerToQuestion) 
+        {
+            return response()->json(['message' => 'Associated question not found'], 404);
+        }
+
+        
+        $answerToQuestion->delete();
+
+        $answer->votes()->detach();
+
+        $answer->delete();
+
+        return redirect()->route('question.show', ['question_id' => $answerToQuestion->question_id])
+            ->with('success', 'Answer deleted successfully');
+    }
+
 }

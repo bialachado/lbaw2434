@@ -29,6 +29,32 @@ class QuestionController extends Controller
         ]);
     }
 
+    public function deleteQuestion(Request $request, $question_id)
+    {
+        $user = auth()->user();
+
+        $question = Question::find($question_id);
+
+        if (!$question) 
+        {
+            return response()->json(['message' => 'Question not found'], 404);
+        }
+
+        if($question->author_id !== $user->user_id && (!($user->isModerator() || $user->isAdmin())))
+        {
+            return response()->json([
+                'message' => 'You are not authorized to delete this question'
+            ], 403);
+        }
+
+        $question->votes()->detach();
+        $question->answers()->detach();
+
+        $question->delete();
+
+        return redirect()->route('home')->with('success', 'Question deleted successfully');
+    }
+
 
     /**
      * mostra uma questão e as respostas

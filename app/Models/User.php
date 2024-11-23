@@ -10,6 +10,7 @@ use App\Models\ModeratorUser;
 use App\Models\VerifiedUser;
 use App\Models\UserPostsAnswer;
 use App\Models\Question;
+use Illuminate\Support\Facades\DB;
 
 class User extends Authenticatable
 {
@@ -46,16 +47,38 @@ class User extends Authenticatable
         return $this->hasOne(AdminUser::class, 'user_id', 'admin_id');
     }
 
+    public function isAdmin()
+    {
+        return DB::table('askleic.admin')
+            ->where('admin_id', $this->user_id)
+            ->exists();
+    }
+
     // Relacionamento com o modelo ModeratorUser
     public function moderator()
     {
         return $this->hasOne(ModeratorUser::class, 'user_id', 'moderator_id');
     }
 
+    public function isModerator()
+    {
+        return DB::table('askleic.moderator')
+                ->where('moderator_id', $this->user_id)
+                ->exists();  // ensures it returns a boolean (true or false)
+    }
+
+
     // Relacionamento com o modelo VerifiedUser
     public function verifiedUser()
     {
         return $this->hasOne(VerifiedUser::class, 'user_id', 'user_id');
+    }
+
+    public function isVerifiedUser()
+    {
+       return DB::table('askleic.verified_user')
+            ->where('user_id', $this->user_id)
+            ->exists();
     }
 
     // Relacionamento com as respostas do usuário

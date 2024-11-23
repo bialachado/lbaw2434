@@ -92,7 +92,12 @@ Route::put('/user/{id}', [UserProfileController::class, 'update'])->name('user.u
 Route::get('/user/{id}/change-password', [UserProfileController::class, 'changePassword'])->name('password.change');
 Route::put('/user/{id}/update-password', [UserProfileController::class, 'updatePassword'])->name('password.update');
 
+<<<<<<< HEAD
 //User related
 Route::get('/user/{user}', [UserController::class, 'show'])->name('user.show');
 //search
 Route::get('/search', [SearchController::class, 'search'])->name('search');
+=======
+//route delete question
+Route::delete('/questions/{question_id}', [QuestionController::class, 'deleteQuestion'])->name('questions.delete');
+>>>>>>> 609b1dbb1a8545081635ba999e6c491f95a5f716
