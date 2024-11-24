@@ -21,4 +21,12 @@ class HomePageController extends Controller
 
         return view('pages.homePage', compact('title', 'latestQuestions', 'allTags'));
     }
+
+    //depois adaptar, atualmente é so placeholder 
+    public function showMyFeed()
+    {
+        $title = "My Feed";
+        // Para agora, como é um placeholder, não precisa buscar dados
+        return view('pages.myFeed', compact('title'));
+    }
 }

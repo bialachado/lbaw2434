@@ -113,3 +113,7 @@ Route::get('/questions/filter-by-tag', [QuestionController::class, 'filterByTags
 
 //search
 Route::get('/search', [SearchController::class, 'search'])->name('search');
+
+
+//personal feed 
+Route::get('/my-feed', [HomePageController::class, 'showMyFeed'])->name('myFeed');
