@@ -275,5 +275,7 @@ a.button.button-outline:hover {
 }
 
 .search-button:hover i {
-    color: #6b0000; /* Darker red on hover */
+    color: white; /* Darker red on hover */
 }
+
+
