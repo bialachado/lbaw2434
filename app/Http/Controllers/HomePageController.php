@@ -16,7 +16,7 @@ class HomePageController extends Controller
 
         $latestQuestions = Question::with('tags') 
                                     ->orderBy('created_date', 'desc')
-                                    ->take(8)
+                                    ->take(10)
                                     ->get();
 
         return view('pages.homePage', compact('title', 'latestQuestions', 'allTags'));
