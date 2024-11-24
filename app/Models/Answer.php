@@ -78,5 +78,14 @@ class Answer extends Model
         return $this->verified === true;
     }
 
+    public function getQuestionId()
+    {
+        // Fetch the record from the AnswerToQuestion pivot table
+        $answerToQuestion = AnswerToQuestion::where('answer_id', $this->answer_id)->first();
+
+        // Return the question_id if found, otherwise return null
+        return $answerToQuestion ? $answerToQuestion->question_id : null;
+    }
+
     
 }

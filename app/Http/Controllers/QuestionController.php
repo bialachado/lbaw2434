@@ -145,5 +145,13 @@ public function update(Request $request, $id)
     return redirect()->route('questions.show', $question->question_id)->with('success', 'Question updated successfully!');
 }
 
+    public function showUserAnswers()
+    {
+        $user = auth()->user(); 
+        $answers = $user->answers;
+
+        return view('profile', compact('user', 'answers'));
+    }
+
 
 }

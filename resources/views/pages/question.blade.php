@@ -53,15 +53,18 @@
     <!-- Add Answer Form -->
     <div class="add-answer">
         @auth
-        <form method="POST" action="{{ url('/questions/' . $question->question_id . '/answers') }}">
+        <form method="POST" action="{{ url('/questions/' . $question->question_id) }}">
             @csrf
+            <input type="hidden" name="question_id" value="{{ $question->question_id }}">
             <textarea name="content" rows="4" placeholder="Write your answer..." required></textarea>
             <button type="submit">Submit Answer</button>
         </form>
+
         @else
         <p>Please <a href="{{ route('login') }}">login</a> to add an answer.</p>
         @endauth
     </div>
+
 
     <!-- Edit and Delete Buttons -->
     @auth

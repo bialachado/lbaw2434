@@ -6,36 +6,43 @@ use App\Models\Answer;
 use App\Models\User;
 use App\Models\UserPostsAnswer;
 use Illuminate\Http\Request;
+use App\Models\AnswerToQuestion;
+use App\Controllers\QuestionController;
 
 class AnswerController extends Controller
 {
     public function createAnswer(Request $request)
-    {
-        $user = auth()->user();
+{
+    $user = auth()->user();
 
-        $request->validate([
-            'content' => 'required|max:1500', // You can customize this validation as needed
-        ]);
+    // Validate content
+    $request->validate([
+        'content' => 'required|max:1500',
+    ]);
 
-        $answer = Answer::create([
-            'content' => $request->content,
-        ]);
+    // Create the answer
+    $answer = Answer::create([
+        'content' => $request->content,
+    ]);
 
-        UserPostsAnswer::create([
-            'user_id' => $user->user_id,
-            'answer_id' => $answer->answer_id,
-        ]);
+    // Link the user to the answer
+    UserPostsAnswer::create([
+        'user_id' => $user->user_id,
+        'answer_id' => $answer->answer_id,
+    ]);
 
-        AnswerToQuestion::create([
-            'answer_id' => $answer->answer_id,
-            'question_id' => $request->question_id,
-        ]);
+    // Link the answer to the question
+    AnswerToQuestion::create([
+        'answer_id' => $answer->answer_id,
+        'question_id' => $request->question_id, // Using the question_id from the form
+    ]);
 
-        return response()->json([
-            'message' => 'Answer created and user linked successfully',
-            'answer' => $answer
-        ]);
-    }
+    // Redirect back to the question page using the question_id
+    return redirect()->route('question.show', ['id' => $request->question_id])
+    ->with('success', 'Your answer has been submitted!');
+
+}
+
 
     public function deleteAnswer(Request $request, $answer_id)
     {
@@ -72,4 +79,16 @@ class AnswerController extends Controller
             ->with('success', 'Answer deleted successfully');
     }
 
+    public function getQuestionIdForAnswer($answerId)
+    {
+        $answer = Answer::find($answerId);  // Find the answer by ID
+
+        if ($answer && $answer->question) {
+            return $answer->question->question_id;  // Return the associated question_id
+        }
+
+        return null;  // Return null if no question is associated
+    }
+
+    
 }

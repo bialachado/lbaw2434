@@ -47,6 +47,29 @@
         <p>You haven't posted any questions yet.</p>
     @endforelse
     </div>
+
+    <div class="container-box">
+    <h2>My Answers</h2>
+    @forelse ($user->answers as $answer)
+        <div class="answer-item">
+            <p class="answer-content">
+                <a href="{{ url('/questions/' . $answer->getQuestionId()) }}" class="answer-link">
+                    {{ Str::limit($answer->content, 100) }} <!-- Limit the content to show a preview -->
+                </a>
+            </p>
+            <small class="answer-meta">
+                Answered on 
+                {{ $answer->created_at ? $answer->created_at->format('M d, Y') : 'Date not available' }}
+            </small>
+        </div>
+        <hr>
+    @empty
+        <p>You haven't posted any answers yet.</p>
+    @endforelse
+</div>
+
+
+    
 </div>
 
 @endsection

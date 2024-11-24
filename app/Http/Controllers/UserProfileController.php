@@ -111,6 +111,15 @@ public function updatePassword(Request $request, $id)
         ->with('success', 'Senha alterada com sucesso!');
 }
 
+public function showUserAnswers()
+    {
+        $user = auth()->user(); 
+        $answers = $user->answers;
+
+        return view('profile', compact('user', 'answers'));
+    }
+
+
 }
 
 
