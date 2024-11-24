@@ -51,7 +51,16 @@
                         on 
                         {{ $answer->created_date ? \Carbon\Carbon::parse($answer->created_date)->format('M d, Y') : 'Date not available' }}
                     </small>
-                
+                    
+                    <!-- Check if the authenticated user is the answer's author and if the answer is verified -->
+                    @if(auth()->id() == $answer->author->user_id && !$answer->isVerified())
+                        <!-- Display delete button if both conditions are met -->
+                        <form action="{{ route('answers.delete', $answer->answer_id) }}" method="POST" style="display:inline;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-danger">Delete Answer</button>
+                        </form>
+                    @endif
                 </div>
                 <br>
             @endforeach

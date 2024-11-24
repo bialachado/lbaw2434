@@ -36,7 +36,7 @@
             <ul>
                 @foreach ($users as $user)
                     <li>
-                    <a href="{{ route('user.show', $user) }}">{{ $user->name }}</a>
+                    <a href="{{ route('userProfile', $user->user_id) }}">{{ $user->name }}</a>
                     </li>
                 @endforeach
             </ul>

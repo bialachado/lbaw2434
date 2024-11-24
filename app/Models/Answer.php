@@ -85,6 +85,8 @@ class Answer extends Model
         )->using(VoteOnAnswer::class); 
     }
 
+
+
     public function isVerified()
     {
         return $this->verified === true;
@@ -98,6 +100,4 @@ class Answer extends Model
         // Return the question_id if found, otherwise return null
         return $answerToQuestion ? $answerToQuestion->question_id : null;
     }
-
-    
 }

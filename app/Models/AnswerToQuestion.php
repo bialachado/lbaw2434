@@ -28,6 +28,6 @@ class AnswerToQuestion extends Pivot
 
     public function question()
     {
-        return $this->hasOne(AnswerToQuestion::class, 'answer_id', 'answer_id')->select('question_id');  
+        return $this->belongsTo(Question::class, 'question_id');
     }
 }

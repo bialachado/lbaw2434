@@ -107,7 +107,9 @@ Route::get('/questions/{id}', [QuestionController::class, 'show'])
 
 
 
-//p
+//delete answer
+Route::delete('/answers/{answer_id}', [AnswerController::class, 'deleteAnswer'])->name('answers.delete');
+
 
 
 
