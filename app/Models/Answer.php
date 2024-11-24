@@ -63,6 +63,18 @@ class Answer extends Model
         )->using(UserPostsAnswer::class);
     }
 
+    public function author()
+    {
+        return $this->hasOneThrough(
+            User::class,                   
+            UserPostsAnswer::class,        
+            'answer_id',                  
+            'user_id',                    
+            'answer_id',                 
+            'user_id'                      
+        );
+    }
+
     public function votes()
     {
         return $this->belongsToMany(

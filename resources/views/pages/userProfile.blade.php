@@ -17,10 +17,13 @@
             <p><strong>Email:</strong> {{ $user->email ?? 'N/A' }}</p>
             <p><strong>Descrição:</strong> {{ $user->description ?? 'Sem descrição disponível.' }}</p>
 
-            <div class="btn-container">
-                <a href="{{ route('user.edit', ['id' => $user->user_id]) }}" class="btn btn-primary">Editar Perfil</a>
-                <a href="{{ route('password.change', ['id' => $user->user_id]) }}" class="btn btn-secondary">Alterar Senha</a>
-            </div>
+            <!-- Show these buttons only if the logged-in user is viewing their own profile -->
+            @if(auth()->id() == $user->user_id)
+                <div class="btn-container">
+                    <a href="{{ route('user.edit', ['id' => $user->user_id]) }}" class="btn btn-primary">Editar Perfil</a>
+                    <a href="{{ route('password.change', ['id' => $user->user_id]) }}" class="btn btn-secondary">Alterar Senha</a>
+                </div>
+            @endif
         @else
             <p>User data not found.</p>
         @endif
@@ -28,24 +31,24 @@
 
     <!-- My Questions Section -->
     <div class="container-box">
-    <h2>My Questions</h2>
+        <h2>My Questions</h2>
     
-    @forelse ($user->questions as $question)
-        <div class="question-item">
-            <a href="{{ url('/questions/' . $question->question_id) }}" class="question-link">
-                <h3 class="question-title">{{ $question->title }}</h3>
-            </a>
-            <p class="question-snippet">
-                {{ $question->content ? Str::limit($question->content, 100) : 'No content available.' }}
-            </p>
-            <small class="question-meta">
-                Posted on {{ $question->created_date }}
-            </small>
-        </div>
-        <hr>
-    @empty
-        <p>You haven't posted any questions yet.</p>
-    @endforelse
+        @forelse ($user->questions as $question)
+            <div class="question-item">
+                <a href="{{ url('/questions/' . $question->question_id) }}" class="question-link">
+                    <h3 class="question-title">{{ $question->title }}</h3>
+                </a>
+                <p class="question-snippet">
+                    {{ $question->content ? Str::limit($question->content, 100) : 'No content available.' }}
+                </p>
+                <small class="question-meta">
+                    Posted on {{ $question->created_date }}
+                </small>
+            </div>
+            <hr>
+        @empty
+            <p>You haven't posted any questions yet.</p>
+        @endforelse
     </div>
 
     <div class="container-box">
@@ -58,10 +61,10 @@
                     </a>
                 </p>
                 <small class="answer-meta">
-                    Answered on 
+                    Posted by 
+                    {{ $answer->author->name }}
+                    on 
                     {{ $answer->created_date ? \Carbon\Carbon::parse($answer->created_date)->format('M d, Y') : 'Date not available' }}
-
-
                 </small>
             </div>
             <hr>
@@ -70,9 +73,6 @@
         @endforelse
     </div>
 
-
-
-    
 </div>
 
 @endsection

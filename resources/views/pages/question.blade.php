@@ -41,11 +41,19 @@
             <p>No answers yet. Be the first to answer!</p>
         @else
             @foreach ($question->answers as $answer)
-                <div class="answer">
-                    <p>{{ $answer->content }}</p>
-                    <small>Posted on {{ $answer->created_date }}</small>
+                <div>
+                    {{ Str::limit($answer->content, 100) }}<br>
+                    <small>
+                        Posted by 
+                        <a href="{{ route('userProfile', $answer->author->user_id) }}">
+                            {{ $answer->author->name }}
+                        </a>
+                        on 
+                        {{ $answer->created_date ? \Carbon\Carbon::parse($answer->created_date)->format('M d, Y') : 'Date not available' }}
+                    </small>
+                
                 </div>
-                <hr>
+                <br>
             @endforeach
         @endif
     </div>

@@ -21,19 +21,21 @@ class UserProfileController extends Controller
 
     // Exibe o perfil do user
     public function showUserProfile($id)
-    {
-        if (auth()->id() != $id) {
-            abort(403, 'Access denied');
-        }
-
-        $user = User::findOrFail($id);
+{
+    $user = User::findOrFail($id);
+    
+    // Check if the profile being viewed is the logged-in user's own profile
+    if (auth()->id() == $id) {
         $title = "My Profile";
-
-        return view('pages.userProfile')->with([
-            'title' => $title,
-            'user' => $user,
-        ]);
+    } else {
+        $title = "{$user->first_name} {$user->last_name}'s Profile"; // Dynamic title for other users
     }
+
+    return view('pages.userProfile')->with([
+        'title' => $title,
+        'user' => $user,
+    ]);
+}
 
     // Exibe a página de edição de perfil
     public function edit($id)
