@@ -86,7 +86,7 @@ class QuestionController extends Controller
     $request->validate([
         'title' => 'required|max:255',
         'content' => 'required|max:1500',
-        'tag_id' => 'required|exists:tag,tag_id', // Ensure the selected tag exists
+        'tag_id' => 'required|exists:tag,tag_id',
     ]);
 
     $question = Question::create([
@@ -99,6 +99,25 @@ class QuestionController extends Controller
     return redirect()->route('home', ['id' => $question->question_id])
                      ->with('success', 'Your question has been posted!');
 }
+
+    // Store an answer (Redirect Response)
+    public function storeanswer(Request $request, $id)
+    {
+        $request->validate([
+            'content' => 'required|max:1500',
+        ]);
+
+        $question = Question::findOrFail($id);
+
+        $answer = $question->answers()->create([
+            'content' => $request->content,
+            'created_date' => now(),
+            'author_id' => auth()->id(),
+        ]);
+
+        return redirect()->route('question.show', ['id' => $id])
+                        ->with('success', 'Your answer has been posted!');
+    }
 
     public function searchFT(Request $request)
     {

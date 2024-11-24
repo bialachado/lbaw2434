@@ -33,13 +33,14 @@
         @endif
     </div>
 
-    <div class="add-answer">
+        <div class="add-answer">
         @auth
-        <form method="POST" action="{{ url('/questions/' . $question->question_id . '/answers') }}">
+        <form method="POST" action="{{ url('/questions/' . $question->question_id . '/answers') }}" id="answer-form">
             @csrf
             <textarea name="content" rows="4" placeholder="Write your answer..." required></textarea>
             <button type="submit">Submit Answer</button>
         </form>
+        <p id="success-message" style="color: green; display: none;">Your answer has been posted!</p>
         @else
         <p>Please <a href="{{ route('login') }}">login</a> to add an answer.</p>
         @endauth
