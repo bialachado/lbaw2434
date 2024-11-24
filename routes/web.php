@@ -24,7 +24,6 @@ use App\Http\Controllers\UserController;
 |
 */
 
-//Route::redirect('/', '/login');
 
 Route::redirect('/', '/home');
 
@@ -92,14 +91,24 @@ Route::get('/user/{user}', [UserController::class, 'show'])->name('user.show');
 
 //question related
 Route::delete('/questions/{question_id}', [QuestionController::class, 'deleteQuestion'])->name('questions.delete');
+
 Route::get('/questions/create', [QuestionController::class, 'create'])->name('questions.create');
+
 Route::post('/questions', [QuestionController::class, 'store'])->name('questions.store');
+
 Route::get('/questions/{id}/edit', [QuestionController::class, 'edit'])->name('questions.edit');
+
 Route::put('/questions/{id}', [QuestionController::class, 'update'])->name('questions.update');
+
 Route::post('/questions/{id}/answers', [QuestionController::class, 'storeanswer'])->name('answers.store');
+
 Route::get('/questions/{id}', [QuestionController::class, 'show'])
 ->where('id', '[0-9]+')
 ->name('question.show');
+
+
+Route::get('/questions/filter-by-tag', [QuestionController::class, 'filterByTags'])->name('questions.filterByTags');
+
 
 
 //search

@@ -2,11 +2,9 @@
 
 @section('content')
 
-<!-- css so para facilitar visão -->
-
+<!-- CSS for easy view -->
 <style>
 /* General Page Style */
-
 body {
     margin: 0;
     padding: 0;
@@ -90,14 +88,52 @@ body {
     margin-right: 5px;
     display: inline-block;
 }
+
+/* Filter Dropdown Style */
+.filter {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.filter select {
+    padding: 8px;
+    font-size: 1em;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    width: 200px;
+}
 </style>
 
-<!-- fim css -->
+<!-- End of CSS -->
 
 <div class="home-page">
     <h1>{{ $title }}</h1>
 
-    <!-- Botão para ir para o perfil -->
+    <!-- Filter by Tags Checkbox -->
+    <div class="filter">
+    <form method="GET" action="{{ route('questions.filterByTags') }}" id="tags-filter-form">
+    <label for="tags">Filter by Tags (Select Multiple)</label>
+    <div id="tags-container">
+        @foreach ($allTags as $tag)
+            <div class="form-check">
+                <input 
+                    type="checkbox" 
+                    class="form-check-input tag-checkbox" 
+                    id="tag_{{ $tag->tag_id }}" 
+                    name="tags[]" 
+                    value="{{ $tag->tag_id }}"
+                    {{ in_array($tag->tag_id, request('tags', [])) ? 'checked' : '' }}>
+                <label class="form-check-label" for="tag_{{ $tag->tag_id }}">
+                    {{ $tag->acronym }} - {{ $tag->full_name }}
+                </label>
+            </div>
+        @endforeach
+    </div>
+    <button type="submit" class="btn btn-primary">Filter</button>
+</form>
+
+    </div>
+    <!-- Button to go to create question -->
     @auth
         <div class="create-question-link-container">
             <a href="{{ route('questions.create') }}" class="create-question-link">Create a New Question</a>
@@ -111,14 +147,14 @@ body {
             <ul>
                 @foreach ($latestQuestions as $question)
                     <li>
-                        <!-- Exibir tags -->
+                        <!-- Display question tags -->
                         <div class="tags">
                             Tags:
                             @foreach ($question->tags as $tag)
                                 <span>{{ $tag->acronym }} ({{ $tag->full_name }})</span>
                             @endforeach
                         </div>
-                        <!-- Exibir pergunta -->
+                        <!-- Display question -->
                         <a href="{{ url('/questions/' . $question->question_id) }}">
                             <h3>{{ $question->title }}</h3>
                         </a>

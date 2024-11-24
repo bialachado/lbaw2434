@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Question;
+use App\Models\Tag;
 
 class HomePageController extends Controller
 {
@@ -11,12 +12,16 @@ class HomePageController extends Controller
     {
         $title = "Home Page";
 
-        // 8 questões mais recentes, carregando as tags relacionadas
-        $latestQuestions = Question::with('tags') // Carrega as tags relacionadas
-                                   ->orderBy('created_date', 'desc')
-                                   ->take(8)
-                                   ->get();
+        // Fetch all tags for the filter dropdown
+        $allTags = Tag::all();
 
-        return view('pages.homePage', compact('title', 'latestQuestions'));
+        // Fetch the 8 most recent questions, loading related tags
+        $latestQuestions = Question::with('tags') // Load related tags
+                                    ->orderBy('created_date', 'desc')
+                                    ->take(8)
+                                    ->get();
+
+        // Pass data to the view
+        return view('pages.homePage', compact('title', 'latestQuestions', 'allTags'));
     }
 }

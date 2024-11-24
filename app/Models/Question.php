@@ -85,9 +85,9 @@ class Question extends Model
     {
         return $this->belongsToMany(
             Tag::class,
-            'askleic.question_has_tag', // Tabela pivot
-            'question_id', // Chave estrangeira de question
-            'tag_id' // Chave estrangeira de tag
+            'askleic.question_has_tag', 
+            'question_id', 
+            'tag_id' 
         );
     }
 
@@ -117,5 +117,19 @@ class Question extends Model
         )
         ->distinct()
         ->orderByDesc('rank');
+    }
+
+    public function filterByTag($tagId)
+    {
+        $questions = Question::whereHas('tags', function ($query) use ($tagId) {
+            $query->where('tag_id', $tagId);
+        })->with('tags')->get();
+
+        $tag = Tag::findOrFail($tagId);
+
+        return view('questions.index', [
+            'questions' => $questions,
+            'tag' => $tag->name,  
+        ]);
     }
 }
