@@ -111,28 +111,55 @@ body {
 
     <!-- Filter by Tags Checkbox -->
     <div class="filter">
-    <form method="GET" action="{{ route('questions.filterByTags') }}" id="tags-filter-form">
-    <label for="tags">Filter by Tags (Select Multiple)</label>
-    <div id="tags-container">
-        @foreach ($allTags as $tag)
-            <div class="form-check">
-                <input 
-                    type="checkbox" 
-                    class="form-check-input tag-checkbox" 
-                    id="tag_{{ $tag->tag_id }}" 
-                    name="tags[]" 
-                    value="{{ $tag->tag_id }}"
-                    {{ in_array($tag->tag_id, request('tags', [])) ? 'checked' : '' }}>
-                <label class="form-check-label" for="tag_{{ $tag->tag_id }}">
-                    {{ $tag->acronym }} - {{ $tag->full_name }}
-                </label>
+        <form method="GET" action="{{ route('questions.filterByTags') }}" id="tags-filter-form">
+            <label for="tags">Filter by Tags (Select Multiple)</label>
+            <div id="tags-container">
+                @foreach ($allTags as $tag)
+                    <div class="form-check">
+                        <input 
+                            type="checkbox" 
+                            class="form-check-input tag-checkbox" 
+                            id="tag_{{ $tag->tag_id }}" 
+                            name="tags[]" 
+                            value="{{ $tag->tag_id }}"
+                            {{ in_array($tag->tag_id, request('tags', [])) ? 'checked' : '' }}>
+                        <label class="form-check-label" for="tag_{{ $tag->tag_id }}">
+                            {{ $tag->acronym }} - {{ $tag->full_name }}
+                        </label>
+                    </div>
+                @endforeach
             </div>
-        @endforeach
+            <button type="submit" class="btn btn-primary">Filter</button>
+        </form>
     </div>
-    <button type="submit" class="btn btn-primary">Filter</button>
-</form>
 
+    <!-- Button to trigger the modal -->
+    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter">
+        Launch demo modal
+    </button>
+
+    <!-- Modal HTML -->
+    <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalCenterTitle">Modal title</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <!-- Modal body content -->
+                    ...
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save changes</button>
+                </div>
+            </div>
+        </div>
     </div>
+
     <!-- Button to go to create question -->
     @auth
         <div class="create-question-link-container">
@@ -147,7 +174,7 @@ body {
             <ul>
                 @foreach ($latestQuestions as $question)
                     <li>
-                        <!-- Display question tags -->
+                        <!-- Display tags -->
                         <div class="tags">
                             Tags:
                             @foreach ($question->tags as $tag)

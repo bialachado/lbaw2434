@@ -108,16 +108,16 @@ class QuestionController extends Controller
 
 
     public function edit($id)
-{
-    $question = Question::with('tags')->findOrFail($id);
-    $tags = Tag::all();
+    {
+        $question = Question::with('tags')->findOrFail($id);
+        $tags = Tag::all();
 
-    if (auth()->id() !== $question->author_id && !auth()->user()->isModerator() && !auth()->user()->isAdmin()) {
-        abort(403, 'Unauthorized action.');
+        if (auth()->id() !== $question->author_id && !auth()->user()->isModerator() && !auth()->user()->isAdmin()) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        return view('questions.edit', compact('question', 'tags'));
     }
-
-    return view('questions.edit', compact('question', 'tags'));
-}
 
     public function update(Request $request, $id)
     {
@@ -147,37 +147,33 @@ class QuestionController extends Controller
 
     //to filter tags in homepage (exact match search)
     public function filterByTags(Request $request)
-{
-    $tags = $request->get('tags', []);  // Get the selected tags from the request
-    $title = "Filter Results";  // Default title when filters are applied
+    {
+        $tags = $request->get('tags', []);  
+        $title = "Filter Results";  
+        
+        if (empty($tags)) {
+            $title = "Home Page";  
+        }
 
-    // If no filters are applied, set a different title
-    if (empty($tags)) {
-        $title = "Home Page";  // Or any other title you prefer when no filter is applied
+        $allTags = Tag::all();
+
+        if (!empty($tags)) {
+        
+            $latestQuestions = Question::with('tags')
+                ->whereHas('tags', function ($query) use ($tags) {
+                
+                    $query->whereIn('askleic.tag.tag_id', $tags);  
+                })
+                ->orderBy('created_date', 'desc')
+                ->get();
+        } else {
+        
+            $latestQuestions = Question::with('tags')
+                ->orderBy('created_date', 'desc')
+                ->get();
+        }
+    
+        return view('pages.homePage', compact('title', 'latestQuestions', 'allTags'));
     }
-
-    // Get all tags to pass to the view
-    $allTags = Tag::all();
-
-    if (!empty($tags)) {
-        // Filter questions by selected tags
-        $latestQuestions = Question::with('tags')
-            ->whereHas('tags', function ($query) use ($tags) {
-                // Specify the table to avoid ambiguity
-                $query->whereIn('askleic.tag.tag_id', $tags);  // Use fully qualified column
-            })
-            ->orderBy('created_date', 'desc')
-            ->get();
-    } else {
-        // If no tags are selected, just show the latest questions
-        $latestQuestions = Question::with('tags')
-            ->orderBy('created_date', 'desc')
-            ->get();
-    }
-
-    // Return the filtered view with all necessary variables
-    return view('pages.homePage', compact('title', 'latestQuestions', 'allTags'));
-}
-
 
 }

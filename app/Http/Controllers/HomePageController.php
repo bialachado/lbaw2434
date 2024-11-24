@@ -11,17 +11,14 @@ class HomePageController extends Controller
     public function showHomePage()
     {
         $title = "Home Page";
-
-        // Fetch all tags for the filter dropdown
+        
         $allTags = Tag::all();
 
-        // Fetch the 8 most recent questions, loading related tags
-        $latestQuestions = Question::with('tags') // Load related tags
+        $latestQuestions = Question::with('tags') 
                                     ->orderBy('created_date', 'desc')
                                     ->take(8)
                                     ->get();
 
-        // Pass data to the view
         return view('pages.homePage', compact('title', 'latestQuestions', 'allTags'));
     }
 }
