@@ -12,7 +12,10 @@
     <h1>{{ $question->title }}</h1>
     <p>{{ $question->content }}</p>
     <small>
-        Asked by {{ $question->author->first_name }} {{ $question->author->last_name }} 
+        Asked by  
+        <a href="{{ route('userProfile', $question->author->user_id) }}">
+        {{ $question->author->first_name }} {{ $question->author->last_name }} 
+        </a>
         on {{ $question->created_date }}
     </small>
 
@@ -46,7 +49,7 @@
                     <small>
                         Posted by 
                         <a href="{{ route('userProfile', $answer->author->user_id) }}">
-                            {{ $answer->author->name }}
+                        {{ $answer->author->first_name }} {{ $answer->author->last_name }} 
                         </a>
                         on 
                         {{ $answer->created_date ? \Carbon\Carbon::parse($answer->created_date)->format('M d, Y') : 'Date not available' }}
