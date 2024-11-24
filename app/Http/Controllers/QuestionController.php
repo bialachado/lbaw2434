@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Question;
 use App\Models\User;
 use App\Models\Tag;
+use App\Models\Answer;
 
 class QuestionController extends Controller
 
@@ -78,6 +79,9 @@ class QuestionController extends Controller
 
     // Retorna a view com a questão, respostas e tags
     return view('pages.question', compact('question'));
+
+    $question = Question::with(['answers.author'])->findOrFail($id);
+
 }
 
     // Store an answer (Redirect Response)

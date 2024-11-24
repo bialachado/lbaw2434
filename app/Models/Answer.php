@@ -49,7 +49,7 @@ class Answer extends Model
 
         static::updating(function($answer)
         {
-            $answer->edited_date = Carbon::now();  // Update the edited_date on update
+            $answer->edited_date = Carbon::now(); 
         });
     }
 
@@ -81,5 +81,10 @@ class Answer extends Model
     public function question()
     {
     return $this->hasOne(AnswerToQuestion::class, 'answer_id', 'answer_id');
+    }
+
+    public function author()
+    {
+        return $this->belongsTo(User::class, 'author_id', 'user_id');
     }
 }

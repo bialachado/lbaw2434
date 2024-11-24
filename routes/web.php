@@ -13,6 +13,7 @@ use App\Http\Controllers\UserProfileController;
 use App\Http\Controllers\QuestionController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\AnswerController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -101,6 +102,21 @@ Route::get('/questions/{id}', [QuestionController::class, 'show'])
 ->where('id', '[0-9]+')
 ->name('question.show');
 
+
+
+
+//delete answer
+Route::delete('/answers/{answer_id}', [AnswerController::class, 'deleteAnswer'])->name('answers.delete');
+
+
+Route::get('answer/{answer_id}/edit', [AnswerController::class, 'edit'])->name('answer.edit');
+Route::put('answer/{answer_id}', [AnswerController::class, 'update'])->name('answer.update');
+Route::get('answers/{answer_id}', [AnswerController::class, 'show'])->name('answer.show');
+
+// Question related
+
+
+Route::get('/questions/filter-by-tag', [QuestionController::class, 'filterByTags'])->name('questions.filterByTags');
 
 //search
 Route::get('/search', [SearchController::class, 'search'])->name('search');

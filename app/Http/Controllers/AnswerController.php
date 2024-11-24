@@ -89,4 +89,45 @@ class AnswerController extends Controller
         return redirect()->route('questions.show', ['id' => $answerToQuestion->question_id])
                          ->with('success', 'Answer deleted successfully');
     }
+
+    public function edit($id)
+    {
+        $answer = Answer::findOrFail($id);
+
+        // Verifica se o usuário tem permissão para editar
+        if (auth()->id() !== $answer->author_id && !auth()->user()->isModerator() && !auth()->user()->isAdmin()) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        return view('answers.edit', compact('answer'));
+    }
+
+    // Atualiza a resposta no banco de dados
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'content' => 'required|max:1500',
+        ]);
+
+        $answer = Answer::findOrFail($id);
+
+        // Verifica se o usuário tem permissão para editar
+        if (auth()->id() !== $answer->author_id && !auth()->user()->isModerator() && !auth()->user()->isAdmin()) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        $answer->update([
+            'content' => $request->content,
+            'edited_date' => now(),
+        ]);
+
+        return redirect()->route('answer.show', $answer->answer_id)
+                         ->with('success', 'Your answer has been updated!');
+    }
+
+    public function show($answer_id)
+    {
+        $answer = Answer::with(['author'])->findOrFail($answer_id);
+        return view('answers.show', compact('answer'));
+    }
 }

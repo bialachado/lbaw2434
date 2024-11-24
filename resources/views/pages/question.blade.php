@@ -41,11 +41,13 @@
             <p>No answers yet. Be the first to answer!</p>
         @else
             @foreach ($question->answers as $answer)
-                <div class="answer">
-                    <p>{{ $answer->content }}</p>
-                    <small>Posted on {{ $answer->created_date }}</small>
-                </div>
-                <hr>
+            <div class="answer">
+                <p>{{ $answer->content }}</p>
+                <small>Posted on {{ $answer->created_date }}</small>
+                <!-- Link para visualizar a resposta completa -->
+                <a href="{{ route('answer.show', $answer->answer_id) }}">View full answer</a>
+            </div>
+            <hr>
             @endforeach
         @endif
     </div>
@@ -63,6 +65,7 @@
         <p>Please <a href="{{ route('login') }}">login</a> to add an answer.</p>
         @endauth
     </div>
+</div>
 
     <!-- Edit and Delete Buttons -->
     @auth
