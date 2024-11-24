@@ -28,8 +28,19 @@ class RegisterController extends Controller
     public function register(Request $request)
     {
         $request->validate([
-            'name' => 'required|string|max:250|regex:/^[\w.]+$/' ,
-            'email' => 'required|email|max:250|unique:user,email',
+            'name' => [
+                'required',
+                'string',
+                'max:250',
+                'regex:/^[\w\sáàãâäéèêëíìîïóòôöúùûüç\.\-_]+$/i',
+            ] ,
+            'email' => [
+                'required',
+                'string',
+                'max:255',
+                'email',
+                'regex:/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/',
+            ],
             'password' => 'required|min:8|confirmed'
         ]);
 

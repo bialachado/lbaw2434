@@ -18,13 +18,13 @@ class SearchController extends Controller
             return redirect()->back()->with('error', 'Search term cannot be empty.');
         }
 
-        // Handle the search for questions and answers
+        //  search for questions and answers
         $questions = collect();
         if ($filter === 'all' || $filter === 'questions') {
             $questions = Question::search($search)->get();
         }
 
-        // Handle the search for users
+        // search for users
         $users = collect();
         if ($filter === 'all' || $filter === 'users') {
             $users = User::search($search)->get();

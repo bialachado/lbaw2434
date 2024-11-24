@@ -9,7 +9,7 @@ class Tag extends Model
 {
     use HasFactory;
 
-    protected $table = 'tag'; 
+    protected $table = 'askleic.tag'; 
 
     protected $primaryKey = 'tag_id';
 
@@ -39,9 +39,11 @@ class Tag extends Model
     {
         return $this->belongsToMany(
             Question::class,
-            'askleic.question_has_tag', // Tabela pivot
-            'tag_id', // Chave estrangeira de tag
-            'question_id' // Chave estrangeira de question
+            'askleic.question_has_tag', 
+            'tag_id', 
+            'question_id' 
         );
     }
+
+    
 }
