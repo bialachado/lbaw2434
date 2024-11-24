@@ -71,21 +71,19 @@ Route::controller(UserProfileController::class)->group(function(){
     Route::get('/userProfile','showUserProfile')->name('userProfile');
 });
 */
-//UserProfile related
+//USER PROFILE
+Route::get('/userProfile/{id}', [UserProfileController::class, 'showUserProfile'])->name('userProfile');
 Route::get('/userProfile/{id}', [UserProfileController::class, 'showUserProfile'])->name('userProfile');
 
-
-
-//Route::get('/user/{id}/edit', [UserProfileController::class, 'edit'])->name('user.edit');
-//Route::put('/user/{id}', [UserProfileController::class, 'update'])->name('user.update');
-
-//UserProfile related
-Route::get('/userProfile/{id}', [UserProfileController::class, 'showUserProfile'])->name('userProfile');
 Route::get('/user/{id}/edit', [UserProfileController::class, 'edit'])->name('user.edit');
 Route::put('/user/{id}', [UserProfileController::class, 'update'])->name('user.update');
 
 Route::get('/user/{id}/change-password', [UserProfileController::class, 'changePassword'])->name('password.change');
 Route::put('/user/{id}/update-password', [UserProfileController::class, 'updatePassword'])->name('password.update');
+
+
+//Route::get('/user/{id}/edit', [UserProfileController::class, 'edit'])->name('user.edit');
+//Route::put('/user/{id}', [UserProfileController::class, 'update'])->name('user.update');
 
 //User related
 Route::get('/user/{user}', [UserController::class, 'show'])->name('user.show');
@@ -102,13 +100,6 @@ Route::post('/questions/{id}/answers', [QuestionController::class, 'storeanswer'
 Route::get('/questions/{id}', [QuestionController::class, 'show'])
 ->where('id', '[0-9]+')
 ->name('question.show');
-
-
-//p
-
-
-
-// Question related
 
 
 //search
