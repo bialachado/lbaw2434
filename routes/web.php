@@ -75,8 +75,6 @@ Route::controller(UserProfileController::class)->group(function(){
 Route::get('/userProfile/{id}', [UserProfileController::class, 'showUserProfile'])->name('userProfile');
 
 
-Route::post('/questions/{id}/answers', [QuestionController::class, 'storeanswer'])->name('answers.store');
-
 
 //Route::get('/user/{id}/edit', [UserProfileController::class, 'edit'])->name('user.edit');
 //Route::put('/user/{id}', [UserProfileController::class, 'update'])->name('user.update');
@@ -91,35 +89,27 @@ Route::put('/user/{id}/update-password', [UserProfileController::class, 'updateP
 
 //User related
 Route::get('/user/{user}', [UserController::class, 'show'])->name('user.show');
-//search
-Route::get('/search', [SearchController::class, 'search'])->name('search');
 //route delete question
-Route::delete('/questions/{question_id}', [QuestionController::class, 'deleteQuestion'])->name('questions.delete');
 
-//User related
-Route::get('/user/{user}', [UserController::class, 'show'])->name('user.show');
-//search
-Route::get('/search', [SearchController::class, 'search'])->name('search');
-//route delete question
-Route::delete('/questions/{question_id}', [QuestionController::class, 'deleteQuestion'])->name('questions.delete');
 
+//question related
+Route::delete('/questions/{question_id}', [QuestionController::class, 'deleteQuestion'])->name('questions.delete');
 Route::get('/questions/create', [QuestionController::class, 'create'])->name('questions.create');
 Route::post('/questions', [QuestionController::class, 'store'])->name('questions.store');
-
+Route::get('/questions/{id}/edit', [QuestionController::class, 'edit'])->name('questions.edit');
+Route::put('/questions/{id}', [QuestionController::class, 'update'])->name('questions.update');
+Route::post('/questions/{id}/answers', [QuestionController::class, 'storeanswer'])->name('answers.store');
 Route::get('/questions/{id}', [QuestionController::class, 'show'])
-    ->where('id', '[0-9]+')
-    ->name('question.show');
+->where('id', '[0-9]+')
+->name('question.show');
 
 
 //p
-Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 
-Route::get('/questions/{id}/edit', [QuestionController::class, 'edit'])->name('questions.edit');
-Route::put('/questions/{id}', [QuestionController::class, 'update'])->name('questions.update');
+
+// Question related
 
 
-// Rota para exibir uma pergunta específica
-Route::get('/questions/{id}', [QuestionController::class, 'show'])
-    ->where('id', '[0-9]+') // Garante que o ID seja numérico
-    ->name('questions.show');
+//search
+Route::get('/search', [SearchController::class, 'search'])->name('search');

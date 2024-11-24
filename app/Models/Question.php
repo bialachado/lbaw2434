@@ -95,7 +95,9 @@ class Question extends Model
     public function scopeSearch(Builder $query, $term)
     {
         $term = preg_replace('/[^\w\sáàãâäéèêëíìîïóòôöúùûüç]/i', ' ', $term);
-        $term = preg_replace('/\s+/', ' & ', $term); 
+        $term = trim($term);
+        $term = preg_replace('/(\&|\||:|!|-|\(|\))/', ' ', $term);
+        $term = preg_replace('/\s+/', ' | ', $term);
 
         if (empty($term)) {
             session()->flash('error', 'Your search term is invalid or empty. Please try again with valid terms.');

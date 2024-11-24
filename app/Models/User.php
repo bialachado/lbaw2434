@@ -103,7 +103,9 @@ class User extends Authenticatable
     {
        
         $term = preg_replace('/[^\w\sáàãâäéèêëíìîïóòôöúùûüç]/i', ' ', $term);
-        $term = preg_replace('/\s+/', ' | ', $term); 
+        $term = trim($term);
+        $term = preg_replace('/(\&|\||:|!|-|\(|\))/', ' ', $term);
+        $term = preg_replace('/\s+/', ' | ', $term);
 
         if (empty($term)) {
             return $query->whereRaw('false');
