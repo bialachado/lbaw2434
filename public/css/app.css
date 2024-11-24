@@ -12,8 +12,8 @@ body {
 
 header {
     display: flex;
-    align-items: center;
-    justify-content: space-between; 
+    align-items: center; /* Center content vertically */
+    justify-content: space-between; /* Space between logo and other elements */
     position: fixed;
     width: 100%;
     background-color: #ffffff;
@@ -21,6 +21,7 @@ header {
     z-index: 1000;
     top: 0;
     box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    height: 70px; /* Ensure header height consistency */
 }
 
 a {
@@ -227,4 +228,52 @@ a.button.button-outline:hover {
     #cards {
         grid-template-columns: 1fr;
     }
+}
+
+/* Search Form Alignment */
+.search-form {
+    display: flex;
+    align-items: center; /* Align items vertically */
+    gap: 8px; /* Space between input and button */
+    height: 40px; /* Set height for consistent alignment */
+    margin: 0; /* Remove any default margin */
+    margin-top: 5px; /* Lower the search bar slightly */
+}
+
+/* Input Field */
+.search-input {
+    flex: 1; /* Make the input grow to fill space */
+    padding: 0.5em; /* Add padding for better usability */
+    font-size: 1em; /* Font size for input text */
+    border: 1px solid #ccc; /* Add border */
+    border-radius: 4px; /* Rounded corners */
+    height: 100%; /* Match height of the container */
+    outline: none; /* Remove outline */
+    transition: border-color 0.3s ease;
+}
+
+.search-input:focus {
+    border-color: #8C0000; /* Highlight border on focus */
+}
+
+/* Search Button */
+.search-button {
+    background-color: transparent; /* Transparent background */
+    border: none; /* Remove border */
+    cursor: pointer; /* Pointer cursor */
+    padding: 0 10px; /* Add horizontal padding */
+    display: flex; /* Flexbox for centering */
+    align-items: center; /* Center icon vertically */
+    justify-content: center; /* Center icon horizontally */
+    height: 100%; /* Match height of the input */
+}
+
+.search-button i {
+    font-size: 1.2em; /* Adjust icon size */
+    color: #8C0000; /* Red color for the icon */
+    transition: color 0.3s ease;
+}
+
+.search-button:hover i {
+    color: #6b0000; /* Darker red on hover */
 }

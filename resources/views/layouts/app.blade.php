@@ -14,6 +14,8 @@
         <link href="{{ url('css/milligram.min.css') }}" rel="stylesheet">
         <link href="{{ url('css/app.css') }}" rel="stylesheet">
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
 
         <script type="text/javascript">
             // Fix for Firefox autofocus CSS bug
@@ -33,18 +35,16 @@
     </h1>
     
     <form method="GET" action="{{ route('search') }}" class="search-form">
-        <div class="search-bar">
-            <input 
-                type="text" 
-                name="search" 
-                value="{{ request('search') }}" 
-                class="search-input" 
-                placeholder="Search questions..." 
-                aria-label="Search questions">
-            <button type="submit" class="search-button" aria-label="Search">
-                🔍
-            </button>
-        </div>
+        <input 
+            type="text" 
+            name="search" 
+            value="{{ request('search') }}" 
+            class="search-input" 
+            placeholder="Search questions..." 
+            aria-label="Search questions">
+        <button type="submit" class="search-button" aria-label="Search">
+            <i class="fas fa-search"></i>
+        </button>
     </form>
 
     <div class="header-right">
