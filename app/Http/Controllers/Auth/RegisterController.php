@@ -28,9 +28,28 @@ class RegisterController extends Controller
     public function register(Request $request)
     {
         $request->validate([
-            'name' => 'required|string|max:250|regex:/^[\w.]+$/' ,
-            'email' => 'required|email|max:250|unique:user,email',
+            'name' => [
+                'required',
+                'string',
+                'max:250',
+                'regex:/^[\w\sáàãâäéèêëíìîïóòôöúùûüç\.\-_]+$/i',
+            ],
+            'email' => [
+                'required',
+                'email:rfc',  // Validates the email format using RFC 5322
+                'max:250',
+                'unique:user,email', // Checks that the email is unique in the 'user' table
+            ],
             'password' => 'required|min:8|confirmed'
+        ], [
+            'name.required' => 'The username is required.',
+            'name.max' => 'The username must not exceed 250 characters.',
+            'email.required' => 'The email address is required.',
+            'email.email' => 'Please provide a valid email address (RFC 5322 format).',
+            'email.unique' => 'The email address is already in use.',
+            'password.required' => 'The password is required.',
+            'password.min' => 'The password must be at least 8 characters.',
+            'password.confirmed' => 'The password confirmation does not match.',
         ]);
 
 

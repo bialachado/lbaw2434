@@ -2,11 +2,9 @@
 
 @section('content')
 
-<!-- css so para facilitar visão -->
-
+<!-- CSS for easy view -->
 <style>
 /* General Page Style */
-
 body {
     margin: 0;
     padding: 0;
@@ -90,14 +88,65 @@ body {
     margin-right: 5px;
     display: inline-block;
 }
+
+
+#exampleModalCenter .modal-dialog {
+    max-width: 35%;  /* Adjust this value to control the width */
+}
 </style>
 
-<!-- fim css -->
+<!-- End of CSS -->
 
 <div class="home-page">
     <h1>{{ $title }}</h1>
 
-    <!-- Botão para ir para o perfil -->
+    <!-- Button to trigger the modal -->
+    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter">
+        Filter By tag
+    </button>
+
+    <!-- Modal HTML -->
+    <!-- Modal HTML -->
+<div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalCenterTitle">Filter by Tags (Select Multiple)</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <form method="GET" action="{{ route('questions.filterByTags') }}" id="tags-filter-form">
+                <div class="modal-body">
+                    <div id="tags-container">
+                        @foreach ($allTags as $tag)
+                            <div class="form-check">
+                                <input 
+                                    type="checkbox" 
+                                    class="form-check-input tag-checkbox" 
+                                    id="tag_{{ $tag->tag_id }}" 
+                                    name="tags[]" 
+                                    value="{{ $tag->tag_id }}"
+                                    {{ in_array($tag->tag_id, request('tags', [])) ? 'checked' : '' }}>
+                                <label class="form-check-label" for="tag_{{ $tag->tag_id }}">
+                                    - {{ $tag->acronym }} - {{ $tag->full_name }}
+                                </label>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Filter</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+    <!-- Button to go to create question -->
     @auth
         <div class="create-question-link-container">
             <a href="{{ route('questions.create') }}" class="create-question-link">Create a New Question</a>
@@ -111,14 +160,14 @@ body {
             <ul>
                 @foreach ($latestQuestions as $question)
                     <li>
-                        <!-- Exibir tags -->
+                        <!-- Display tags -->
                         <div class="tags">
                             Tags:
                             @foreach ($question->tags as $tag)
                                 <span>{{ $tag->acronym }} ({{ $tag->full_name }})</span>
                             @endforeach
                         </div>
-                        <!-- Exibir pergunta -->
+                        <!-- Display question -->
                         <a href="{{ url('/questions/' . $question->question_id) }}">
                             <h3>{{ $question->title }}</h3>
                         </a>

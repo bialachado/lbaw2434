@@ -12,7 +12,6 @@ class QuestionController extends Controller
 {
     public function create()
     {
-        // Busca as tags para popular o dropdown
         $tags = Tag::all();
 
         // Retorna a view para criar perguntas
@@ -20,27 +19,27 @@ class QuestionController extends Controller
     }
 
     public function store(Request $request)
-{
-    $request->validate([
-        'title' => 'required|max:150',
-        'content'=> 'required|max:1500',
-        'tags' => 'required|array|min:1|max:5', // Deve ter entre 1 e 5 tags
-        'tags.*' => 'exists:tag,tag_id', // Certifica-se de que todas as tags existem
-    ]);
+    {
+        $request->validate([
+            'title' => 'required|max:150',
+            'content'=> 'required|max:1500',
+            'tags' => 'required|array|min:1|max:5', // Deve ter entre 1 e 5 tags
+            'tags.*' => 'exists:tag,tag_id', // Certifica-se de que todas as tags existem
+        ]);
 
-    $user = auth()->user();
+        $user = auth()->user();
 
-    $question = Question::create([
-        'title' => $request->title,
-        'content' => $request->content,
-        'author_id' => $user->user_id,
-    ]);
+        $question = Question::create([
+            'title' => $request->title,
+            'content' => $request->content,
+            'author_id' => $user->user_id,
+        ]);
 
-    $question->tags()->sync($request->tags);
+        $question->tags()->sync($request->tags);
 
-    return redirect()->route('home')
-                     ->with('success', 'Question created successfully');
-}
+        return redirect()->route('home')
+                        ->with('success', 'Question created successfully');
+    }
 
 
     public function deleteQuestion(Request $request, $question_id)
@@ -80,7 +79,8 @@ class QuestionController extends Controller
     return view('pages.question', compact('question'));
 }
 
-    public function storeAnswer(Request $request, $id)
+    // Store an answer (Redirect Response)
+    public function storeanswer(Request $request, $id)
     {
         $request->validate([
             'content' => 'required|max:1500',
@@ -88,7 +88,7 @@ class QuestionController extends Controller
 
         $question = Question::findOrFail($id);
 
-        $question->answers()->create([
+        $answer = $question->answers()->create([
             'content' => $request->content,
             'created_date' => now(),
             'author_id' => auth()->id(),
@@ -97,8 +97,7 @@ class QuestionController extends Controller
         return redirect()->route('question.show', ['id' => $id])
                         ->with('success', 'Your answer has been posted!');
     }
-    
-   
+
     public function searchFT(Request $request)
     {
         $term = $request->input('search');
@@ -109,41 +108,41 @@ class QuestionController extends Controller
 
 
     public function edit($id)
-{
-    $question = Question::with('tags')->findOrFail($id);
-    $tags = Tag::all();
+    {
+        $question = Question::with('tags')->findOrFail($id);
+        $tags = Tag::all();
 
-    if (auth()->id() !== $question->author_id && !auth()->user()->isModerator() && !auth()->user()->isAdmin()) {
-        abort(403, 'Unauthorized action.');
+        if (auth()->id() !== $question->author_id && !auth()->user()->isModerator() && !auth()->user()->isAdmin()) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        return view('questions.edit', compact('question', 'tags'));
     }
 
-    return view('questions.edit', compact('question', 'tags'));
-}
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'title' => 'required|max:150',
+            'content' => 'required|max:1500',
+            'tags' => 'required|array|min:1|max:5',
+            'tags.*' => 'exists:tag,tag_id',
+        ]);
 
-public function update(Request $request, $id)
-{
-    $request->validate([
-        'title' => 'required|max:150',
-        'content' => 'required|max:1500',
-        'tags' => 'required|array|min:1|max:5',
-        'tags.*' => 'exists:tag,tag_id',
-    ]);
+        $question = Question::findOrFail($id);
 
-    $question = Question::findOrFail($id);
+        if (auth()->id() !== $question->author_id && !auth()->user()->isModerator() && !auth()->user()->isAdmin()) {
+            abort(403, 'Unauthorized action.');
+        }
 
-    if (auth()->id() !== $question->author_id && !auth()->user()->isModerator() && !auth()->user()->isAdmin()) {
-        abort(403, 'Unauthorized action.');
+        $question->update([
+            'title' => $request->title,
+            'content' => $request->content,
+        ]);
+
+        $question->tags()->sync($request->tags);
+
+        return redirect()->route('questions.show', $question->question_id)->with('success', 'Question updated successfully!');
     }
-
-    $question->update([
-        'title' => $request->title,
-        'content' => $request->content,
-    ]);
-
-    $question->tags()->sync($request->tags);
-
-    return redirect()->route('questions.show', $question->question_id)->with('success', 'Question updated successfully!');
-}
 
     public function showUserAnswers()
     {
@@ -153,5 +152,36 @@ public function update(Request $request, $id)
         return view('profile', compact('user', 'answers'));
     }
 
+
+    //to filter tags in homepage (exact match search)
+    public function filterByTags(Request $request)
+    {
+        $tags = $request->get('tags', []);  
+        $title = "Filter Results";  
+        
+        if (empty($tags)) {
+            $title = "Home Page";  
+        }
+
+        $allTags = Tag::all();
+
+        if (!empty($tags)) {
+        
+            $latestQuestions = Question::with('tags')
+                ->whereHas('tags', function ($query) use ($tags) {
+                
+                    $query->whereIn('askleic.tag.tag_id', $tags);  
+                })
+                ->orderBy('created_date', 'desc')
+                ->get();
+        } else {
+        
+            $latestQuestions = Question::with('tags')
+                ->orderBy('created_date', 'desc')
+                ->get();
+        }
+    
+        return view('pages.homePage', compact('title', 'latestQuestions', 'allTags'));
+    }
 
 }

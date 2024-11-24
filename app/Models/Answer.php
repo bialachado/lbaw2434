@@ -92,6 +92,11 @@ class Answer extends Model
         return $this->verified === true;
     }
 
+    public function question()
+    {
+    return $this->hasOne(AnswerToQuestion::class, 'answer_id', 'answer_id');
+    }
+
     public function getQuestionId()
     {
         // Fetch the record from the AnswerToQuestion pivot table

@@ -3,14 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Models\Answer;
-use App\Models\User;
+use App\Models\AnswerToQuestion;
 use App\Models\UserPostsAnswer;
+use App\Models\Question;
 use Illuminate\Http\Request;
 use App\Models\AnswerToQuestion;
 use App\Controllers\QuestionController;
 
 class AnswerController extends Controller
 {
+    // Create an answer (JSON Response)
     public function createAnswer(Request $request)
     {
         $user = auth()->user();
@@ -18,11 +20,13 @@ class AnswerController extends Controller
         // Validate content
         $request->validate([
             'content' => 'required|max:1500',
+            'question_id' => 'required|exists:askleic.question,question_id', // Ensure the question exists
         ]);
 
         // Create the answer
         $answer = Answer::create([
             'content' => $request->content,
+            'created_date' => now(),
         ]);
 
         // Link the user to the answer
@@ -44,6 +48,27 @@ class AnswerController extends Controller
     }
 
 
+    // Store an answer (Redirect Response)
+    public function storeAnswer(Request $request, $id)
+    {
+        $request->validate([
+            'content' => 'required|max:1500',
+        ]);
+
+        $question = Question::findOrFail($id);
+
+        $answer = $question->answers()->create([
+            'content' => $request->content,
+            'created_date' => now(),
+            'author_id' => auth()->id(),
+        ]);
+
+        return redirect()->route('questions.show', ['id' => $id])
+                         ->with('success', 'Your answer has been posted!');
+    }
+
+    // Delete an answer
+    public function deleteAnswer(Request $request, $answer_id)
         public function deleteAnswer(Request $request, $answer_id)
     {
         $user = auth()->user();

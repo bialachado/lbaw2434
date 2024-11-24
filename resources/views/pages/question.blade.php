@@ -77,6 +77,7 @@
             <button type="submit">Submit Answer</button>
         </form>
 
+        <p id="success-message" style="color: green; display: none;">Your answer has been posted!</p>
         @else
         <p>Please <a href="{{ route('login') }}">login</a> to add an answer.</p>
         @endauth
