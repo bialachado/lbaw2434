@@ -78,5 +78,8 @@ class Answer extends Model
         return $this->verified === true;
     }
 
-    
+    public function question()
+    {
+    return $this->hasOne(AnswerToQuestion::class, 'answer_id', 'answer_id');
+    }
 }
