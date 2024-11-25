@@ -293,7 +293,11 @@ body {
                                 <h3>{{ $question->title }}</h3>
                             </a>
                             <p>{{ Str::limit($question->content, 100) }}</p>
-                            <small>Posted on: {{ $question->created_date }}</small>
+                            <small>Posted by 
+                                {{ $question->author->name }}
+                                on 
+                                {{ $question->created_date ? \Carbon\Carbon::parse($question->created_date)->format('M d, Y') : 'Date not available' }}
+                            </small>
                         </li>
                     @endforeach
                 </ul>

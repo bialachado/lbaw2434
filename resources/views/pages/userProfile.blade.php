@@ -39,7 +39,7 @@
             @endif
         </h2>
     
-        @forelse ($user->questions as $question)
+        @forelse ($user->questions->reverse() as $question)
             <div class="question-item">
                 <a href="{{ url('/questions/' . $question->question_id) }}" class="question-link">
                     <h3 class="question-title">{{ $question->title }}</h3>
@@ -48,7 +48,10 @@
                     {{ $question->content ? Str::limit($question->content, 100) : 'No content available.' }}
                 </p>
                 <small class="question-meta">
-                    Posted on {{ $question->created_date }}
+                    Posted by 
+                    {{ $question->author->name }}
+                    on 
+                    {{ $question->created_date ? \Carbon\Carbon::parse($question->created_date)->format('M d, Y') : 'Date not available' }}
                 </small>
             </div>
             <hr>

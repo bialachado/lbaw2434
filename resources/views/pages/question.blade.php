@@ -53,7 +53,7 @@
         <a href="{{ route('userProfile', $question->author->user_id) }}">
         {{ $question->author->first_name }} {{ $question->author->last_name }} 
         </a>
-        on {{ $question->created_date }}
+        {{ $question->created_date ? \Carbon\Carbon::parse($question->created_date)->format('M d, Y') : 'Date not available' }}
     </small>
 
     <!-- Exibir Tags -->
@@ -133,20 +133,20 @@
 
         
     </div>
-
-
     <!-- Edit and Delete Buttons -->
-    @auth
-    @if ($question->author_id === auth()->user()->user_id || auth()->user()->isModerator() || auth()->user()->isAdmin())
-        <a href="{{ route('questions.edit', $question->question_id) }}" class="btn btn-warning">Edit Question</a>
-        <form action="{{ route('questions.delete', $question->question_id) }}" method="POST" style="display:inline;" id="deleteForm">
-            @csrf
-            @method('DELETE')
-            <button type="button" class="btn btn-danger" onclick="openModal()">Delete Question</button>
-        </form>
-    @endif
-    @endauth
-</div>
+        @auth
+        @if ($question->author_id === auth()->user()->user_id || auth()->user()->isModerator() || auth()->user()->isAdmin())
+            <a href="{{ route('questions.edit', $question->question_id) }}" class="btn btn-warning">Edit Question</a>
+            <a href="#" class="btn btn-danger" onclick="event.preventDefault(); openModal()">Delete Question</a>
+
+            <!-- Hidden Form for Deletion -->
+            <form action="{{ route('questions.delete', $question->question_id) }}" method="POST" style="display: none;" id="deleteForm">
+                @csrf
+                @method('DELETE')
+            </form>
+        @endif
+        @endauth
+    </div>
 
 
 
