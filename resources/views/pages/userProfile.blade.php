@@ -31,7 +31,13 @@
 
     <!-- My Questions Section -->
     <div class="container-box">
-        <h2>My Questions</h2>
+        <h2>
+            @if(auth()->id() == $user->user_id)
+                My Questions
+            @else
+                {{ $user->first_name }} {{ $user->last_name }}'s Questions
+            @endif
+        </h2>
     
         @forelse ($user->questions as $question)
             <div class="question-item">
@@ -52,7 +58,13 @@
     </div>
 
     <div class="container-box">
-        <h2>My Answers</h2>
+        <h2>
+            @if(auth()->id() == $user->user_id)
+                My Answers
+            @else
+                {{ $user->first_name }} {{ $user->last_name }}'s Answers
+            @endif
+        </h2>
         @forelse ($user->answers->reverse() as $answer) 
             <div class="answer-item">
                 <p class="answer-content">
