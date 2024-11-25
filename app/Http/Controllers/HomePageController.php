@@ -30,9 +30,10 @@ class HomePageController extends Controller
         return view('pages.myFeed', compact('title'));
     }
 
-    public function showAdministerUserPage()
+    public function showUserAdministrationPage()
     {
-        return view('pages.admin.administerUser');
+        $title = "User Administration";
+        return view('pages.admin.userAdministration')-> with('title', $title);
     }
 
     public function showAbout(){

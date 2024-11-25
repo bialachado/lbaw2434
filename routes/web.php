@@ -14,6 +14,7 @@ use App\Http\Controllers\QuestionController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AnswerController;
+use App\Http\Controllers\TagController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -33,7 +34,7 @@ Route::controller(HomePageController::class)->group(function(){
     Route::get('/home', 'showHomePage')->name('home');
     Route::get('/my-feed', 'showMyFeed')->name('myFeed');
     //--admin--//
-    //todo
+    Route::get('/userAdministration', 'showUserAdministrationPage')->name('user_Administration');
     //--static--//
     Route::get('/about','showAbout')->name('about_us');
     Route::get('/mainFeatures', 'showMainFeatures')->name('main_features');
@@ -66,22 +67,7 @@ Route::controller(UserProfileController::class)->group(function(){
     Route::get('/user/{user}', 'show')->name('user.show');
 });
 
-   
-   /* Route::get('/userProfile/{id}', [UserProfileController::class, 'showUserProfile'])->name('userProfile');
-
-    Route::get('/userProfile/{id}', [UserProfileController::class, 'showUserProfile'])->name('userProfile');
-    Route::get('/user/{id}/edit', [UserProfileController::class, 'edit'])->name('user.edit');
-    Route::put('/user/{id}', [UserProfileController::class, 'update'])->name('user.update');
-    
-    Route::get('/user/{id}/change-password', [UserProfileController::class, 'changePassword'])->name('password.change');
-    Route::put('/user/{id}/update-password', [UserProfileController::class, 'updatePassword'])->name('password.update');
-    
-    //User related
-    Route::get('/user/{user}', [UserController::class, 'show'])->name('user.show');
-    //route delete question
-
-    */
-    
+     
 //-- question related routes --//
 Route::controller(QuestionController::class)->group(function () {    
     Route::delete('/questions/{question_id}',  'deleteQuestion')->name('questions.delete');
@@ -114,3 +100,7 @@ Route::get('/search', [SearchController::class, 'search'])->name('search');
 
 
 
+//tag routes
+Route::get('/tags/create', [TagController::class, 'showCreateForm'])->name('tags.create')->middleware('auth');
+
+Route::post('/tags', [TagController::class, 'store'])->name('tags.store')->middleware('auth');
