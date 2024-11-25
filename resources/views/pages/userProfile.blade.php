@@ -15,7 +15,7 @@
             <p><strong>Nome:</strong> {{ $user->first_name ?? 'N/A' }} {{ $user->last_name ?? 'N/A' }}</p>
             <p><strong>Username:</strong> {{ $user->name ?? 'N/A' }}</p>
             <p><strong>Email:</strong> {{ $user->email ?? 'N/A' }}</p>
-            <p><strong>Descrição:</strong> {{ $user->description ?? 'Sem descrição disponível.' }}</p>
+            <p><strong>Descrição:</strong> {{ $user->description ?? 'Olá! Ainda não tenho descrição.' }}</p>
 
             <!-- Show these buttons only if the logged-in user is viewing their own profile -->
             @if(auth()->id() == $user->user_id)

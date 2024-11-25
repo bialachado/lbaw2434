@@ -113,7 +113,13 @@
             <label for="name">Username</label>
             <input type="text" id="name" name="name" value="{{ old('name', $user->name) }}" required>
             @error('name')
-                <span class="error">{{ $message }}</span>
+                <script>
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Invalid Username',
+                        text: "{{ $message }}",
+                    });
+                </script>
             @enderror
         </div>
 
@@ -121,22 +127,45 @@
             <label for="email">Email</label>
             <input type="email" id="email" name="email" value="{{ old('email', $user->email) }}" required>
             @error('email')
-                <span class="error">{{ $message }}</span>
+                <script>
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: "{{ $message }}",
+                    });
+                </script>
             @enderror
         </div>
 
         <div class="form-group">
-            <label for="description">Description</label>
-            <textarea id="description" name="description" rows="4">{{ old('description', $user->description) }}</textarea>
-            @error('description')
-                <span class="error">{{ $message }}</span>
-            @enderror
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="4">{{ old('description', $user->description) }}</textarea>
+                    @error('description')
+                        <span class="error">{{ $message }}</span>
+                    @enderror
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit">Save Changes</button>
+                </div>
+            </form>
         </div>
 
-        <div class="form-actions">
-            <button type="submit">Save Changes</button>
-        </div>
-    </form>
-</div>
+
+        @section('scripts')
+            @if ($errors->any())
+                <script>
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Validation Error',
+                        html: `<ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>`,
+                    });
+                </script>
+            @endif
+        @endsection
 
 @endsection
