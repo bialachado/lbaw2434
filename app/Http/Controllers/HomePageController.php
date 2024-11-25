@@ -32,7 +32,7 @@ class HomePageController extends Controller
 
     public function showUserAdministrationPage()
     {
-        $title = "User Administration";
+        $title = "Users";
         return view('pages.admin.userAdministration')-> with('title', $title);
     }
 

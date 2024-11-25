@@ -33,8 +33,6 @@ Route::redirect('/', '/home');
 Route::controller(HomePageController::class)->group(function(){
     Route::get('/home', 'showHomePage')->name('home');
     Route::get('/my-feed', 'showMyFeed')->name('myFeed');
-    //--admin--//
-    Route::get('/userAdministration', 'showUserAdministrationPage')->name('user_Administration');
     //--static--//
     Route::get('/about','showAbout')->name('about_us');
     Route::get('/mainFeatures', 'showMainFeatures')->name('main_features');
@@ -98,9 +96,8 @@ Route::controller(AnswerController::class)->group(function () {
 Route::get('/search', [SearchController::class, 'search'])->name('search');
 
 
-
-
-//tag routes
+//NEW routes
 Route::get('/tags/create', [TagController::class, 'showCreateForm'])->name('tags.create')->middleware('auth');
-
 Route::post('/tags', [TagController::class, 'store'])->name('tags.store')->middleware('auth');
+
+Route::get('/userAdministration',[UserController::class, 'index'])->name('user_Administration');

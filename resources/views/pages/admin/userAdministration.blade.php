@@ -2,13 +2,25 @@
 
 @section('content')
 
-<h1>{{$title}}</h1>
+<style>
+   
+   #userAdministrationDiv {
+    display: flex;
+    justify-content: space-between; /* This will space the items to the left and right */
+    align-items: center;  /* Vertically align the title and button */
+    margin: 10px 10%;
+    }
 
+</style>
 
-<!-- Button trigger modal -->
-<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter">
-    Launch demo modal
-</button>
+<div id = "userAdministrationDiv">
+    <h1>{{$title}}</h1>
+    <!-- Button trigger modal -->
+    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter">
+        New
+    </button>
+</div>
+
 
 <!-- Modal -->
 <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
@@ -30,4 +42,35 @@
         </div>
     </div>
 </div>
+
+<div class="container">
+    @if ($users->isEmpty())
+        <p>No users available.</p>
+    @else
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th> <!-- Display role -->
+                    <th>Operations</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($users as $user)
+                    <tr>
+                        <td><a href="{{ route('userProfile', $user->user_id) }}">
+                        {{ $user->name }} 
+                        </a></td>
+                        <td>{{ $user->email }}</td>
+                        <td>{{ $user->role }}</td> <!-- Display the dynamically assigned role -->
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    @endif
+</div>
+
+
+
 @endsection

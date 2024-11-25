@@ -16,6 +16,8 @@ class UserController extends Controller
 
     public function index()
     {
+        $title = "Users";
+        
         // Fetch all users
         $users = User::all();
     
@@ -30,6 +32,6 @@ class UserController extends Controller
             }
         }
     
-        return view('pages.admin.userAdministration', compact('users'));
+        return view('pages.admin.userAdministration', compact('users', 'title'));
     }
 }
