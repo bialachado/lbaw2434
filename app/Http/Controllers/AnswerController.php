@@ -14,6 +14,7 @@ class AnswerController extends Controller
 
     public function createAnswer(Request $request)
     {
+        $this->authorize('create', Answer::class); 
         $user = auth()->user();
 
         // Validate content

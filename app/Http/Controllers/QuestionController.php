@@ -12,6 +12,8 @@ class QuestionController extends Controller
 {
     public function create()
     {
+        $this->authorize('create', Question::class); // Verifica se o user tem permissão para criar perguntas
+
         $tags = Tag::all();
 
         // Retorna a view para criar perguntas

@@ -59,4 +59,6 @@ class UserPolicy
         // Allow only admins to manage other users.
         return $authUser->is_admin;
     }
+
+    
 }

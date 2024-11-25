@@ -78,4 +78,16 @@ class QuestionPolicy
     {
         return $user->is_admin; // Apenas admins podem apagar permanentemente
     }
+
+    /**
+     * Determine if the user can create a question.
+     *
+     * @param  \App\Models\User  $user
+     * @return bool
+     */
+    public function create(User $user): bool
+    {
+        return $user->exists;
+    }
+
 }

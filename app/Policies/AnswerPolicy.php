@@ -7,6 +7,19 @@ use App\Models\User;
 
 class AnswerPolicy
 {
+
+        /**
+     * Determine if the user can create an answer.
+     *
+     * @param  \App\Models\User  $user
+     * @return bool
+     */
+    public function create(User $user): bool
+    {
+        return $user->exists;
+    }
+
+
     /**
      * Determine if the user can view any answers.
      *
