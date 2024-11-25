@@ -2,7 +2,7 @@
 
 @section('content')
 
-<!-- CSS para melhorar o design -->
+<!-- CSS -->
 <style>
 /* General Page Style */
 body {
@@ -11,6 +11,59 @@ body {
     background-color: #f8f8f8;
     color: #333;
     line-height: 1.6;
+}
+
+/* Layout da página com duas colunas centralizadas */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    margin: 20px auto;
+    max-width: 1200px;
+}
+
+/* Tags Column */
+.tags-column {
+    flex: 1;
+    max-width: 25%;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.tags-column h3 {
+    margin-bottom: 15px;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.tags-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tags-column li {
+    margin-bottom: 10px;
+}
+
+.tags-column a {
+    text-decoration: none;
+    color: #8C0000;
+    font-weight: bold;
+    padding: 10px 15px;
+    display: block;
+    background-color: #f0f0f0;
+    border-radius: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.tags-column a:hover {
+    background-color: #8C0000;
+    color: #fff;
 }
 
 /* Navigation Tabs */
@@ -43,37 +96,178 @@ body {
     color: white;
 }
 
-/* Center Content */
-.home-page {
+/* Button Section */
+.buttons-section {
     display: flex;
-    flex-direction: column;
+    flex-direction: column; /* Botões empilhados verticalmente */
     align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 50px 20px;
+    gap: 10px; 
+    margin-top: 20px;
 }
 
-h1 {
-    color: #8C0000;
-    font-size: 2.5em;
+/* Button Styles */
+.btn-bordeaux {
+    background-color: #800020;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
     font-weight: bold;
-    margin-bottom: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-align: center;
+    width: 200px; 
 }
 
-p {
-    color: #666;
-    font-size: 1.2em;
+.btn-bordeaux:hover {
+    background-color: #990033;
+}
+
+/* Question List Column */
+.questions-column {
+    flex: 3;
+    max-width: 70%;
+}
+
+.questions ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.questions li {
+    background: #ffffff;
+    margin: 20px 0;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.questions li:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Tag Style */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.tags span {
+    background-color: #e9ecef;
+    color: #495057;
+    padding: 5px 15px;
+    border-radius: 20px;
+    margin-right: 10px;
+    margin-bottom: 5px;
+    font-size: 0.85em;
+    font-weight: bold;
+    text-align: center;
 }
 </style>
 
-<div class="home-page">
-    <div class="nav-tabs">
-        <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home Page</a>
-        <a href="{{ route('myFeed') }}" class="{{ request()->routeIs('myFeed') ? 'active' : '' }}">My Feed</a>
+<!-- Fim CSS -->
+
+<div class="container">
+    <!-- Tags Column -->
+    <div class="tags-column">
+        <h3>Explore Tags</h3>
+        <ul>
+            @foreach ($allTags as $tag)
+                <li><a href="{{ route('questions.filterByTags', ['tags' => [$tag->tag_id]]) }}">{{ $tag->acronym }}</a></li>
+            @endforeach
+        </ul>
     </div>
 
-    <h1>My Feed</h1>
-    <p>This is your personalized feed.</p>
+    <!-- Questions Column -->
+    <div class="questions-column">
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home Page</a>
+            <a href="{{ route('myFeed') }}" class="{{ request()->routeIs('myFeed') ? 'active' : '' }}">My Feed</a>
+        </div>
+
+        <h1>{{ $title }}</h1>
+
+        <!-- Buttons Section -->
+        <div class="buttons-section">
+            <!-- Button to trigger the modal -->
+            <button type="button" class="btn btn-bordeaux" data-toggle="modal" data-target="#exampleModalCenter">
+                Filter By Tag
+            </button>
+
+            <!-- Button to create a new question -->
+            @auth
+                <a href="{{ route('questions.create') }}" class="btn btn-bordeaux">Create a New Question</a>
+            @endauth
+        </div>
+
+        <!-- Modal HTML -->
+        <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalCenterTitle">Filter by Tags (Select Multiple)</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+
+                    <form method="GET" action="{{ route('questions.filterByTags') }}" id="tags-filter-form">
+                        <div class="modal-body">
+                            <div id="tags-container">
+                                @foreach ($allTags as $tag)
+                                    <div class="form-check">
+                                        <input 
+                                            type="checkbox" 
+                                            class="form-check-input tag-checkbox" 
+                                            id="tag_{{ $tag->tag_id }}" 
+                                            name="tags[]" 
+                                            value="{{ $tag->tag_id }}"
+                                            {{ in_array($tag->tag_id, request('tags', [])) ? 'checked' : '' }}>
+                                        <label class="form-check-label" for="tag_{{ $tag->tag_id }}">
+                                            - {{ $tag->acronym }} - {{ $tag->full_name }}
+                                        </label>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            <button type="submit" class="btn btn-bordeaux">Filter</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Personalised Feed -->
+<div class="questions">
+    @if ($feedQuestions->isEmpty())
+        <p>No questions available in your feed at the moment.</p>
+    @else
+        <ul>
+            @foreach ($feedQuestions as $question)
+                <li>
+                    <div class="tags">
+                        @foreach ($question->tags as $tag)
+                            <span>{{ $tag->acronym }} ({{ $tag->full_name }})</span>
+                        @endforeach
+                    </div>
+                    <a href="{{ url('/questions/' . $question->question_id) }}">
+                        <h3>{{ $question->title }}</h3>
+                    </a>
+                    <p>{{ Str::limit($question->content, 100) }}</p>
+                    <small>Posted on: {{ $question->created_date }}</small>
+                </li>
+            @endforeach
+        </ul>
+    @endif
+</div>
+
+    </div>
 </div>
 
 @endsection
