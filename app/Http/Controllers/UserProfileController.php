@@ -55,7 +55,7 @@ class UserProfileController extends Controller
 
     // Atualiza o perfil do usuário
     public function update(Request $request, $id)
-{
+    {
     if (auth()->id() != $id) {
         abort(403, 'Access denied');
     }

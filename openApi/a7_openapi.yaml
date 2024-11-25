@@ -201,10 +201,58 @@ paths:
           description: 'Ok. Show view profile UI'
         '404':
           description: 'User not found.'
-          
-    delete:
+
+    patch:
       operationId: R202
-      summary: 'R202: Delete a User'
+      summary: 'R202: Update User Profile'
+      description: 'Update user profile information. Access: ADM or OWN.'
+      tags:
+        - 'M02: Users'
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'The user’s updated name.'
+                email:
+                  type: string
+                  format: email
+                  description: 'The user’s updated email.'
+              required:
+                - name
+                - email
+      responses:
+        '200':
+          description: 'User updated successfully.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  email:
+                    type: string
+        '403':
+          description: 'Forbidden. User cannot update this profile.'
+        '404':
+          description: 'User not found.'
+
+    delete:
+      operationId: R203
+      summary: 'R203: Delete a User'
       description: 'Deletes a user from the platform by their ID. Access: ADM or OWN.'
       tags:
         - 'M02: Users'

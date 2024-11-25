@@ -104,6 +104,7 @@ Route::middleware('auth')->group(function() {
 
 
 
-Route::get('/admin/userAdministration',[UserController::class, 'index'])->name('user_administration');//view
-Route::post('/admin/users/create', [UserController::class, 'create'])->name('admin.users.create');//create
+Route::get('/userAdministration',[UserController::class, 'index'])->name('user_administration');//view
+Route::post('/users/create', [UserController::class, 'create'])->name('users.create');//create
 Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');//delete
+Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');//edit

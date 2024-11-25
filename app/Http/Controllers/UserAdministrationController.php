@@ -36,12 +36,6 @@ class UserAdministrationController extends Controller
         return view('pages.admin.userAdministration.show', compact('user')); 
     }
 
-    public function edit($id)
-    {
-        $user = User::findOrFail($id); 
-        return view('pages.userAdministration', compact('user')); 
-    }
-
     public function update(Request $request, $id)
     {
         $validated = $request->validate([
@@ -59,5 +53,48 @@ class UserAdministrationController extends Controller
         $user = User::findOrFail($id);
         $user->delete(); 
         return redirect()->route('pages.admin.userAdministration')->with('success', 'User deleted successfully!');
+    }
+
+    public function edit(Request $request, $id)
+    {
+        if (auth()->id() != $id) {
+            abort(403, 'Access denied');
+        }
+
+        // Mensagens para validação
+        $messages = [
+            'name.required' => 'The username is required.',
+            'name.max' => 'The username must not exceed 50 characters.',
+            'email.required' => 'The email address is required.',
+            'email.email' => 'Please provide a valid email address.',
+            'email.unique' => 'The email address is already in use.',
+            'description.max' => 'The description must not exceed 150 characters.',
+        ];
+
+        $request->validate([
+            'first_name' => 'nullable|string|max:50',
+            'last_name' => 'nullable|string|max:50',
+            'name' => [
+                    'required',
+                    'string',
+                    'max:250',
+                    'regex:/^[\w\sáàãâäéèêëíìîïóòôöúùûüç\.\-_]+$/i',
+                    'unique:user,name,' . $id . ',user_id', 
+                ] ,
+            'email' => 'required|email|max:250|unique:user,email,' . $id . ',user_id',
+            'description' => 'nullable|string|max:150',
+        ], $messages);
+
+        $user = User::findOrFail($id);
+
+        $user->update([
+            'first_name' => $request->first_name,
+            'last_name' => $request->last_name,
+            'name' => $request->name,
+            'email' => $request->email,
+            'description' => $request->description,
+        ]);
+
+        return redirect()->route('pages.admin.userAdministration')->with('success', 'User updated successfully!');
     }
 }
