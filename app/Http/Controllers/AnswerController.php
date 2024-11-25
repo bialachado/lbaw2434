@@ -65,6 +65,10 @@ class AnswerController extends Controller
                          ->with('success', 'Your answer has been posted!');
     }
 
+    
+
+
+
     public function edit($id)
     {
         $answer = Answer::findOrFail($id);
@@ -105,33 +109,38 @@ class AnswerController extends Controller
     {
         $user = auth()->user();
 
+        // Retrieve the answer model
         $answer = Answer::find($answer_id);
+
+        $question_idd = $answer->answerToQuestion->question_id;
 
         if (!$answer) {
             return response()->json(['message' => 'Answer not found'], 404);
         }
 
+        // Check if the user has the right to delete the answer
         if (($answer->author->user_id !== $user->user_id) && !($user->isModerator() || $user->isAdmin())) {
             return response()->json(['message' => 'You are not authorized to delete this answer'], 403);
         }
 
-        $answerToQuestion = AnswerToQuestion::where('answer_id', $answer->answer_id)->first();
+        // Manually delete related records
 
-        if (!$answerToQuestion) {
-            return response()->json(['message' => 'Associated question not found'], 404);
+        // Delete the associated AnswerToQuestion record
+        $answerToQuestion = AnswerToQuestion::where('answer_id', $answer->id)->first();
+        if ($answerToQuestion) {
+            $answerToQuestion->delete();
         }
 
-        $question_id = $answerToQuestion->question_id;
+        // Manually detach votes and users if applicable
+        $answer->votes()->detach();  // Remove all associated votes
+        $answer->users()->detach();  // Remove all associated users
 
-        $answerToQuestion->delete();
+        // Now delete the answer
+        $answer->delete();
 
-        $answer->votes()->detach();
-
-        $answer->users()->detach();
-
-        return redirect()->route('question.show', ['id' => $question_id])  // Use 'id' instead of 'question_id'
-    ->with('success', 'Answer deleted successfully');
-
+        // Redirect to the question page
+        return redirect()->route('question.show', ['id' => $question_idd])
+                        ->with('success', 'Answer deleted successfully');
     }
 
 

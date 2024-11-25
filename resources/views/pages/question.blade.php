@@ -126,6 +126,8 @@
         @else
         <p>Please <a href="{{ route('login') }}">login</a> to add an answer.</p>
         @endauth
+
+        
     </div>
 
 
@@ -156,5 +158,7 @@
     </div>
 </div>
 
+
+    
 
 @endsection
