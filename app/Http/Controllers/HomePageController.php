@@ -29,4 +29,32 @@ class HomePageController extends Controller
         // Para agora, como é um placeholder, não precisa buscar dados
         return view('pages.myFeed', compact('title'));
     }
+
+    public function showAdministerUserPage()
+    {
+        return view('pages.admin.administerUser');
+    }
+
+    public function showAbout(){
+        $title = "About Us";
+        return view('pages.static.about') -> with('title', $title);
+    }
+
+    public function showContacts(){
+        $data = array(
+            'title' => "Contact Us",
+            'contacts' => ['eu', 'tu', 'ela', 'outra ela']   
+        );
+        return view('pages.static.contacts') -> with($data);
+    }
+
+    public function showSuggestions(){
+        $title = "Sugestions";
+        return view('pages.static.suggestions') -> with('title',$title);
+    }
+
+    public function showMainFeatures(){
+        $title = "Main Features";
+        return view('pages.static.mainFeatures') -> with('title',$title);
+    }
 }
