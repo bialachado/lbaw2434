@@ -61,7 +61,7 @@ class AnswerController extends Controller
             'author_id' => auth()->id(),
         ]);
 
-        return redirect()->route('questions.show', ['id' => $id])
+        return redirect()->route('question.show', ['id' => $id])
                          ->with('success', 'Your answer has been posted!');
     }
 

@@ -10,7 +10,13 @@
 
     <!-- My Info Section -->
     <div class="container-box">
-        <h2>My Info</h2>
+        <h2>
+            @if(auth()->id() == $user->user_id)
+            My Info
+            @else
+            {{ $user->first_name }} {{ $user->last_name }}'s Info
+            @endif
+        </h2>
         @if($user)
         <p><strong>Nome:</strong> {{ $user->first_name ?? 'N/A' }} {{ $user->last_name ?? 'N/A' }}</p>
         <p><strong>Username:</strong> {{ $user->name ?? 'N/A' }}</p>

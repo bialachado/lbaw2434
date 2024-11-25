@@ -64,7 +64,7 @@
 
         <!-- Botões -->
         <button type="submit" class="btn btn-primary">Save Changes</button>
-        <a href="{{ route('questions.show', $question->question_id) }}" class="btn btn-secondary">Cancel</a>
+        <a href="{{ route('question.show', $question->question_id) }}" class="btn btn-secondary">Cancel</a>
     </form>
 </div>
 

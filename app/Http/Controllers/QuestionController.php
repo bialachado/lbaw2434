@@ -143,7 +143,7 @@ class QuestionController extends Controller
 
         $question->tags()->sync($request->tags);
 
-        return redirect()->route('questions.show', $question->question_id)->with('success', 'Question updated successfully!');
+        return redirect()->route('question.show', $question->question_id)->with('success', 'Question updated successfully!');
     }
 
     public function showUserAnswers()
