@@ -102,5 +102,8 @@ Route::middleware('auth')->group(function() {
     Route::put('/answers/{id}', [AnswerController::class, 'update'])->name('answers.update');
 });
 
-Route::get('/admin/userAdministration',[UserController::class, 'index'])->name('user_administration');
-Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
+
+
+Route::get('/admin/userAdministration',[UserController::class, 'index'])->name('user_administration');//view
+Route::post('/admin/users/create', [UserController::class, 'create'])->name('admin.users.create');//create
+Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');//delete

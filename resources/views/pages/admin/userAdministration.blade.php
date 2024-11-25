@@ -1,5 +1,7 @@
 @extends('layouts.app')
-
+<head>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+</head>
 @section('content')
              
 
@@ -35,13 +37,73 @@
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
+
+        <form action="{{ route('admin.users.create') }}" method="POST">
+            @csrf
             <div class="modal-body">
-                ...
+                <!-- Name Input -->
+                <div class="form-group">
+                    <label for="name">Username</label>
+                    <input type="text" class="form-control" id="name" name="name" placeholder="Enter username" required>
+                    @error('name')
+                        <span class="error">{{ $message }}</span>
+                        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+                        <script>
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Invalid Username',
+                                text: "{{ $message }}",
+                            });
+                        </script>
+                    @enderror
+                </div>
+
+                <!-- Email Input -->
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required>
+                    @error('email')
+                        <span class="error">{{ $message }}</span>
+                        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+                        <script>
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Invalid Email',
+                                text: "{{ $message }}",
+                            });
+                        </script>
+                    @enderror
+                </div>
+
+                <!-- Password Input -->
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" class="form-control" id="password" name="password" placeholder="Enter password" required>
+                </div>
+
+                <!-- Password Confirmation Input -->
+                <div class="form-group">
+                    <label for="password_confirmation">Confirm Password</label>
+                    <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" placeholder="Confirm password" required>
+                </div>
+
+                <!-- Role Selection -->
+                <div class="form-group">
+                    <label for="role">Role</label>
+                    <select class="form-control" id="role" name="role" required>
+                        <option value="user">User</option>
+                        <option value="admin">Admin</option>
+                        <option value="moderator">Moderator</option>
+                    </select>
+                </div>
             </div>
+
+            <!-- Submit Button -->
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-primary">Save changes</button>
+                <button type="submit" class="btn btn-primary">Create User</button>
             </div>
+        </form>
         </div>
     </div>
 </div>
@@ -71,7 +133,9 @@
                         <form action="{{ route('users.destroy', $user->user_id) }}" method="POST" style="display:inline;">
                             @csrf
                         @method('DELETE')
-                        <button type="submit" class="btn btn-danger">Delete</button>
+                        <button type="submit" class="btn btn-danger">
+                                <i class="fas fa-trash"></i> <!-- Font Awesome trash icon -->
+                            </button>
                     </form>
                     </td>
                 </tr>
