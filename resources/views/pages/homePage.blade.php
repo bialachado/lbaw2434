@@ -224,6 +224,10 @@ body {
             <!-- Button to create a new question -->
             @auth
                 <a href="{{ route('questions.create') }}" class="btn btn-bordeaux">Create a New Question</a>
+                @if (auth()->user()->isAdmin())
+                <a href="{{ route('user_administration') }}" class="btn btn-bordeaux">Administer Users</a>
+                @endif
+
             @endauth
         </div>
 

@@ -44,10 +44,6 @@ DROP TYPE IF EXISTS answer_notification_types;
 DROP TYPE IF EXISTS vote_types ;
 DROP TYPE IF EXISTS report_types;
 
-----------------------
--- Drop index
-----------------------
-DROP INDEX IF EXISTS idx_fts_users;
 
 ----------------------
 -- Types
@@ -80,25 +76,25 @@ CREATE TABLE "user" ( -- R01 -- as aspas significa que e case sensitive
 
 CREATE TABLE admin ( -- R02
     admin_id INTEGER PRIMARY KEY NOT NULL,
-    FOREIGN KEY (admin_id) REFERENCES askLeic."user"(user_id)
+    FOREIGN KEY (admin_id) REFERENCES askLeic."user"(user_id) ON DELETE CASCADE
 );
 
 
 CREATE TABLE moderator ( -- R03
     moderator_id INTEGER PRIMARY KEY NOT NULL,
-    FOREIGN KEY (moderator_id) REFERENCES askLeic."user"(user_id)
+    FOREIGN KEY (moderator_id) REFERENCES askLeic."user"(user_id) ON DELETE CASCADE
 );
 
 CREATE TABLE authenticated_user ( -- R04
     user_id INTEGER PRIMARY KEY NOT NULL,
-    FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id)
+    FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id) ON DELETE CASCADE
 );
 
 CREATE TABLE verified_user ( -- R05
     user_id INTEGER PRIMARY KEY NOT NULL,
     degree TEXT NOT NULL,
     school TEXT NOT NULL,
-    FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id)
+    FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id) ON DELETE CASCADE
 );
 
 CREATE TABLE question ( -- R06
@@ -108,7 +104,7 @@ CREATE TABLE question ( -- R06
     created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     edited_date TIMESTAMP CHECK (edited_date IS NULL OR created_date < edited_date),
     author_id INTEGER NOT NULL,
-    FOREIGN KEY (author_id) REFERENCES askLeic."user"(user_id)
+    FOREIGN KEY (author_id) REFERENCES askLeic."user"(user_id) ON DELETE CASCADE
 );
 
 CREATE TABLE tag ( --R07
@@ -130,7 +126,7 @@ CREATE TABLE report ( -- R09
     report_type report_types NOT NULL, -- confirmar
     date TIMESTAMP NOT NULL,
     reporter_id INTEGER NOT NULL,
-    FOREIGN KEY (reporter_id) REFERENCES askLeic."user"(user_id)
+    FOREIGN KEY (reporter_id) REFERENCES askLeic."user"(user_id) ON DELETE CASCADE
 );
 
 CREATE TABLE answer ( --R10
@@ -145,13 +141,13 @@ CREATE TABLE vote ( -- R11
     vote_id SERIAL PRIMARY KEY NOT NULL,
     vote_type BOOLEAN NOT NULL,
     user_id INTEGER NOT NULL,
-    FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id)
+    FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id) ON DELETE CASCADE
 );
 
 
 CREATE TABLE notification ( --R12
     notification_id SERIAL PRIMARY KEY NOT NULL,
-    date TIMESTAMP NOT NULL CHECK (date <= CURRENT_DATE)
+    date TIMESTAMP NOT NULL CHECK (date <= CURRENT_DATE) 
 );
 
 
@@ -159,8 +155,8 @@ CREATE TABLE badge_notification ( -- R13
     notification_id INTEGER NOT NULL,
     badge_id INTEGER NOT NULL,
     PRIMARY KEY (notification_id, badge_id),
-    FOREIGN KEY (notification_id) REFERENCES askLeic.notification(notification_id),
-    FOREIGN KEY (badge_id) REFERENCES askLeic.badge(badge_id)
+    FOREIGN KEY (notification_id) REFERENCES askLeic.notification(notification_id) ON DELETE CASCADE,
+    FOREIGN KEY (badge_id) REFERENCES askLeic.badge(badge_id) ON DELETE CASCADE
 );
 
 CREATE TABLE question_notification ( -- R14
@@ -168,9 +164,9 @@ CREATE TABLE question_notification ( -- R14
     question_id INTEGER NOT NULL,
     vote_id INTEGER,
     PRIMARY KEY (notification_id, question_id),
-    FOREIGN KEY (notification_id) REFERENCES askLeic.notification(notification_id),
-    FOREIGN KEY (question_id) REFERENCES askLeic.question(question_id),
-    FOREIGN KEY (vote_id) REFERENCES askLeic.vote(vote_id)
+    FOREIGN KEY (notification_id) REFERENCES askLeic.notification(notification_id) ON DELETE CASCADE,
+    FOREIGN KEY (question_id) REFERENCES askLeic.question(question_id) ON DELETE CASCADE,
+    FOREIGN KEY (vote_id) REFERENCES askLeic.vote(vote_id) ON DELETE CASCADE
 );
 
 CREATE TABLE answer_notification ( -- R15
@@ -178,97 +174,97 @@ CREATE TABLE answer_notification ( -- R15
     answer_id INTEGER NOT NULL,
     vote_id INTEGER,
     PRIMARY KEY (notification_id, answer_id),
-    FOREIGN KEY (notification_id) REFERENCES askLeic.notification(notification_id),
-    FOREIGN KEY (answer_id) REFERENCES askLeic.answer(answer_id),
-    FOREIGN KEY (vote_id) REFERENCES askLeic.vote(vote_id)
+    FOREIGN KEY (notification_id) REFERENCES askLeic.notification(notification_id) ON DELETE CASCADE,
+    FOREIGN KEY (answer_id) REFERENCES askLeic.answer(answer_id) ON DELETE CASCADE,
+    FOREIGN KEY (vote_id) REFERENCES askLeic.vote(vote_id) ON DELETE CASCADE
 );
 
 CREATE TABLE awarded_badges ( -- R16
     user_id INTEGER NOT NULL,
     badge_id INTEGER NOT NULL,
     PRIMARY KEY (user_id, badge_id),
-    FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id),
-    FOREIGN KEY (badge_id) REFERENCES askLeic.badge(badge_id)
+    FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (badge_id) REFERENCES askLeic.badge(badge_id) ON DELETE CASCADE
 );
 
 CREATE TABLE answer_to_question ( -- R17
     answer_id INTEGER NOT NULL,
     question_id INTEGER NOT NULL,
     PRIMARY KEY (answer_id, question_id),
-    FOREIGN KEY (answer_id) REFERENCES askLeic.answer(answer_id),
-    FOREIGN KEY (question_id) REFERENCES askLeic.question(question_id)
+    FOREIGN KEY (answer_id) REFERENCES askLeic.answer(answer_id) ON DELETE CASCADE,
+    FOREIGN KEY (question_id) REFERENCES askLeic.question(question_id) ON DELETE CASCADE
 );
 
 CREATE TABLE answer_to_answer ( -- R18
     answer_reply INTEGER NOT NULL,
     answer INTEGER NOT NULL,
     PRIMARY KEY (answer_reply, answer),
-    FOREIGN KEY (answer_reply) REFERENCES askLeic.answer(answer_id),
-    FOREIGN KEY (answer) REFERENCES askLeic.answer(answer_id)
+    FOREIGN KEY (answer_reply) REFERENCES askLeic.answer(answer_id) ON DELETE CASCADE,
+    FOREIGN KEY (answer) REFERENCES askLeic.answer(answer_id) ON DELETE CASCADE
 );
 
 CREATE TABLE user_verifies_answer ( -- R19
     answer_id INTEGER NOT NULL,
     user_id INTEGER NOT NULL,
     PRIMARY KEY (answer_id, user_id),
-    FOREIGN KEY (answer_id) REFERENCES askLeic.answer(answer_id),
-    FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id)
+    FOREIGN KEY (answer_id) REFERENCES askLeic.answer(answer_id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id) ON DELETE CASCADE
 );
 
 CREATE TABLE user_posts_answer ( -- R20
     answer_id INTEGER NOT NULL,
     user_id INTEGER NOT NULL,
     PRIMARY KEY (answer_id, user_id),
-    FOREIGN KEY (answer_id) REFERENCES askLeic.answer(answer_id),
-    FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id)
+    FOREIGN KEY (answer_id) REFERENCES askLeic.answer(answer_id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id) ON DELETE CASCADE
 );
 
 CREATE TABLE question_reports ( -- R21
     report_id INTEGER NOT NULL,
     question_id INTEGER NOT NULL,
     PRIMARY KEY (report_id, question_id),
-    FOREIGN KEY (report_id) REFERENCES askLeic.report(report_id),
-    FOREIGN KEY (question_id) REFERENCES askLeic.question(question_id)
+    FOREIGN KEY (report_id) REFERENCES askLeic.report(report_id) ON DELETE CASCADE,
+    FOREIGN KEY (question_id) REFERENCES askLeic.question(question_id) ON DELETE CASCADE
 );
 
 CREATE TABLE answer_reports ( -- R22
     report_id INTEGER NOT NULL,
     answer_id INTEGER NOT NULL,
     PRIMARY KEY (report_id, answer_id),
-    FOREIGN KEY (report_id) REFERENCES askLeic.report(report_id),
-    FOREIGN KEY (answer_id) REFERENCES askLeic.answer(answer_id)
+    FOREIGN KEY (report_id) REFERENCES askLeic.report(report_id) ON DELETE CASCADE,
+    FOREIGN KEY (answer_id) REFERENCES askLeic.answer(answer_id) ON DELETE CASCADE
 );
 
 CREATE TABLE question_has_tag ( -- R23
     question_id INTEGER NOT NULL,
     tag_id INTEGER NOT NULL,
     PRIMARY KEY (question_id, tag_id),
-    FOREIGN KEY (question_id) REFERENCES askLeic.question(question_id),
-    FOREIGN KEY (tag_id) REFERENCES askLeic.tag(tag_id)
+    FOREIGN KEY (question_id) REFERENCES askLeic.question(question_id) ON DELETE CASCADE,
+    FOREIGN KEY (tag_id) REFERENCES askLeic.tag(tag_id) ON DELETE CASCADE
 );
 
 CREATE TABLE vote_on_question ( -- R24
     vote_id INTEGER NOT NULL,
     question_id INTEGER NOT NULL,
     PRIMARY KEY (vote_id, question_id),
-    FOREIGN KEY (vote_id) REFERENCES askLeic.vote(vote_id),
-    FOREIGN KEY (question_id) REFERENCES askLeic.question(question_id)
+    FOREIGN KEY (vote_id) REFERENCES askLeic.vote(vote_id) ON DELETE CASCADE,
+    FOREIGN KEY (question_id) REFERENCES askLeic.question(question_id) ON DELETE CASCADE
 );
 
 CREATE TABLE vote_on_answer ( -- R25
     vote_id INTEGER NOT NULL,
     answer_id INTEGER NOT NULL,
     PRIMARY KEY (vote_id, answer_id),
-    FOREIGN KEY (vote_id) REFERENCES askLeic.vote(vote_id),
-    FOREIGN KEY (answer_id) REFERENCES askLeic.answer(answer_id)
+    FOREIGN KEY (vote_id) REFERENCES askLeic.vote(vote_id) ON DELETE CASCADE,
+    FOREIGN KEY (answer_id) REFERENCES askLeic.answer(answer_id) ON DELETE CASCADE
 );
 
 CREATE TABLE user_has_notification ( -- R26
     notification_id INTEGER NOT NULL,
     user_id INTEGER NOT NULL,
     PRIMARY KEY (notification_id, user_id),
-    FOREIGN KEY (notification_id) REFERENCES askLeic.notification(notification_id),
-    FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id)
+    FOREIGN KEY (notification_id) REFERENCES askLeic.notification(notification_id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id) ON DELETE CASCADE
 );
 
 
@@ -314,8 +310,8 @@ CREATE INDEX idx_user_notification_user ON askLeic.user_has_notification USING b
 
 
 -- Full-text search capabilities to enhance content discoverability
-CREATE INDEX idx_fts_questions ON askLeic.question USING GIN (to_tsvector('english', content));
-CREATE INDEX idx_fts_answers ON askLeic.answer USING GIN (to_tsvector('english', content));
+CREATE INDEX idx_fts_questions ON askLeic.question USING GIN (to_tsvector('portuguese', content));
+CREATE INDEX idx_fts_answers ON askLeic.answer USING GIN (to_tsvector('portuguese', content));
 CREATE INDEX idx_fts_users ON askLeic."user" USING GIN (to_tsvector('simple', replace(name, '.', ' ')));
 
 
@@ -326,7 +322,7 @@ ALTER TABLE askLeic.question ADD COLUMN tag_tsvectors TSVECTOR; --add the tsvect
 
 CREATE FUNCTION questions_tag_search_update() RETURNS TRIGGER AS $$ --populate ts vector
 BEGIN
-    NEW.tag_tsvectors = to_tsvector('english', NEW.title);
+    NEW.tag_tsvectors = to_tsvector('portuguese', NEW.title);
     RETURN NEW;
 END $$ LANGUAGE plpgsql;
 
@@ -342,7 +338,7 @@ CREATE INDEX idx_questions_tsvector ON askLeic.question USING GIN (tag_tsvectors
 ALTER TABLE askLeic.question ADD COLUMN title_tsvectors TSVECTOR;
 CREATE FUNCTION question_title_search_update() RETURNS TRIGGER AS $$
 BEGIN
-    NEW.title_tsvectors := to_tsvector('english', coalesce(NEW.title, ''));
+    NEW.title_tsvectors := to_tsvector('portuguese', NEW.content);
     RETURN NEW;
 END $$ LANGUAGE plpgsql;
 
@@ -374,7 +370,7 @@ END $$;
 -- Cria a função `user_username_search_update`
 CREATE OR REPLACE FUNCTION user_username_search_update() RETURNS TRIGGER AS $$
 BEGIN
-    NEW.username_tsvectors := to_tsvector('english', NEW.name);
+    NEW.username_tsvectors := to_tsvector('portuguese', NEW.name);
     RETURN NEW;
 END $$ LANGUAGE plpgsql;
 

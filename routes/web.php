@@ -5,10 +5,7 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
-use App\Http\Controllers\ContactsController;
 use App\Http\Controllers\HomePageController;
-use App\Http\Controllers\MainFeaturesController;
-use App\Http\Controllers\SuggestionsController;
 use App\Http\Controllers\UserProfileController;
 use App\Http\Controllers\QuestionController;
 use App\Http\Controllers\SearchController;
@@ -100,4 +97,7 @@ Route::get('/search', [SearchController::class, 'search'])->name('search');
 Route::get('/tags/create', [TagController::class, 'showCreateForm'])->name('tags.create')->middleware('auth');
 Route::post('/tags', [TagController::class, 'store'])->name('tags.store')->middleware('auth');
 
-Route::get('/userAdministration',[UserController::class, 'index'])->name('user_Administration');
+
+
+Route::get('/admin/userAdministration',[UserController::class, 'index'])->name('user_administration');
+Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');

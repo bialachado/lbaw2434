@@ -34,4 +34,11 @@ class UserController extends Controller
     
         return view('pages.admin.userAdministration', compact('users', 'title'));
     }
+
+    public function destroy($id)
+    {
+        $user = User::findOrFail($id);
+        $user->delete(); 
+        return redirect()->route('user_administration')->with('success', 'User deleted successfully!');
+    }
 }
