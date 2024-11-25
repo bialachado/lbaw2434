@@ -66,12 +66,12 @@ class Answer extends Model
     public function author()
     {
         return $this->hasOneThrough(
-            User::class,                   
-            UserPostsAnswer::class,        
-            'answer_id',                  
-            'user_id',                    
-            'answer_id',                 
-            'user_id'                      
+            User::class,                    // Modelo de destino (User)
+            UserPostsAnswer::class,         // Modelo intermediário (UserPostsAnswer)
+            'answer_id',                    // Chave estrangeira na tabela intermediária (UserPostsAnswer)
+            'user_id',                       // Chave estrangeira no modelo de destino (User)
+            'answer_id',                    // Chave primária no modelo Answer
+            'user_id'                       // Chave primária no modelo UserPostsAnswer
         );
     }
 

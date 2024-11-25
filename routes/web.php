@@ -114,7 +114,10 @@ Route::get('/questions/{id}', [QuestionController::class, 'show'])
 
 //delete answer
 Route::delete('/answers/{answer_id}', [AnswerController::class, 'deleteAnswer'])->name('answers.delete');
-
+Route::middleware('auth')->group(function() {
+    Route::get('/answers/{id}/edit', [AnswerController::class, 'edit'])->name('answers.edit');
+    Route::put('/answers/{id}', [AnswerController::class, 'update'])->name('answers.update');
+});
 
 
 
