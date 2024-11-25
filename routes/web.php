@@ -75,7 +75,7 @@ Route::controller(QuestionController::class)->group(function () {
 
     Route::put('/questions/{id}', 'update')->name('questions.update');
 
-    Route::get('/questions/{id}', 'show') ->where('id', '[0-9]+') ->name('question.show');
+    Route::get('/questions/{id}', 'show') ->where('id', '[0-9]+') ->name('questions.show');
     
     Route::get('/questions/filter-by-tag','filterByTags')->name('questions.filterByTags');
     
