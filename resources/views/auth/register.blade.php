@@ -6,11 +6,17 @@
 
     <label for="name">Name</label>
     <input id="name" type="text" name="name" value="{{ old('name') }}" required autofocus>
-    @if ($errors->has('name'))
-        <span class="error">
-            {{ $errors->first('name') }}
-        </span>
-    @endif
+    @error('name')
+        <span class="error">{{ $message }}</span>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Invalid Username',
+                text: "{{ $message }}",
+            });
+        </script>
+    @enderror
 
     <label for="email">E-Mail Address</label>
     <input id="email" type="email" name="email" value="{{ old('email') }}" required>
@@ -18,6 +24,14 @@
         <span class="error">
             {{ $errors->first('email') }}
         </span>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Invalid Email',
+                text: "{{ $errors->first('email') }}",
+            });
+        </script>
     @endif
 
     <label for="password">Password</label>
@@ -36,4 +50,6 @@
     </button>
     <a class="button button-outline" href="{{ route('login') }}">Login</a>
 </form>
+
+
 @endsection

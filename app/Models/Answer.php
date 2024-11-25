@@ -51,6 +51,20 @@ class Answer extends Model
         {
             $answer->edited_date = Carbon::now();  // Update the edited_date on update
         });
+
+        static::deleting(function($answer) {
+            // Manually delete associated records
+
+            // Delete related votes (if your Answer has a relationship with votes)
+            $answer->votes()->delete();
+
+            // Delete related users (if you have a 'users' relationship, like for likes or comments)
+            $answer->users()->delete();
+
+            // Delete the association between the answer and the question
+            $answer->answerToQuestion()->delete();
+        });
+
     }
 
     public function users()
@@ -66,12 +80,12 @@ class Answer extends Model
     public function author()
     {
         return $this->hasOneThrough(
-            User::class,                   
-            UserPostsAnswer::class,        
-            'answer_id',                  
-            'user_id',                    
-            'answer_id',                 
-            'user_id'                      
+            User::class,                    // Modelo de destino (User)
+            UserPostsAnswer::class,         // Modelo intermediário (UserPostsAnswer)
+            'answer_id',                    // Chave estrangeira na tabela intermediária (UserPostsAnswer)
+            'user_id',                       // Chave estrangeira no modelo de destino (User)
+            'answer_id',                    // Chave primária no modelo Answer
+            'user_id'                       // Chave primária no modelo UserPostsAnswer
         );
     }
 
@@ -105,4 +119,10 @@ class Answer extends Model
         // Return the question_id if found, otherwise return null
         return $answerToQuestion ? $answerToQuestion->question_id : null;
     }
+
+    public function answerToQuestion()
+    {
+        return $this->hasOne(AnswerToQuestion::class, 'answer_id');  // Specify the correct foreign key
+    }
+
 }

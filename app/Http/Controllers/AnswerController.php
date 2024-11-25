@@ -11,9 +11,10 @@ use App\Controllers\QuestionController;
 
 class AnswerController extends Controller
 {
-    // Create an answer (JSON Response)
+
     public function createAnswer(Request $request)
     {
+        $this->authorize('create', Answer::class); 
         $user = auth()->user();
 
         // Validate content
@@ -46,8 +47,6 @@ class AnswerController extends Controller
 
     }
 
-
-    // Store an answer (Redirect Response)
     public function storeAnswer(Request $request, $id)
     {
         $request->validate([
@@ -66,51 +65,82 @@ class AnswerController extends Controller
                          ->with('success', 'Your answer has been posted!');
     }
 
-    // Delete an answer
+    
+
+
+
+    public function edit($id)
+    {
+        $answer = Answer::findOrFail($id);
+
+        if ($answer->author && ($answer->author->user_id == auth()->id() || auth()->user()->isModerator() || auth()->user()->isAdmin())) {
+            return view('answers.edit', compact('answer'));
+        } else {
+            abort(403, 'Unauthorized action.');
+        }
+
+        return view('answers.edit', compact('answer'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $answer = Answer::findOrFail($id);
+
+        if ($answer->author && ($answer->author->user_id == auth()->id() || auth()->user()->isModerator() || auth()->user()->isAdmin())) {
+        
+            $request->validate([
+                'content' => 'required|max:1500',
+            ]);
+
+            $answer->content = $request->input('content');
+            $answer->edited_date = now(); 
+            $answer->save();
+
+            $question = $answer->question->question;
+
+            return redirect()->route('question.show', $question->question_id)
+                        ->with('success', 'Your answer has been updated!');
+        } else {
+            abort(403, 'Unauthorized action.');
+        }
+    }
+
     public function deleteAnswer(Request $request, $answer_id)
     {
         $user = auth()->user();
 
-        // Find the answer using the given answer_id
+        // Retrieve the answer model
         $answer = Answer::find($answer_id);
 
-        // If the answer is not found, return a 404 error
+        $question_idd = $answer->answerToQuestion->question_id;
+
         if (!$answer) {
             return response()->json(['message' => 'Answer not found'], 404);
         }
 
-        // Check if the current user is either the author of the answer
-        // or a moderator/admin
+        // Check if the user has the right to delete the answer
         if (($answer->author->user_id !== $user->user_id) && !($user->isModerator() || $user->isAdmin())) {
             return response()->json(['message' => 'You are not authorized to delete this answer'], 403);
         }
 
-        // Query for the associated AnswerToQuestion pivot record
-        $answerToQuestion = AnswerToQuestion::where('answer_id', $answer->answer_id)->first();
-
-        // If the associated AnswerToQuestion is not found, return a 404 error
-        if (!$answerToQuestion) {
-            return response()->json(['message' => 'Associated question not found'], 404);
-        }
-
-        // Now you can safely access the question_id from the pivot
-        $question_id = $answerToQuestion->question_id;
+        // Manually delete related records
 
         // Delete the associated AnswerToQuestion record
-        $answerToQuestion->delete();
+        $answerToQuestion = AnswerToQuestion::where('answer_id', $answer->id)->first();
+        if ($answerToQuestion) {
+            $answerToQuestion->delete();
+        }
 
-        // Detach any votes related to the answer
-        $answer->votes()->detach();
+        // Manually detach votes and users if applicable
+        $answer->votes()->detach();  // Remove all associated votes
+        $answer->users()->detach();  // Remove all associated users
 
-        $answer->users()->detach();
+        // Now delete the answer
+        $answer->delete();
 
-        // Delete the answer itself
-        
-
-        // Redirect back to the associated question's page
-        return redirect()->route('question.show', ['id' => $question_id])  // Use 'id' instead of 'question_id'
-    ->with('success', 'Answer deleted successfully');
-
+        // Redirect to the question page
+        return redirect()->route('question.show', ['id' => $question_idd])
+                        ->with('success', 'Answer deleted successfully');
     }
 
 

@@ -78,6 +78,7 @@ class UserProfileController extends Controller
                 'string',
                 'max:250',
                 'regex:/^[\w\sáàãâäéèêëíìîïóòôöúùûüç\.\-_]+$/i',
+                'unique:user,name,' . $id . ',user_id', 
             ] ,
         'email' => 'required|email|max:250|unique:user,email,' . $id . ',user_id',
         'description' => 'nullable|string|max:150',

@@ -2,6 +2,41 @@
 
 @section('content')
 
+<style>
+.btn.btn-warning {
+    background-color: #8C0000; /* Cor vermelha (#8C0000) */
+    color: white; /* Texto branco */
+    border: 1px solid #8C0000; /* Borda vermelha */
+    padding: 10px 20px; /* Espaçamento interno */
+    border-radius: 5px; /* Bordas arredondadas */
+    text-decoration: none; /* Remove underline */
+    display: inline-block;
+    font-weight: bold;
+}
+
+/* Botão Edit Answer: cor cinza escuro após hover */
+.btn.btn-warning:hover {
+    background-color: #555555; /* Cor de fundo cinza escuro */
+    border-color: #555555; /* Borda cinza escuro */
+}
+
+/* Tags: cor de fundo cinza */
+.tag {
+    background-color: #f5f5f5; /* Cor de fundo cinza claro */
+    color: #555555; /* Cor do texto cinza escuro */
+    border-radius: 5px; /* Bordas arredondadas */
+    padding: 5px 10px; /* Espaçamento interno */
+    margin: 3px;
+    font-size: 0.9em; /* Tamanho de fonte ajustado */
+}
+
+.tag:hover {
+    background-color: #e0e0e0; /* Escurece um pouco no hover */
+}
+
+
+</style>
+
 <head>
     <link rel="stylesheet" href="{{ asset('css/confirm.css') }}">
     <script src="{{ asset('js/confirm.js') }}"></script>
@@ -45,27 +80,34 @@
         @else
             @foreach ($question->answers as $answer)
                 <div>
-                    {{ Str::limit($answer->content, 100) }}<br>
-                    <small>
-                        Posted by 
-                        <a href="{{ route('userProfile', $answer->author->user_id) }}">
-                        {{ $answer->author->first_name }} {{ $answer->author->last_name }} 
-                        </a>
-                        on 
-                        {{ $answer->created_date ? \Carbon\Carbon::parse($answer->created_date)->format('M d, Y') : 'Date not available' }}
-                    </small>
+                <p>{{ Str::limit($answer->content, 100) }}</p>
+
+                <small>
+                    Posted by 
+                    <a href="{{ route('userProfile', $answer->author->user_id) }}">
+                        {{ $answer->author->first_name }} {{ $answer->author->last_name }}
+                    </a>
+                    on 
+                    {{ $answer->created_date ? \Carbon\Carbon::parse($answer->created_date)->format('M d, Y') : 'Date not available' }}
+                </small>
+                
+                @auth
+                    <!-- Botão de Editar Resposta -->
+                    @if(auth()->id() == $answer->author->user_id || auth()->user()->isModerator() || auth()->user()->isAdmin())
+                        <a href="{{ route('answers.edit', $answer->answer_id) }}" class="btn btn-warning">Edit Answer</a>
+                    @endif
                     
-                    <!-- Check if the authenticated user is the answer's author and if the answer is verified -->
+                    <!-- Botão de Deletar Resposta -->
                     @if(auth()->id() == $answer->author->user_id && !$answer->isVerified())
-                        <!-- Display delete button if both conditions are met -->
                         <form action="{{ route('answers.delete', $answer->answer_id) }}" method="POST" style="display:inline;">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-danger">Delete Answer</button>
                         </form>
                     @endif
-                </div>
-                <br>
+                @endauth
+            </div>
+            <br>
             @endforeach
         @endif
     </div>
@@ -84,6 +126,8 @@
         @else
         <p>Please <a href="{{ route('login') }}">login</a> to add an answer.</p>
         @endauth
+
+        
     </div>
 
 
@@ -114,5 +158,7 @@
     </div>
 </div>
 
+
+    
 
 @endsection

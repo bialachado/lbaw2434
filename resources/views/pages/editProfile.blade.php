@@ -112,31 +112,51 @@
         <div class="form-group">
             <label for="name">Username</label>
             <input type="text" id="name" name="name" value="{{ old('name', $user->name) }}" required>
-            @error('name')
-                <span class="error">{{ $message }}</span>
-            @enderror
+            @if ($errors->has('name'))
+                <span class="error">
+                    {{ $errors->first('name') }}
+                </span>
+                <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+                <script>
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Invalid Username',
+                        text: "{{ $errors->first('name') }}",
+                    });
+                </script>
+            @endif
         </div>
 
         <div class="form-group">
             <label for="email">Email</label>
             <input type="email" id="email" name="email" value="{{ old('email', $user->email) }}" required>
-            @error('email')
-                <span class="error">{{ $message }}</span>
-            @enderror
+            @if ($errors->has('email'))
+                <span class="error">
+                    {{ $errors->first('email') }}
+                </span>
+                <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+                <script>
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: "{{ $errors->first('email') }}",
+                    });
+                </script>
+            @endif
         </div>
 
         <div class="form-group">
-            <label for="description">Description</label>
-            <textarea id="description" name="description" rows="4">{{ old('description', $user->description) }}</textarea>
-            @error('description')
-                <span class="error">{{ $message }}</span>
-            @enderror
-        </div>
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="4">{{ old('description', $user->description) }}</textarea>
+                    @error('description')
+                        <span class="error">{{ $message }}</span>
+                    @enderror
+                </div>
 
-        <div class="form-actions">
-            <button type="submit">Save Changes</button>
+                <div class="form-actions">
+                    <button type="submit">Save Changes</button>
+                </div>
+            </form>
         </div>
-    </form>
-</div>
 
 @endsection

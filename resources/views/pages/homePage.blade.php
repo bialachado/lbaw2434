@@ -209,7 +209,9 @@ body {
         <!-- Navigation Tabs -->
         <div class="nav-tabs">
             <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home Page</a>
-            <a href="{{ route('myFeed') }}" class="{{ request()->routeIs('myFeed') ? 'active' : '' }}">My Feed</a>
+            @auth
+                <a href="{{ route('myFeed') }}" class="{{ request()->routeIs('myFeed') ? 'active' : '' }}">My Feed</a>
+            @endauth
         </div>
 
         <h1>{{ $title }}</h1>
