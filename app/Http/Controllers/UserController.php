@@ -9,6 +9,7 @@ class UserController extends Controller
 {
     public function show(User $user)
     {
+        $this->authorize('view', $user);
         return view('pages.showUser', compact('user'));
     }
 }
