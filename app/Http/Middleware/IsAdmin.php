@@ -5,7 +5,7 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
-use App\Models\AdminUser; 
+use App\Models\User; 
 
 class IsAdmin
 {
@@ -18,11 +18,14 @@ class IsAdmin
     {
         // Assuming your User model has a 'role' field and admin role is 'admin'
         
-        if (auth()->check() && AdminUser::where('user_id', auth()->id())->exists()) {
+        if (auth()->user() && auth()->user()->isAdmin) {
             return $next($request); // Allow the request to proceed
         }
 
         // If the user is not an admin, deny access with 403
-        return abort(403, 'Access denied');
+        return response()->json([
+            'message' => 'Access denied. Admin privileges required.',
+            'is_admin' => false
+        ], 403);
     }
 }

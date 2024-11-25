@@ -229,7 +229,7 @@
 
     <!-- My Questions Section 
 <div class="btn-container">
-    
+ 
     <a href="{{ route('user.edit', ['id' => $user->user_id]) }}" class="btn btn-primary">Editar Perfil</a>
     <a href="{{ route('password.change', ['id' => $user->user_id]) }}" class="btn btn-secondary">Alterar Senha</a>
 </div>

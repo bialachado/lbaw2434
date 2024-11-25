@@ -171,6 +171,13 @@
             value="{{ old('first_name', $user->first_name) }}" required>
         @error('first_name')
         <span class="invalid-feedback">{{ $message }}</span>
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Invalid first name',
+                text: "{{ $message }}",
+            });
+         </script>
         @enderror
     </div>
 
@@ -182,6 +189,13 @@
             value="{{ old('last_name', $user->last_name) }}" required>
         @error('last_name')
         <span class="invalid-feedback">{{ $message }}</span>
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Invalid last name',
+                text: "{{ $message }}",
+            });
+         </script>
         @enderror
     </div>
 
@@ -193,6 +207,13 @@
             value="{{ old('name', $user->name) }}" required>
         @error('name')
         <span class="invalid-feedback">{{ $message }}</span>
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Invalid username',
+                text: "{{ $message }}",
+            });
+         </script>
         @enderror
     </div>
 
@@ -204,6 +225,13 @@
             value="{{ old('email', $user->email) }}" required>
         @error('email')
         <span class="invalid-feedback">{{ $message }}</span>
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Invalid email',
+                text: "{{ $message }}",
+            });
+         </script>
         @enderror
     </div>
 
@@ -214,6 +242,13 @@
             id="description" name="description" rows="4">{{ old('description', $user->description) }}</textarea>
         @error('description')
         <span class="invalid-feedback">{{ $message }}</span>
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Invalid Description',
+                text: "{{ $message }}",
+            });
+         </script>
         @enderror
     </div>
 
