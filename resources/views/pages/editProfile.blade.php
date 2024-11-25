@@ -112,29 +112,37 @@
         <div class="form-group">
             <label for="name">Username</label>
             <input type="text" id="name" name="name" value="{{ old('name', $user->name) }}" required>
-            @error('name')
+            @if ($errors->has('name'))
+                <span class="error">
+                    {{ $errors->first('name') }}
+                </span>
+                <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
                 <script>
                     Swal.fire({
                         icon: 'error',
                         title: 'Invalid Username',
-                        text: "{{ $message }}",
+                        text: "{{ $errors->first('name') }}",
                     });
                 </script>
-            @enderror
+            @endif
         </div>
 
         <div class="form-group">
             <label for="email">Email</label>
             <input type="email" id="email" name="email" value="{{ old('email', $user->email) }}" required>
-            @error('email')
+            @if ($errors->has('email'))
+                <span class="error">
+                    {{ $errors->first('email') }}
+                </span>
+                <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
                 <script>
                     Swal.fire({
                         icon: 'error',
                         title: 'Oops...',
-                        text: "{{ $message }}",
+                        text: "{{ $errors->first('email') }}",
                     });
                 </script>
-            @enderror
+            @endif
         </div>
 
         <div class="form-group">
@@ -150,22 +158,5 @@
                 </div>
             </form>
         </div>
-
-
-        @section('scripts')
-            @if ($errors->any())
-                <script>
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Validation Error',
-                        html: `<ul>
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>`,
-                    });
-                </script>
-            @endif
-        @endsection
 
 @endsection
