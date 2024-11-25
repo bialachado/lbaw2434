@@ -33,12 +33,12 @@ TRUNCATE TABLE askLeic.user_has_notification CASCADE;
 --------------------------------------------------------
 INSERT INTO askLeic."user" (name, first_name, last_name, email, password, description)
 VALUES 
-('anaSilva', 'Ana', 'Silva', 'ana.silva@example.com', 'Ana$1234', 'Estudante de L.EIC apaixonada por desenvolvimento de software.'),
+('anaSilva', 'Ana', 'Silva', 'ana.silva@admin.com', '$2y$10$dBFeAuWUibrrLrNxntMZreqA0z46cMpFMNeMH9EnQ5oDxG0ZTgPxa', 'Estudante de L.EIC apaixonada por desenvolvimento de software.'),
 ('bruno_santos', 'Bruno', 'Santos', 'bruno.santos@example.com', 'Bruno@2024', 'Futuro engenheiro com interesse em machine learning.'),
 ('catarina.martins', 'Catarina', 'Martins', 'catarina.martins@example.com', 'C@tarina5', 'Estudante de L.EIC interessada em cibersegurança.'),
 ('diego.pereira', 'Diego', 'Pereira', 'diego.pereira@example.com', 'D!ego9876', 'Entusiasta da tecnologia focado em IoT e sistemas inteligentes.'),
 ('elena.gomes', 'Elena', 'Gomes', 'elena.gomes@example.com', 'Elena!2023', 'Estudante dedicada ao desenvolvimento web e design UI/UX.'),
-('filipe.brito', 'Filipe', 'Brito', 'filipe.brito@example.com', 'Fil!peB2023', 'Focado em engenharia de software e metodologias ágeis.'),
+('filipe.brito', 'Filipe', 'Brito', 'filipe.brito@moderator.com', '$2y$10$dBFeAuWUibrrLrNxntMZreqA0z46cMpFMNeMH9EnQ5oDxG0ZTgPxa', 'Focado em engenharia de software e metodologias ágeis.'),
 ('guilherme.almeida', 'Guilherme', 'Almeida', 'guilherme.almeida@example.com', 'Gui!Almeida123', 'Estudante de L.EIC com paixão por robótica e automação.'),
 ('hugo.magalhães', 'Hugo', 'Magalhães', 'hugo.magalhaes@example.com', 'Hug0!Maga', 'Pensador inovador explorando a tecnologia na educação.'),
 ('isabel.coelho', 'Isabel', 'Coelho', 'isabel.coelho@example.com', 'Isab3l@2023', 'Analista de dados com interesse em big data e analytics.'),
