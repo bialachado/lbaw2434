@@ -28,9 +28,17 @@
                 @endforeach
             </div>
             @error('tags')
-            <div class="invalid-feedback d-block">
-                {{ $message }}
-            </div>
+                <span class="error text-danger">
+                    {{ $message }}
+                </span>
+                <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+                <script>
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Tag Selection Error',
+                        text: "{{ $message }}",
+                    });
+                </script>
             @enderror
         </div>
 

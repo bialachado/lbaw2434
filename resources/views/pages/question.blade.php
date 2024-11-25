@@ -1,5 +1,7 @@
 @extends('layouts.app')
-
+<head>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+</head>
 @section('content')
 
 <style>
@@ -93,16 +95,18 @@
                 
                 @auth
                     <!-- Botão de Editar Resposta -->
-                    @if(auth()->id() == $answer->author->user_id || auth()->user()->isModerator() || auth()->user()->isAdmin())
+                    @if(auth()->id() == $answer->author->user_id)
                         <a href="{{ route('answers.edit', $answer->answer_id) }}" class="btn btn-warning">Edit Answer</a>
                     @endif
                     
                     <!-- Botão de Deletar Resposta -->
-                    @if(auth()->id() == $answer->author->user_id && !$answer->isVerified())
+                    @if((auth()->id() == $answer->author->user_id && !$answer->isVerified()) || (auth()->user()->isModerator() || auth()->user()->isAdmin()) )
                         <form action="{{ route('answers.delete', $answer->answer_id) }}" method="POST" style="display:inline;">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="btn btn-danger">Delete Answer</button>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="fas fa-trash"></i> <!-- Font Awesome trash icon -->
+                            </button>
                         </form>
                     @endif
                 @endauth

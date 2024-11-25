@@ -99,7 +99,7 @@ body {
 /* Button Section */
 .buttons-section {
     display: flex;
-    flex-direction: column; /* Botões empilhados verticalmente */
+    
     align-items: center;
     gap: 10px; 
     margin-top: 20px;
@@ -189,6 +189,10 @@ body {
     color: #aaa;
     font-size: 0.85em;
 }
+
+
+
+
 </style>
 
 <!-- Fim CSS -->
@@ -219,10 +223,7 @@ body {
         <!-- Buttons Section -->
         <div class="buttons-section">
             <!-- Button to trigger the modal -->
-            <button type="button" class="btn btn-bordeaux" data-toggle="modal" data-target="#exampleModalCenter">
-                Filter By Tag
-            </button>
-
+            <a href="#" class="btn btn-bordeaux" data-toggle="modal" data-target="#exampleModalCenter">Filter By Tag</a>
             <!-- Button to create a new question -->
             @auth
                 <a href="{{ route('questions.create') }}" class="btn btn-bordeaux">Create a New Question</a>
