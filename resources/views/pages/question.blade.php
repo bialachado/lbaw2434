@@ -82,7 +82,7 @@
         @else
             @foreach ($question->answers as $answer)
                 <div>
-                <p>{{ Str::limit($answer->content, 100) }}</p>
+                <p>{{$answer->content }}</p>
 
                 <small>
                     Posted by 
