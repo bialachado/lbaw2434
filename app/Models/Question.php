@@ -29,7 +29,9 @@ class Question extends Model
         'content', 
         'created_date', 
         'edited_date', 
-        'author_id'
+        'author_id',
+        'title_tsvectors',
+        'content_tsvectors'
     ];
 
     protected $dates = ['created_date', 'edited_date'];
@@ -93,31 +95,34 @@ class Question extends Model
 
     // Scope for full-text search
     public function scopeSearch(Builder $query, $term)
-    {
-        $term = preg_replace('/[^\w\sáàãâäéèêëíìîïóòôöúùûüç]/i', ' ', $term);
-        $term = trim($term);
-        $term = preg_replace('/(\&|\||:|!|-|\(|\))/', ' ', $term);
-        $term = preg_replace('/\s+/', ' | ', $term);
+{
+    // Sanitize and process the search term
+    $term = preg_replace('/[^\w\sáàãâäéèêëíìîïóòôöúùûüç]/i', ' ', $term);
+    $term = trim($term);
+    $term = preg_replace('/(\&|\||:|!|-|\(|\))/', ' ', $term);
+    $term = preg_replace('/\s+/', ' | ', $term);
 
-        if (empty($term)) {
-            session()->flash('error', 'Your search term is invalid or empty. Please try again with valid terms.');
-            return redirect()->route('search');
-        }
-
-        return $query->selectRaw(
-            "question.*, ts_rank(to_tsvector('portuguese', question.content), to_tsquery('portuguese', ?)) AS rank",
-            [$term]
-        )
-        ->join('answer_to_question', 'question.question_id', '=', 'answer_to_question.question_id') 
-        ->join('answer', 'answer_to_question.answer_id', '=', 'answer.answer_id')
-        ->whereRaw(
-            "(to_tsvector('portuguese', question.content) @@ to_tsquery('portuguese', ?)) OR 
-            (to_tsvector('portuguese', answer.content) @@ to_tsquery('portuguese', ?))",
-            [$term, $term]
-        )
-        ->distinct()
-        ->orderByDesc('rank');
+    if (empty($term)) {
+        session()->flash('error', 'Your search term is invalid or empty. Please try again with valid terms.');
+        return redirect()->route('search');
     }
+
+    return $query->selectRaw(
+        "question.*, 
+        ts_rank(question.title_tsvectors || question.content_tsvectors, to_tsquery('portuguese', ?)) AS rank"
+    , [$term])
+    ->leftJoin('answer_to_question', 'question.question_id', '=', 'answer_to_question.question_id')
+    ->leftJoin('answer', 'answer_to_question.answer_id', '=', 'answer.answer_id')
+    ->whereRaw(
+        "(question.title_tsvectors || question.content_tsvectors @@ to_tsquery('portuguese', ?)) OR 
+        (answer.answer_tsvectors @@ to_tsquery('portuguese', ?))",
+        [$term, $term]
+    )
+    ->distinct()
+    ->orderByDesc('rank');
+}
+
+    
 
     public function filterByTag($tagId)
     {

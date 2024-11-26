@@ -22,7 +22,8 @@ class Answer extends Model
         'content', 
         'created_date', 
         'edited_date', 
-        'verified'
+        'verified',
+        'answer_tsvectors'
     ];
 
     protected $dates = ['created_date', 'edited_date'];

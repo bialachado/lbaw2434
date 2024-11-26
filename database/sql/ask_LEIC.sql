@@ -318,11 +318,11 @@ CREATE INDEX idx_fts_users ON askLeic."user" USING GIN (to_tsvector('simple', re
 -- Enhances the searchability of tags and titles within the questions
 -- tag index w/o filter of question search that possess specific tags(looks with the id)
 
-ALTER TABLE askLeic.question ADD COLUMN tag_tsvectors TSVECTOR; --add the tsvector column for tags and titles in the question table
+ALTER TABLE askLeic.question ADD COLUMN title_tsvectors TSVECTOR; --add the tsvector column for tags and titles in the question table
 
 CREATE FUNCTION questions_tag_search_update() RETURNS TRIGGER AS $$ --populate ts vector
 BEGIN
-    NEW.tag_tsvectors = to_tsvector('portuguese', NEW.title);
+    NEW.title_tsvectors = to_tsvector('portuguese', NEW.title);
     RETURN NEW;
 END $$ LANGUAGE plpgsql;
 
@@ -331,14 +331,14 @@ BEFORE INSERT OR UPDATE ON askLeic.question
 FOR EACH ROW
 EXECUTE PROCEDURE questions_tag_search_update();
 
-CREATE INDEX idx_questions_tsvector ON askLeic.question USING GIN (tag_tsvectors);--gin index
+CREATE INDEX idx_questions_tsvector ON askLeic.question USING GIN (title_tsvectors);--gin index
 
 
--- index para procurar por titles das questions
-ALTER TABLE askLeic.question ADD COLUMN title_tsvectors TSVECTOR;
+-- index para procurar por content das questions
+ALTER TABLE askLeic.question ADD COLUMN content_tsvectors TSVECTOR;
 CREATE FUNCTION question_title_search_update() RETURNS TRIGGER AS $$
 BEGIN
-    NEW.title_tsvectors := to_tsvector('portuguese', NEW.content);
+    NEW.content_tsvectors = to_tsvector('portuguese', NEW.content);
     RETURN NEW;
 END $$ LANGUAGE plpgsql;
 
@@ -347,7 +347,28 @@ CREATE TRIGGER question_title_search_update
 BEFORE INSERT OR UPDATE ON askLeic.question
 FOR EACH ROW
 EXECUTE PROCEDURE question_title_search_update();
-CREATE INDEX idx_question_title_tsvector ON askLeic.question USING GIN (title_tsvectors);
+CREATE INDEX idx_question_title_tsvector ON askLeic.question USING GIN (content_tsvectors);
+
+
+
+ALTER TABLE askLeic.answer ADD COLUMN answer_tsvectors TSVECTOR;
+CREATE FUNCTION answer_search_update() RETURNS TRIGGER AS $$
+BEGIN
+    NEW.answer_tsvectors = to_tsvector('portuguese', NEW.content);
+    RETURN NEW;
+END $$ LANGUAGE plpgsql;
+
+
+CREATE TRIGGER answer_search_update
+BEFORE INSERT OR UPDATE ON askLeic.answer
+FOR EACH ROW
+EXECUTE PROCEDURE answer_search_update();
+CREATE INDEX idx_answer_tsvector ON askLeic.answer USING GIN (answer_tsvectors);
+
+
+
+
+
 
 ------------------------------------------------
 -- TRIGGERS
