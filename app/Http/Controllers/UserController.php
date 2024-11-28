@@ -135,6 +135,26 @@ class UserController extends Controller
     }
 
 
+    public function updateProfilePicture(Request $request)
+    {
+        $request->validate([
+            'profile_picture' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ]);
+
+        $user = auth()->user(); 
+
+        if ($request->hasFile('profile_picture')) 
+        {
+            $file = $request->file('profile_picture');
+            $imageData = file_get_contents($file);
+
+            $user->profile_picture = $imageData;
+            $user->save();
+        }
+        
+        return redirect()->back()->with('success', 'Profile picture updated successfully.');
+    }
+
 
 
 }

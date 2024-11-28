@@ -8,6 +8,16 @@
 <div class="user-profile-container">
     <h1 class="profile-title">{{ $title }}</h1>
 
+    @if(auth()->user()->profile_picture)
+        <img src="{{ asset('storage/' . auth()->user()->profile_picture) }}" alt="Profile Picture">
+    @else
+        <form action="{{ route('user.updateProfilePicture') }}" method="POST" enctype="multipart/form-data">
+            @csrf
+            <input type="file" name="profile_picture" required>
+            <button type="submit">Upload</button>
+        </form>
+    @endif
+
     <!-- My Info Section -->
     <div class="container-box">
         <h2>

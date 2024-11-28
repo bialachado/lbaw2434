@@ -108,3 +108,6 @@ Route::get('/userAdministration',[UserController::class, 'index'])->name('user_a
 Route::post('/users/create', [UserController::class, 'create'])->name('users.create');//create
 Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');//delete
 Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');//edit
+
+
+Route::post('/profile-picture', [UserController::class, 'updateProfilePicture'])->name('user.updateProfilePicture');//addpfpic
