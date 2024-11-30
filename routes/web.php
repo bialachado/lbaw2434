@@ -112,3 +112,4 @@ Route::put('/users/{user}', [UserController::class, 'update'])->name('users.upda
 
 
 Route::post('/user/{id}/tags', [UserProfileController::class, 'addTags'])->name('user.addTags');
+Route::get('/myFeed', [QuestionController::class, 'myFeed'])->name('myFeed');

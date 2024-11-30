@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Question;
 use App\Models\User;
 use App\Models\Tag;
+use Illuminate\Support\Facades\Auth;
 
 class QuestionController extends Controller
 
@@ -185,5 +186,29 @@ class QuestionController extends Controller
     
         return view('pages.homePage', compact('title', 'latestQuestions', 'allTags'));
     }
+
+
+    public function myFeed()
+{
+    $user = Auth::user();
+
+    $followedTags = $user->followedTags->pluck('tag_id');
+
+    $feedQuestions = Question::whereHas('tags', function ($query) use ($followedTags) {
+        $query->whereIn('askleic.tag.tag_id', $followedTags);
+    })
+    ->with('tags') 
+    ->orderBy('created_date', 'desc') 
+    ->get();
+
+    $allTags = Tag::all();
+
+    return view('pages.myFeed', [
+        'feedQuestions' => $feedQuestions,
+        'allTags' => $allTags,
+        'followedTags' => $user->followedTags, // Adiciona as tags seguidas à view
+        'title' => 'My Feed',
+    ]);
+}
 
 }

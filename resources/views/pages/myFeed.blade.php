@@ -173,13 +173,18 @@ body {
 <div class="container">
     <!-- Tags Column -->
     <div class="tags-column">
-        <h3>Explore Tags</h3>
+        <h3>My Tags</h3>
         <ul>
-            @foreach ($allTags as $tag)
-                <li><a href="{{ route('questions.filterByTags', ['tags' => [$tag->tag_id]]) }}">{{ $tag->acronym }}</a></li>
-            @endforeach
+            @if ($followedTags->isEmpty())
+                <p>You are not following any tags.</p>
+            @else
+                @foreach ($followedTags as $tag)
+                    <li><a href="{{ route('questions.filterByTags', ['tags' => [$tag->tag_id]]) }}">{{ $tag->acronym }}</a></li>
+                @endforeach
+            @endif
         </ul>
     </div>
+
 
     <!-- Questions Column -->
     <div class="questions-column">
@@ -244,29 +249,28 @@ body {
         </div>
 
         <!-- Personalised Feed -->
-<div class="questions">
-    @if ($feedQuestions->isEmpty())
-        <p>No questions available in your feed at the moment.</p>
-    @else
-        <ul>
-            @foreach ($feedQuestions as $question)
-                <li>
-                    <div class="tags">
-                        @foreach ($question->tags as $tag)
-                            <span>{{ $tag->acronym }} ({{ $tag->full_name }})</span>
-                        @endforeach
-                    </div>
-                    <a href="{{ url('/questions/' . $question->question_id) }}">
-                        <h3>{{ $question->title }}</h3>
-                    </a>
-                    <p>{{ Str::limit($question->content, 100) }}</p>
-                    <small>Posted on: {{ $question->created_date }}</small>
-                </li>
-            @endforeach
-        </ul>
-    @endif
-</div>
-
+        <div class="questions">
+            @if ($feedQuestions->isEmpty())
+                <p>No questions available for the tags you follow.</p>
+            @else
+                <ul>
+                    @foreach ($feedQuestions as $question)
+                        <li>
+                            <div class="tags">
+                                @foreach ($question->tags as $tag)
+                                    <span>{{ $tag->acronym }} ({{ $tag->full_name }})</span>
+                                @endforeach
+                            </div>
+                            <a href="{{ route('question.show', $question->question_id) }}">
+                                <h3>{{ $question->title }}</h3>
+                            </a>
+                            <p>{{ Str::limit($question->content, 100) }}</p>
+                            <small>Posted on: {{ $question->created_date }}</small>
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
+        </div>
     </div>
 </div>
 
