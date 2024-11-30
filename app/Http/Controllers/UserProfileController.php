@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\Tag; // Adiciona esta linha
 
 class UserProfileController extends Controller
 {
@@ -22,6 +23,7 @@ class UserProfileController extends Controller
     // Exibe o perfil do user
     public function showUserProfile($id)
 {
+    /*
     $user = User::findOrFail($id);
     
     // Check if the profile being viewed is the logged-in user's own profile
@@ -34,6 +36,18 @@ class UserProfileController extends Controller
     return view('pages.userProfile')->with([
         'title' => $title,
         'user' => $user,
+    ]);
+    */
+    $user = User::with(['followedTags', 'questions', 'answers'])->findOrFail($id);
+    $tags = Tag::all(); // Todas as tags disponíveis
+
+    // Define o título da página dinamicamente
+    $title = auth()->id() == $id ? "My Profile" : "{$user->first_name} {$user->last_name}'s Profile";
+
+    return view('pages.userProfile', [
+        'title' => $title,
+        'user' => $user,
+        'tags' => $tags,
     ]);
 }
 
@@ -126,6 +140,23 @@ public function showUserAnswers()
 
         return view('profile', compact('user', 'answers'));
     }
+
+    
+    public function addTags(Request $request, $id)
+{
+    if (auth()->id() != $id) {
+        abort(403, 'Access denied');
+    }
+
+    $user = User::findOrFail($id);
+
+    // Atualizar as tags seguidas pelo utilizador
+    $tags = $request->input('tags', []); // Tags selecionadas
+    $user->followedTags()->sync($tags); // Sincroniza as tags no banco de dados
+
+    return redirect()->route('userProfile', ['id' => $id])
+        ->with('success', 'Tags updated successfully!');
+}
 
 
 }

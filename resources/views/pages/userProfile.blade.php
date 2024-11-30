@@ -247,6 +247,71 @@
     @endif
 </div>
 
+
+<!-- Followed Tags Section -->
+<div class="container-box">
+        <h2>
+            @if(auth()->id() == $user->user_id)
+            Followed Tags
+            @else
+            Tags Followed by {{ $user->first_name }} {{ $user->last_name }}
+            @endif
+        </h2>
+
+        @forelse ($user->followedTags as $tag)
+        <div class="tag-item">
+            <p class="tag-name"><strong>{{ $tag->full_name }}</strong> ({{ $tag->acronym }})</p>
+        </div>
+        <hr>
+        @empty
+        <p>You're not currently following any tag!</p>
+        @endforelse
+
+        <!-- Button to Add Tags -->
+        @if(auth()->id() == $user->user_id)
+        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addTagModal">
+            +
+        </button>
+        @endif
+    </div>
+
+    <!-- Modal for Adding Tags -->
+<div class="modal fade" id="addTagModal" tabindex="-1" role="dialog" aria-labelledby="addTagModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addTagModalTitle">Add New Tags</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form method="POST" action="{{ route('user.addTags', ['id' => $user->user_id]) }}">
+                @csrf
+                <div class="modal-body">
+                    <p>Select tags you want to follow:</p>
+                    <div class="form-group">
+                        @foreach ($tags as $tag)
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="tags[]" value="{{ $tag->tag_id }}" 
+                            id="tag{{ $tag->tag_id }}" 
+                            {{ $user->followedTags->contains($tag) ? 'checked' : '' }}>
+                            <label class="form-check-label" for="tag{{ $tag->tag_id }}">
+                                {{ $tag->full_name }} ({{ $tag->acronym }})
+                            </label>
+                        </div>
+                        @endforeach
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
 <!-- My Questions Section -->
 <div class="container-box">
     <h2>

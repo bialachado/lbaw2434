@@ -65,4 +65,15 @@ class VoteController extends Controller
         ], 201);
     }
         */
+
+        public function addTags(Request $request, $id)
+{
+    $user = User::findOrFail($id);
+
+    // Atualizar as tags seguidas pelo utilizador
+    $user->followedTags()->sync($request->input('tags', [])); // Sincroniza as tags selecionadas
+
+    return redirect()->back()->with('success', 'Tags updated successfully!');
+}
+
 }

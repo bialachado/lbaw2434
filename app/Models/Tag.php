@@ -45,5 +45,16 @@ class Tag extends Model
         );
     }
 
+
+    public function followers()
+    {
+        return $this->belongsToMany(
+            User::class,
+            'askleic.user_follows_tag', 
+            'tag_id',           
+            'user_id'           
+        );
+    }
+
     
 }

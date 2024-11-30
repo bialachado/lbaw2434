@@ -117,4 +117,16 @@ class User extends Authenticatable
             [$term]
         );
     }
+
+
+    public function followedTags()
+    {
+        return $this->belongsToMany(
+            Tag::class,
+            'askleic.user_follows_tag', 
+            'user_id',          
+            'tag_id'            
+        );
+    }
+
 }

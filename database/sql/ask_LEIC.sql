@@ -268,6 +268,13 @@ CREATE TABLE user_has_notification ( -- R26
 );
 
 
+CREATE TABLE user_follows_tag (
+    user_id INTEGER NOT NULL,
+    tag_id INTEGER NOT NULL,
+    PRIMARY KEY (user_id, tag_id),
+    FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (tag_id) REFERENCES askLeic.tag(tag_id) ON DELETE CASCADE
+);
 
 
 
