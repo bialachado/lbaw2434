@@ -1,44 +1,15 @@
 @extends('layouts.app')
+@section('content')
+
+
+<!-- CSS  -->
 <head>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
 </head>
-@section('content')
 
-<style>
-.btn.btn-warning {
-    background-color: #8C0000; /* Cor vermelha (#8C0000) */
-    color: white; /* Texto branco */
-    border: 1px solid #8C0000; /* Borda vermelha */
-    padding: 10px 20px; /* Espaçamento interno */
-    border-radius: 5px; /* Bordas arredondadas */
-    text-decoration: none; /* Remove underline */
-    display: inline-block;
-    font-weight: bold;
-}
+<link href="{{ url('css/question.css') }}" rel="stylesheet">
 
-/* Botão Edit Answer: cor cinza escuro após hover */
-.btn.btn-warning:hover {
-    background-color: #555555; /* Cor de fundo cinza escuro */
-    border-color: #555555; /* Borda cinza escuro */
-}
-
-/* Tags: cor de fundo cinza */
-.tag {
-    background-color: #f5f5f5; /* Cor de fundo cinza claro */
-    color: #555555; /* Cor do texto cinza escuro */
-    border-radius: 5px; /* Bordas arredondadas */
-    padding: 5px 10px; /* Espaçamento interno */
-    margin: 3px;
-    font-size: 0.9em; /* Tamanho de fonte ajustado */
-}
-
-.tag:hover {
-    background-color: #e0e0e0; /* Escurece um pouco no hover */
-}
-
-
-</style>
-
+<!-- HTML  -->
 <head>
     <link rel="stylesheet" href="{{ asset('css/confirm.css') }}">
     <script src="{{ asset('js/confirm.js') }}"></script>
