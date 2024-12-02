@@ -123,6 +123,27 @@
         background-color: #990033;
     }
 
+    .floating-button {
+    position: fixed;
+    bottom: 80px; /* Adjust this to be above your footer (footer height + spacing) */
+    right: 20px;
+    z-index: 1000;
+    background-color: #800020; /* Bordeaux color */
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 50px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: background-color 0.3s ease;
+    font-size: large;
+}
+
+    .floating-button:hover {
+        background-color: #a00030; /* Slightly lighter bordeaux on hover */
+        color: #fff;
+        text-decoration: none;
+}
+
     /* Question List Column */
     .questions-column {
         flex: 3;
@@ -197,10 +218,6 @@
     <!-- Tags Column -->
 
     <div class="tags-column">
-        <div class="buttons-section">
-            <!-- Button to trigger the modal -->
-            <a href="#" class="btn btn-bordeaux" data-toggle="modal" data-target="#exampleModalCenter">Filter By Tag</a>
-        </div>
         <h3>Explore Tags</h3>
         <ul>
             @foreach ($allTags as $tag)
@@ -225,7 +242,7 @@
             <a href="#" class="btn btn-bordeaux" data-toggle="modal" data-target="#exampleModalCenter">Filter By Tag</a>
             <!-- Button to create a new question -->
             @auth
-            <a href="{{ route('questions.create') }}" class="btn btn-bordeaux">Create a New Question</a>
+            <a href="{{ route('questions.create') }}"  class="btn btn-bordeaux floating-button">New Question</a>
             @if (auth()->user()->isAdmin())
             <a href="{{ route('user_administration') }}" class="btn btn-bordeaux">Administer Users</a>
             @endif

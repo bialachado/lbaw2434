@@ -194,7 +194,6 @@ body {
             <a href="{{ route('myFeed') }}" class="{{ request()->routeIs('myFeed') ? 'active' : '' }}">My Feed</a>
         </div>
 
-        <h1>{{ $title }}</h1>
 
         <!-- Buttons Section -->
         <div class="buttons-section">
