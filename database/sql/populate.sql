@@ -135,11 +135,11 @@ VALUES
 (15);
 
 
-INSERT INTO askLeic.verified_user (user_id, degree, school)
+INSERT INTO askLeic.verified_user (user_id, degree, school,status)
 VALUES
-(1, 'Licenciatura em Engenharia Informática', 'Universidade do Porto'),
-(2, 'Mestrado em Ciência da Computação', 'Universidade de Lisboa'),
-(3, 'Licenciatura em Sistemas de Informação', 'Universidade do Porto');
+(1, 'Licenciatura em Engenharia Informática', 'Universidade do Porto',TRUE),
+(2, 'Mestrado em Ciência da Computação', 'Universidade de Lisboa', TRUE),
+(3, 'Licenciatura em Sistemas de Informação', 'Universidade do Porto', TRUE);
 
 
 

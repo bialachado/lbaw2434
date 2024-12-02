@@ -426,7 +426,46 @@
     <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#deleteAccoutModal">
         Delete Account
     </button>
-</div>                            
 </div>
+<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#verificationModal">
+    Apply for Verification
+</button>
+
+<div class="modal fade" id="verificationModal" tabindex="-1" role="dialog" aria-labelledby="verificationModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="verificationModalLabel">Apply for Verification</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form action="{{ route('user.applyForVerification') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <div class="form-group">
+                        <label for="degree">Degree:</label>
+                        <input type="text" class="form-control" name="degree" id="degree" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="school">School:</label>
+                        <input type="text" class="form-control" name="school" id="school" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="id_picture">Upload ID (proof of teaching):</label>
+                        <input type="file" class="form-control-file" name="id_picture" id="id_picture" required>
+                    </div>
+                    <button type="submit" class="btn btn-success mt-3">Submit Application</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+
+
+
+
 
 @endsection

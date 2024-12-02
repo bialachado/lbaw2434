@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Hash;
 use App\Models\AdminUser;
 use App\Models\ModeratorUser;
+use App\Models\VerifiedUser;
 use Illuminate\Http\Request;
 use App\Models\User; 
 use Illuminate\Support\Facades\Storage;
@@ -137,31 +138,31 @@ class UserController extends Controller
     }
 
 
-    public function updateProfilePicture(Request $request)
+    public function applyForVerification(Request $request)
     {
         $request->validate([
-            'profile_picture' => 'required|image|mimes:jpg,png,jpeg,gif|max:2048',
+            'degree' => 'required|string|max:255',
+            'school' => 'required|string|max:255',
+            'id_picture' => 'required|image|mimes:jpg,png,jpeg|max:2048',
         ]);
 
         $user = auth()->user();
 
-        if ($request->hasFile('profile_picture')) {
-            // Delete old profile picture if it exists
-            if (!empty($user->profile_picture) && Storage::disk('public')->exists($user->profile_picture)) {
-                Storage::disk('public')->delete($user->profile_picture);
-            }
-            
-
-            // Store the new file and get the path
-            $path = $request->file('profile_picture')->store('profile_pictures', 'public');
-
-            // Save the new path to the user's profile
-            $user->profile_picture = $path;
-            $user->save();
-
-            return redirect()->route('userProfile', ['id' => auth()->user()->user_id])->with('success', 'Profile picture updated!');
+        if (VerifiedUser::where('user_id', $user->user_id)->exists()) {
+            return redirect()->back()->with('error', 'You have already applied for verification.');
         }
 
-        return redirect()->route('userProfile')->with('error', 'No file uploaded.');
+        $path = $request->file('id_picture')->store('id_pictures', 'public');
+
+        VerifiedUser::create([
+            'user_id' => $user->user_id,
+            'degree' => $request->degree,
+            'school' => $request->school,
+            'id_picture' => $path, // Ensure correct field name
+            'status' => false,
+        ]);
+
+        return redirect()->route('userProfile', ['id' => $user->user_id])
+            ->with('success', 'Verification application submitted successfully!');
     }
 }

@@ -117,3 +117,5 @@ Route::get('/myFeed', [QuestionController::class, 'myFeed'])->name('myFeed');
 
 
 Route::post('/profile-picture', [UserController::class, 'updateProfilePicture'])->name('user.updateProfilePicture');//addpfpic
+
+Route::post('/apply-for-verification', [UserController::class, 'applyForVerification'])->name('user.applyForVerification');//ask for verified

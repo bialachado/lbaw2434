@@ -18,6 +18,8 @@ class VerifiedUser extends Model
         'user_id',
         'degree',
         'school',
+        'id_picture',
+        'status',
     ];
 
     public function user()

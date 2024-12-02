@@ -130,4 +130,31 @@ class User extends Authenticatable
         );
     }
 
+    public function applyForVerification(Request $request)
+    {
+        $request->validate([
+            'degree' => 'required|string|max:255',
+            'school' => 'required|string|max:255',
+            'id_picture' => 'required|image|mimes:jpg,png,jpeg|max:2048',
+        ]);
+
+        $user = auth()->user();
+
+        if (VerifiedUser::where('user_id', $user->user_id)->exists()) {
+            return redirect()->back()->with('error', 'You have already applied for verification.');
+        }
+
+        $path = $request->file('id_picture')->store('id_pictures', 'public');
+
+        VerifiedUser::create([
+            'user_id' => $user->user_id,
+            'degree' => $request->degree,
+            'school' => $request->school,
+            'id_picture' => $path,
+            'status' => false,
+        ]);
+
+        return redirect()->route('userProfile', ['id' => $user->user_id])
+            ->with('success', 'Verification application submitted successfully!');
+    }
 }

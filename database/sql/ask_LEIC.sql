@@ -86,15 +86,12 @@ CREATE TABLE moderator ( -- R03
     FOREIGN KEY (moderator_id) REFERENCES askLeic."user"(user_id) ON DELETE CASCADE
 );
 
-CREATE TABLE authenticated_user ( -- R04
-    user_id INTEGER PRIMARY KEY NOT NULL,
-    FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id) ON DELETE CASCADE
-);
-
 CREATE TABLE verified_user ( -- R05
     user_id INTEGER PRIMARY KEY NOT NULL,
     degree TEXT NOT NULL,
     school TEXT NOT NULL,
+    status BOOLEAN NOT NULL DEFAULT FALSE,
+    id_picture TEXT,
     FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id) ON DELETE CASCADE
 );
 
