@@ -33,6 +33,7 @@ class User extends Authenticatable
         'email',
         'password',
         'description',
+        'profile_picture',
     ];
 
     // Oculta estes campos na serialização

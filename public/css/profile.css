@@ -75,6 +75,38 @@ body {
 
 
 
+.profile-container {
+    display: flex;
+    align-items: flex-start; /* Align items at the top */
+    gap: 20px; /* Space between profile picture and user info */
+}
+
+.profile-pic {
+    flex-shrink: 0;
+    width: 150px;
+    height: 150px;
+    text-align: center;
+}
+
+.profile-pic img.actual-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+    margin-top: 13px; /* Adjust this value to move the image lower */
+    border: 2px solid #ddd; /* Light grey border */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Optional shadow */
+}
+
+
+
+
+#info-user {
+    flex-grow: 1; /* Allow the info section to take up remaining space */
+}
+
+
 /* Responsividade */
 @media (max-width: 768px) {
     .user-profile-container {

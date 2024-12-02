@@ -8,6 +8,9 @@
 <div class="user-profile-container">
     <h1 class="profile-title">{{ $title }}</h1>
 
+    
+
+
     <!-- My Info Section -->
     <div class="container-box">
         <h2>
@@ -18,14 +21,44 @@
             @endif
         </h2>
         @if($user)
-        <p><strong>Nome:</strong> {{ $user->first_name ?? 'N/A' }} {{ $user->last_name ?? 'N/A' }}</p>
-        <p><strong>Username:</strong> {{ $user->name ?? 'N/A' }}</p>
-        <p><strong>Email:</strong> {{ $user->email ?? 'N/A' }}</p>
-        <p><strong>Descrição:</strong> {{ $user->description ?? 'Olá! Ainda não tenho descrição.' }}</p>
-
+        <div class="profile-container">
+            <div class="profile-pic">
+                <img class="actual-image" src="{{ asset('storage/' . $user->profile_picture) }}" alt="Profile Picture">
+            </div>
+            <div id="info-user">
+                <p><strong>Nome:</strong> {{ $user->first_name ?? 'N/A' }} {{ $user->last_name ?? 'N/A' }}</p>
+                <p><strong>Username:</strong> {{ $user->name ?? 'N/A' }}</p>
+                <p><strong>Email:</strong> {{ $user->email ?? 'N/A' }}</p>
+                <p><strong>Descrição:</strong> {{ $user->description ?? 'Olá! Ainda não tenho descrição.' }}</p>
+            </div>  
+        </div>
         <!-- Show these buttons only if the logged-in user is viewing their own profile -->
         @if(auth()->id() == $user->user_id)
 
+        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#changeImageModal">
+            Change Image
+        </button>
+
+        <div class="modal fade" id="changeImageModal" tabindex="-1" role="dialog" aria-labelledby="changeImageModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="changeImageModalLabel">Change Profile Picture</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form action="{{ route('user.updateProfilePicture') }}" method="POST" enctype="multipart/form-data">
+                            @csrf
+                            <label for="profile_picture">Select a new profile picture:</label>
+                            <input type="file" name="profile_picture" id="profile_picture" required>
+                            <button type="submit" class="btn btn-success mt-3">Update</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
         <!-- Button to Launch Edit Profile Modal -->
         <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#editProfileModal">
             Edit Profile
