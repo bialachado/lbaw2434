@@ -72,7 +72,7 @@ CREATE TABLE "user" ( -- R01 -- as aspas significa que e case sensitive
     email TEXT UNIQUE NOT NULL,
     password TEXT NOT NULL CHECK (LENGTH(password) >= 6),
     description TEXT CHECK (LENGTH(description) <= 150),
-    profile_picture BYTEA
+    profile_picture TEXT
 );
 
 CREATE TABLE admin ( -- R02

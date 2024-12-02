@@ -9,14 +9,27 @@
     <h1 class="profile-title">{{ $title }}</h1>
 
     @if(auth()->user()->profile_picture)
-        <img src="{{ asset('storage/' . auth()->user()->profile_picture) }}" alt="Profile Picture">
+        <div>
+            <p>Current Profile Picture:</p>
+            <img src="{{ asset('storage/' . auth()->user()->profile_picture) }}" alt="Profile Picture" style="width: 150px; height: 150px; border-radius: 50%;">
+            <form action="{{ route('user.updateProfilePicture') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                <label for="profile_picture">Update Profile Picture:</label>
+                <input type="file" name="profile_picture" id="profile_picture" required>
+                <button type="submit">Update</button>
+            </form>
+        </div>
     @else
-        <form action="{{ route('user.updateProfilePicture') }}" method="POST" enctype="multipart/form-data">
-            @csrf
-            <input type="file" name="profile_picture" required>
-            <button type="submit">Upload</button>
-        </form>
+        <div>
+            <p>No Profile Picture Found. Upload One Below:</p>
+            <form action="{{ route('user.updateProfilePicture') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                <input type="file" name="profile_picture" required>
+                <button type="submit">Upload</button>
+            </form>
+        </div>
     @endif
+
 
     <!-- My Info Section -->
     <div class="container-box">

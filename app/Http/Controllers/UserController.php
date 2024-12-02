@@ -7,6 +7,7 @@ use App\Models\AdminUser;
 use App\Models\ModeratorUser;
 use Illuminate\Http\Request;
 use App\Models\User; 
+use Illuminate\Support\Facades\Storage;
 
 class UserController extends Controller
 {
@@ -78,6 +79,7 @@ class UserController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'profile_picture'=> 'profile_pictures/default-profile.jpg',
         ]);
         
         
@@ -138,23 +140,28 @@ class UserController extends Controller
     public function updateProfilePicture(Request $request)
     {
         $request->validate([
-            'profile_picture' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'profile_picture' => 'required|image|mimes:jpg,png,jpeg,gif|max:2048',
         ]);
 
-        $user = auth()->user(); 
+        $user = auth()->user();
 
-        if ($request->hasFile('profile_picture')) 
-        {
-            $file = $request->file('profile_picture');
-            $imageData = file_get_contents($file);
+        if ($request->hasFile('profile_picture')) {
+            // Delete old profile picture if it exists
+            if (!empty($user->profile_picture) && Storage::disk('public')->exists($user->profile_picture)) {
+                Storage::disk('public')->delete($user->profile_picture);
+            }
+            
 
-            $user->profile_picture = $imageData;
+            // Store the new file and get the path
+            $path = $request->file('profile_picture')->store('profile_pictures', 'public');
+
+            // Save the new path to the user's profile
+            $user->profile_picture = $path;
             $user->save();
+
+            return redirect()->route('userProfile', ['id' => auth()->user()->user_id])->with('success', 'Profile picture updated!');
         }
-        
-        return redirect()->back()->with('success', 'Profile picture updated successfully.');
+
+        return redirect()->route('userProfile')->with('error', 'No file uploaded.');
     }
-
-
-
 }
