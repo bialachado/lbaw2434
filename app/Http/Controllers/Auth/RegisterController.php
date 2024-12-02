@@ -61,7 +61,8 @@ class RegisterController extends Controller
             'last_name' => 'USER',
             'name' => $request->name,
             'email' => $request->email,
-            'password' => Hash::make($request->password)
+            'password' => Hash::make($request->password),
+            'profile_picture'=> 'profile_pictures/default-profile.jpg',
         ]);
 
         $credentials = $request->only('email', 'password');
