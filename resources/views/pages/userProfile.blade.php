@@ -8,27 +8,7 @@
 <div class="user-profile-container">
     <h1 class="profile-title">{{ $title }}</h1>
 
-    @if(auth()->user()->profile_picture)
-        <div>
-            <p>Current Profile Picture:</p>
-            <img src="{{ asset('storage/' . auth()->user()->profile_picture) }}" alt="Profile Picture" style="width: 150px; height: 150px; border-radius: 50%;">
-            <form action="{{ route('user.updateProfilePicture') }}" method="POST" enctype="multipart/form-data">
-                @csrf
-                <label for="profile_picture">Update Profile Picture:</label>
-                <input type="file" name="profile_picture" id="profile_picture" required>
-                <button type="submit">Update</button>
-            </form>
-        </div>
-    @else
-        <div>
-            <p>No Profile Picture Found. Upload One Below:</p>
-            <form action="{{ route('user.updateProfilePicture') }}" method="POST" enctype="multipart/form-data">
-                @csrf
-                <input type="file" name="profile_picture" required>
-                <button type="submit">Upload</button>
-            </form>
-        </div>
-    @endif
+    
 
 
     <!-- My Info Section -->
@@ -41,6 +21,19 @@
             @endif
         </h2>
         @if($user)
+        <div class="profile-pic">
+            <p>Current Profile Picture:</p>
+            <img class="actual-image" src="{{ asset('storage/' . $user->profile_picture) }}" alt="Profile Picture" style="width: 150px; height: 150px; border-radius: 50%;">
+            
+            @if(auth()->user()->id == $user->user_id)
+                <form action="{{ route('user.updateProfilePicture') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <label for="profile_picture">Update Profile Picture:</label>
+                    <input type="file" name="profile_picture" id="profile_picture" required>
+                    <button type="submit">Update</button>
+                </form>
+            @endif
+        </div>
         <p><strong>Nome:</strong> {{ $user->first_name ?? 'N/A' }} {{ $user->last_name ?? 'N/A' }}</p>
         <p><strong>Username:</strong> {{ $user->name ?? 'N/A' }}</p>
         <p><strong>Email:</strong> {{ $user->email ?? 'N/A' }}</p>
