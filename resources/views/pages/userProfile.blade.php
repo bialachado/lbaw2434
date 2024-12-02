@@ -267,8 +267,6 @@
     </div>
 
 
-  
-
     <!-- DELETE ACCOUNT Modal -->
     <div class="modal fade" id="deleteAccoutModal" tabindex="-1" role="dialog" aria-labelledby="deleteAccoutModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -291,6 +289,7 @@
                     <button type="submit" class="btn btn-primary">
                         <i class="fas fa-trash"></i> Delete
                     </button>
+                    </form>
                 </div>
             </div>
         </div>
