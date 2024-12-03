@@ -67,8 +67,8 @@ CREATE TYPE report_types AS ENUM ('answer_report', 'question_report');
 CREATE TABLE "user" ( -- R01 -- as aspas significa que e case sensitive
     user_id SERIAL PRIMARY KEY NOT NULL,
     name TEXT UNIQUE NOT NULL CHECK (LENGTH(name) BETWEEN 3 AND 20),
-    first_name TEXT,
-    last_name TEXT,
+    first_name TEXT  CHECK (LENGTH(first_name) <= 20),
+    last_name TEXT  CHECK (LENGTH(last_name) <= 20),
     email TEXT UNIQUE NOT NULL,
     password TEXT NOT NULL CHECK (LENGTH(password) >= 6),
     description TEXT CHECK (LENGTH(description) <= 150),

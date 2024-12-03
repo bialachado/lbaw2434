@@ -115,46 +115,63 @@ class UserController extends Controller
 
     public function update(Request $request, $id)
     {
-        if (auth()->id() != $id) {
-            abort(403, 'Access denied');
-        }
-
-        // Mensagens para validação
+        // Custom error messages
         $messages = [
             'name.required' => 'The username is required.',
-            'name.max' => 'The username must not exceed 50 characters.',
+            'name.max' => 'The username must not exceed 20 characters.',
+            'name.min' => 'The username must be at least 3 characters.',
             'email.required' => 'The email address is required.',
             'email.email' => 'Please provide a valid email address.',
             'email.unique' => 'The email address is already in use.',
+            'first_name.max' => 'The first name must not exceed 20 characters.',
+            'last_name.max' => 'The last name must not exceed 20 characters.',
             'description.max' => 'The description must not exceed 150 characters.',
+            'password.min' => 'The password must be at least 6 characters.',
+            'password.confirmed' => 'The password confirmation does not match.',
+            'password_confirmation.required' => 'Password confirmation is required.',
         ];
-
+    
+        // Validation rules
         $request->validate([
-            'first_name' => 'nullable|string|max:50',
-            'last_name' => 'nullable|string|max:50',
             'name' => [
-                    'required',
-                    'string',
-                    'max:250',
-                    'regex:/^[\w\sáàãâäéèêëíìîïóòôöúùûüç\.\-_]+$/i',
-                    'unique:user,name,' . $id . ',user_id', 
-                ] ,
+                'required',
+                'string',
+                'min:3',
+                'max:20',
+                'regex:/^[\w\sáàãâäéèêëíìîïóòôöúùûüç\.\-_]+$/i',
+                'unique:user,name,' . $id . ',user_id',
+            ],
             'email' => 'required|email|max:250|unique:user,email,' . $id . ',user_id',
+            'first_name' => 'nullable|string|max:20',
+            'last_name' => 'nullable|string|max:20',
             'description' => 'nullable|string|max:150',
+            'password' => 'nullable|string|min:6|confirmed', // Password validation (optional)
         ], $messages);
-
+    
+        // Find the user by ID
         $user = User::findOrFail($id);
-
-        $user->update([
-            'first_name' => $request->first_name,
-            'last_name' => $request->last_name,
+    
+        // Prepare data to update
+        $updateData = [
             'name' => $request->name,
             'email' => $request->email,
+            'first_name' => $request->first_name,
+            'last_name' => $request->last_name,
             'description' => $request->description,
-        ]);
-
+        ];
+    
+        // If password is provided, hash and update it
+        if ($request->filled('password')) {
+            $updateData['password'] = Hash::make($request->password);
+        }
+    
+        // Update user details
+        $user->update($updateData);
+    
         return redirect()->route('user_administration')->with('success', 'User updated successfully!');
     }
+    
+    
 
 
     public function updateProfilePicture(Request $request)

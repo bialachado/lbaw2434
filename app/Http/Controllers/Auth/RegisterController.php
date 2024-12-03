@@ -33,7 +33,8 @@ class RegisterController extends Controller
             'name' => [
                 'required',
                 'string',
-                'max:250',
+                'min:3', 
+                'max:20', 
                 'regex:/^[\w\sáàãâäéèêëíìîïóòôöúùûüç\.\-_]+$/i',
                 'unique:user,name',
             ],

@@ -234,6 +234,44 @@
          </script>
         @enderror
     </div>
+    
+<!-- Password -->
+<div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" class="form-control @error('password') is-invalid @enderror"
+            id="password" name="password"
+            placeholder="Enter a new password (optional)"
+            value="{{ old('password') }}" autocomplete="new-password">
+        @error('password')
+        <span class="invalid-feedback">{{ $message }}</span>
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Invalid password',
+                text: "{{ $message }}",
+            });
+        </script>
+        @enderror
+    </div>
+
+    <!-- Confirm Password -->
+    <div class="form-group">
+        <label for="password_confirmation">Confirm Password</label>
+        <input type="password" class="form-control @error('password_confirmation') is-invalid @enderror"
+            id="password_confirmation" name="password_confirmation" 
+            placeholder="Confirm your password" 
+            value="{{ old('password_confirmation') }}" autocomplete="new-password">
+        @error('password_confirmation')
+        <span class="invalid-feedback">{{ $message }}</span>
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Invalid password confirmation',
+                text: "{{ $message }}",
+            });
+        </script>
+        @enderror
+    </div>
 
     <!-- Description -->
     <div class="form-group">
