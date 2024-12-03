@@ -157,4 +157,10 @@ class User extends Authenticatable
         return redirect()->route('userProfile', ['id' => $user->user_id])
             ->with('success', 'Verification application submitted successfully!');
     }
+
+    public function isVerificationPending()
+    {
+        $verifiedUser = $this->verifiedUser;  // Assuming the relation is defined properly
+        return $verifiedUser && !$verifiedUser->status;
+    }
 }

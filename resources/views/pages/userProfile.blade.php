@@ -427,40 +427,51 @@
         Delete Account
     </button>
 </div>
-<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#verificationModal">
-    Apply for Verification
+<button type="button" 
+    class="btn btn-primary {{ auth()->user()->isVerificationPending() ? 'pending' : '' }}" 
+    data-toggle="modal" 
+    data-target="#verificationModal" 
+    {{ auth()->user()->isVerificationPending() ? 'disabled' : '' }}>
+    @if(auth()->user()->isVerificationPending())
+        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Pending Review
+    @else
+        Apply for Verification
+    @endif
 </button>
 
+<!-- Modal for applying for verification -->
 <div class="modal fade" id="verificationModal" tabindex="-1" role="dialog" aria-labelledby="verificationModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="verificationModalLabel">Apply for Verification</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
             </div>
             <div class="modal-body">
                 <form action="{{ route('user.applyForVerification') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="form-group">
                         <label for="degree">Degree:</label>
-                        <input type="text" class="form-control" name="degree" id="degree" required>
+                        <input type="text" class="form-control" name="degree" id="degree" placeholder="e.g., Bachelor of Science in Computer Science" required>
                     </div>
+
                     <div class="form-group">
                         <label for="school">School:</label>
-                        <input type="text" class="form-control" name="school" id="school" required>
+                        <input type="text" class="form-control" name="school" id="school" placeholder="e.g., Harvard University" required>
                     </div>
+
                     <div class="form-group">
                         <label for="id_picture">Upload ID (proof of teaching):</label>
                         <input type="file" class="form-control-file" name="id_picture" id="id_picture" required>
                     </div>
+
                     <button type="submit" class="btn btn-success mt-3">Submit Application</button>
                 </form>
             </div>
         </div>
     </div>
 </div>
+
+
 
 </div>
 

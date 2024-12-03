@@ -149,7 +149,9 @@ class UserController extends Controller
         $user = auth()->user();
 
         if (VerifiedUser::where('user_id', $user->user_id)->exists()) {
-            return redirect()->back()->with('error', 'You have already applied for verification.');
+            return redirect()->back()->withErrors([
+                'general' => 'You have already applied for verification.',
+            ]);
         }
 
         $path = $request->file('id_picture')->store('id_pictures', 'public');
@@ -158,11 +160,59 @@ class UserController extends Controller
             'user_id' => $user->user_id,
             'degree' => $request->degree,
             'school' => $request->school,
-            'id_picture' => $path, // Ensure correct field name
+            'id_picture' => $path,
             'status' => false,
         ]);
 
         return redirect()->route('userProfile', ['id' => $user->user_id])
             ->with('success', 'Verification application submitted successfully!');
     }
+
+    public function showVerificationRequests()
+    {
+        $title = "Verification Requests";
+
+        // Optionally, fetch any data you want to pass to the view
+        $verificationRequests = VerifiedUser::where('status', false)->get();
+
+        return view('pages.verification_requests.verification_requests', compact('title', 'verificationRequests'));
+    }
+
+    public function verificationRequests()
+    {
+        $title = "Verification Requests";
+
+        // Fetch verification requests along with associated user data
+        $verifications = VerifiedUser::with('user')->where('status', false)->get();
+
+        return view('pages.verification_requests.verification_requests', compact('verifications', 'title'));
+    }
+
+    public function approveVerification($userId)
+    {
+        // Check if the user is an admin or moderator
+
+        // Find the verification record by user_id
+        $verification = VerifiedUser::where('user_id', $userId)->first();
+
+        if ($verification) {
+            // Log the current status to check if it exists
+            \Log::info("User ID {$userId} - Current status: {$verification->status}");
+
+            // Update the status to true (approve the verification)
+            $verification->status = true;
+            $verification->save();
+
+            // Log the updated status
+            \Log::info("User ID {$userId} - Updated status: {$verification->status}");
+
+            // Redirect back to the verification requests page with a success message
+            return redirect()->route('admin.verificationRequests')->with('success', 'Verification approved.');
+        }
+
+        // If the verification record is not found, redirect with an error
+        return redirect()->route('admin.verificationRequests')->withErrors(['general' => 'Verification record not found.']);
+    }
+
+
 }
