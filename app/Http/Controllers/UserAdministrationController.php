@@ -51,7 +51,22 @@ class UserAdministrationController extends Controller
     public function destroy($id)
     {
         $user = User::findOrFail($id);
-        $user->delete(); 
+        
+        // Anonymize user data instead of deleting
+        $user->name = '[DELETED ' . $user->id . ']';
+        $user->email = '[DELETED' . $user->id . ']@example.com';
+        
+        // Nullify sensitive or irrelevant fields
+        $user->first_name = "[DELETED";
+        $user->last_name = "USER]";
+        $user->description = null;
+        $user->password = hash("md5", $user->password);
+        //---TODO PROF PICTURE
+
+
+        // Save changes
+        $user->save();
+
         return redirect()->route('pages.admin.userAdministration')->with('success', 'User deleted successfully!');
     }
 

@@ -41,10 +41,30 @@ class UserController extends Controller
     public function destroy($id)
     {
         $user = User::findOrFail($id);
-        $user->delete(); 
-        return redirect()->route('user_administration')->with('success', 'User deleted successfully!');
+        
+        // Anonymize user data instead of deleting, (truncated hash of id for easier randomness)
+        $user->name = 'DELETED['.  substr(hash("md5", $id), 0, 10) .']';
+        $user->email = 'DELETED[' .  substr(hash("md5", $id), 0, 10) . ']@example.com';
+        
+        $user->first_name = "[DELETED";
+        $user->last_name = "USER]";
+        $user->description = "[THIS USER HAS BEEN DELETED]";
+        $user->password = hash("md5", $user->password);
+        //---TODO PROF PICTURE
+
+
+        // Save changes
+        $user->save();
+
+        //quit session of user deleted, also works in deleting own account
+        if (auth()->id() === (int)$id) {
+            auth()->logout();
+        } 
+        
+        return redirect()->route('user_administration')->with('success', 'User anonymized and logged out successfully!');
     }
 
+    
     public function create(Request $request)
     {
         $request->validate([

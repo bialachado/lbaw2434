@@ -102,7 +102,8 @@
                     </a>
                     <p>{{ Str::limit($question->content, 100) }}</p>
                     <small>Posted by
-                        {{ $question->author->name }}
+                        {{ $question->author->first_name }}
+                        {{ $question->author->last_name }}
                         on
                         {{ $question->created_date ? \Carbon\Carbon::parse($question->created_date)->format('M d, Y') : 'Date not available' }}
                     </small>

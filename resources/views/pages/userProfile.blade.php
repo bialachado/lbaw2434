@@ -8,9 +8,6 @@
 <div class="user-profile-container">
     <h1 class="profile-title">{{ $title }}</h1>
 
-    
-
-
     <!-- My Info Section -->
     <div class="container-box">
         <h2>
@@ -265,7 +262,6 @@
             </div>
         </div>
     </div>
-
 
     <!-- DELETE ACCOUNT Modal -->
     <div class="modal fade" id="deleteAccoutModal" tabindex="-1" role="dialog" aria-labelledby="deleteAccoutModalLabel" aria-hidden="true">
