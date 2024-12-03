@@ -4,7 +4,6 @@
 TRUNCATE TABLE askLeic.user CASCADE;
 TRUNCATE TABLE askLeic.admin CASCADE;
 TRUNCATE TABLE askLeic.moderator CASCADE;
-TRUNCATE TABLE askLeic.authenticated_user CASCADE;
 TRUNCATE TABLE askLeic.verified_user CASCADE;
 TRUNCATE TABLE askLeic.question CASCADE;
 TRUNCATE TABLE askLeic.tag CASCADE;
