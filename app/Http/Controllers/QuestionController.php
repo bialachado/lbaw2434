@@ -187,24 +187,54 @@ class QuestionController extends Controller
         return view('pages.homePage', compact('title', 'latestQuestions', 'allTags'));
     }
 
-    public function myFeed()
+
+
+    public function myFeed(Request $request)
 {
     $user = Auth::user();
 
+    // Obter as tags seguidas pelo utilizador
     $followedTags = $user->followedTags;
 
-    $taggedQuestions = Question::whereHas('tags', function ($query) use ($followedTags) {
+    // Tags selecionadas no filtro (se existir)
+    $filteredTags = $request->get('tags', []);
+
+    // Questões relacionadas às tags seguidas 
+    $taggedQuestions = Question::whereHas('tags', function ($query) use ($followedTags, $filteredTags) {
         $query->whereIn('askleic.question_has_tag.tag_id', $followedTags->pluck('tag_id'));
+        if (!empty($filteredTags)) {
+            $query->whereIn('askleic.question_has_tag.tag_id', $filteredTags);
+        }
     })->with('tags')->get();
 
-    $personalQuestions = $user->questions()->with('tags')->get();
+    // Questões publicadas pelo utilizador 
+    $personalQuestions = $user->questions()->with('tags')->when(!empty($filteredTags), function ($query) use ($filteredTags) {
+        $query->whereHas('tags', function ($subQuery) use ($filteredTags) {
+            $subQuery->whereIn('askleic.question_has_tag.tag_id', $filteredTags);
+        });
+    })->get();
 
-    $feedQuestions = $personalQuestions->merge($taggedQuestions)->sortByDesc('created_date');
+    // Questões q utilizador respondeu
+    $answeredQuestions = Question::whereHas('answers', function ($query) use ($user) {
+        $query->where('author_id', $user->user_id);
+    })->with('tags')->when(!empty($filteredTags), function ($query) use ($filteredTags) {
+        $query->whereHas('tags', function ($subQuery) use ($filteredTags) {
+            $subQuery->whereIn('askleic.question_has_tag.tag_id', $filteredTags);
+        });
+    })->get();
 
+    // Combinar todas as questões e ordenar por data
+    $feedQuestions = $personalQuestions
+        ->merge($taggedQuestions)
+        ->merge($answeredQuestions)
+        ->sortByDesc('created_date');
+
+    // Todas as tags disponíveis para o filtro
     $allTags = Tag::all();
 
     return view('pages.myFeed', compact('feedQuestions', 'allTags', 'followedTags'))->with('title', 'My Feed');
 }
+
 
     
 }    
