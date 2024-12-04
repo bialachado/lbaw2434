@@ -38,6 +38,10 @@
             @if (auth()->user()->isAdmin())
             <a href="{{ route('user_administration') }}" class="btn btn-bordeaux">Administer Users</a>
             @endif
+            @if (auth()->user()->isAdmin() || auth()->user()->isModerator())
+                <a href="{{ route('admin.verificationRequests') }}" class="btn btn-bordeaux">View Verification Requests</a>
+            @endif
+
 
             @endauth
         </div>
