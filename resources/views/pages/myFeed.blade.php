@@ -191,7 +191,7 @@ body {
         <!-- Navigation Tabs -->
         <div class="nav-tabs">
             <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home Page</a>
-            <a href="{{ route('myFeed') }}" class="{{ request()->routeIs('myFeed') ? 'active' : '' }}">My Feed</a>
+            <a href="{{ route('question_myFeed') }}" class="{{ request()->routeIs('question_myFeed') ? 'active' : '' }}">My Feed</a>
         </div>
 
 

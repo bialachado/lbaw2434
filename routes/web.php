@@ -27,14 +27,14 @@ use App\Http\Controllers\TagController;
 Route::redirect('/', '/home');
 
 //--HomePage routes--//
-Route::controller(HomePageController::class)->group(function(){
+Route::controller(HomePageController::class)->group(function () {
     Route::get('/home', 'showHomePage')->name('home');
     Route::get('/my-feed', 'showMyFeed')->name('myFeed');
     //--static--//
-    Route::get('/about','showAbout')->name('about_us');
+    Route::get('/about', 'showAbout')->name('about_us');
     Route::get('/mainFeatures', 'showMainFeatures')->name('main_features');
-    Route::get('/suggestions','showSuggestions')->name('suggestions');
-    Route::get('/contacts','showContacts')->name('contacts');
+    Route::get('/suggestions', 'showSuggestions')->name('suggestions');
+    Route::get('/contacts', 'showContacts')->name('contacts');
 });
 
 
@@ -52,8 +52,8 @@ Route::controller(RegisterController::class)->group(function () {
 
 
 //-- UserProfile related routes --//
-Route::controller(UserProfileController::class)->group(function(){
-    Route::get('/userProfile','showUserProfile')->name('userProfile');
+Route::controller(UserProfileController::class)->group(function () {
+    //Route::get('/userProfile','showUserProfile')->name('userProfile');
     Route::get('/userProfile/{id}', 'showUserProfile')->name('userProfile');
     Route::get('/user/{id}/edit', 'edit')->name('user.edit');
     Route::put('/user/{id}', 'update')->name('user.update');
@@ -62,11 +62,11 @@ Route::controller(UserProfileController::class)->group(function(){
     Route::get('/user/{user}', 'show')->name('user.show');
 });
 
-     
+
 //-- question related routes --//
-Route::controller(QuestionController::class)->group(function () {    
-    Route::delete('/questions/{question_id}',  'deleteQuestion')->name('questions.delete');
-    
+Route::controller(QuestionController::class)->group(function () {
+    Route::delete('/questions/{question_id}', 'deleteQuestion')->name('questions.delete');
+
     Route::get('/questions/create', 'create')->name('questions.create');
 
     Route::post('/questions', 'store')->name('questions.store');
@@ -75,17 +75,21 @@ Route::controller(QuestionController::class)->group(function () {
 
     Route::put('/questions/{id}', 'update')->name('questions.update');
 
-    Route::get('/questions/{id}', 'show') ->where('id', '[0-9]+') ->name('question.show');
-    
-    Route::get('/questions/filter-by-tag','filterByTags')->name('questions.filterByTags');
-    
+    Route::get('/questions/{id}', 'show')->where('id', '[0-9]+')->name('question.show');
+
+    Route::get('/questions/filter-by-tag', 'filterByTags')->name('questions.filterByTags');
+
 });
 
 
 //-- Answer related routes --//
-Route::controller(AnswerController::class)->group(function () { 
+Route::controller(AnswerController::class)->group(function () {
     Route::delete('/answers/{answer_id}', 'deleteAnswer')->name('answers.delete');
-    Route::post('/questions/{question_id}','createAnswer')->name('answers.store');  
+    Route::post('/questions/{question_id}', 'createAnswer')->name('answers.store');
+});
+Route::middleware('auth')->group(function () {
+    Route::get('/answers/{id}/edit', [AnswerController::class, 'edit'])->name('answers.edit');
+    Route::put('/answers/{id}', [AnswerController::class, 'update'])->name('answers.update');
 });
 
 
@@ -97,14 +101,10 @@ Route::get('/search', [SearchController::class, 'search'])->name('search');
 Route::get('/tags/create', [TagController::class, 'showCreateForm'])->name('tags.create')->middleware('auth');
 Route::post('/tags', [TagController::class, 'store'])->name('tags.store')->middleware('auth');
 
-Route::middleware('auth')->group(function() {
-    Route::get('/answers/{id}/edit', [AnswerController::class, 'edit'])->name('answers.edit');
-    Route::put('/answers/{id}', [AnswerController::class, 'update'])->name('answers.update');
-});
 
 
 
-Route::get('/userAdministration',[UserController::class, 'index'])->name('user_administration');//view
+Route::get('/userAdministration', [UserController::class, 'index'])->name('user_administration');//view
 Route::post('/users/create', [UserController::class, 'create'])->name('users.create');//create
 Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');//delete
 Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');//edit
@@ -112,7 +112,7 @@ Route::put('/users/{user}', [UserController::class, 'update'])->name('users.upda
 
 
 Route::post('/user/{id}/tags', [UserProfileController::class, 'addTags'])->name('user.addTags');
-Route::get('/myFeed', [QuestionController::class, 'myFeed'])->name('myFeed');
+Route::get('/myFeed', [QuestionController::class, 'myFeed'])->name('question_myFeed');
 
 
 
