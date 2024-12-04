@@ -34,9 +34,12 @@
             <a href="#" class="btn btn-bordeaux" data-toggle="modal" data-target="#exampleModalCenter">Filter By Tag</a>
             <!-- Button to create a new question -->
             @auth
-            <a href="{{ route('questions.create') }}"  class="btn btn-bordeaux floating-button">New Question</a>
+                <a href="{{ route('questions.create') }}"  class="btn btn-bordeaux floating-button">New Question</a>
             @if (auth()->user()->isAdmin())
-            <a href="{{ route('user_administration') }}" class="btn btn-bordeaux">Administer Users</a>
+                <a href="{{ route('user_administration') }}" class="btn btn-bordeaux">Administer Users</a>
+            @endif
+            @if (auth()->user()->isAdmin() || auth()->user()->isModerator())
+                <a href="{{ route('admin.verificationRequests') }}" class="btn btn-bordeaux">View Verification Requests</a>
             @endif
 
             @endauth

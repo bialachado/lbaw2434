@@ -12,6 +12,7 @@ use App\Http\Controllers\SearchController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AnswerController;
 use App\Http\Controllers\TagController;
+use App\Http\Controllers\VerifiedUserController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -117,3 +118,13 @@ Route::get('/myFeed', [QuestionController::class, 'myFeed'])->name('question_myF
 
 
 Route::post('/profile-picture', [UserController::class, 'updateProfilePicture'])->name('user.updateProfilePicture');//addpfpic
+
+Route::post('/apply-for-verification', [UserController::class, 'applyForVerification'])->name('user.applyForVerification');//ask for verified
+
+Route::get('/verification-requests', [UserController::class, 'verificationRequests'])->name('admin.verificationRequests');
+Route::delete('/verified-users/{id}', [VerifiedUserController::class, 'destroyVerifiedUser'])->name('verified_users.destroy');//delete request to be verified
+Route::post('/verification-approve/{userId}', [UserController::class, 'approveVerification'])->name('admin.approveVerification');
+
+
+
+

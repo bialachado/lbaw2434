@@ -6,10 +6,104 @@
 <head>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
 </head>
+@section('content')
 
-<link href="{{ url('css/question.css') }}" rel="stylesheet">
+<style>
+.btn.btn-warning {
+    background-color: #8C0000; /* Cor vermelha (#8C0000) */
+    color: white; /* Texto branco */
+    border: 1px solid #8C0000; /* Borda vermelha */
+    padding: 10px 20px; /* Espaçamento interno */
+    border-radius: 5px; /* Bordas arredondadas */
+    text-decoration: none; /* Remove underline */
+    display: inline-block;
+    font-weight: bold;
+}
 
-<!-- HTML  -->
+/* Botão Edit Answer: cor cinza escuro após hover */
+.btn.btn-warning:hover {
+    background-color: #555555; /* Cor de fundo cinza escuro */
+    border-color: #555555; /* Borda cinza escuro */
+}
+
+/* Tags: cor de fundo cinza */
+.tag {
+    background-color: #f5f5f5; /* Cor de fundo cinza claro */
+    color: #555555; /* Cor do texto cinza escuro */
+    border-radius: 5px; /* Bordas arredondadas */
+    padding: 5px 10px; /* Espaçamento interno */
+    margin: 3px;
+    font-size: 0.9em; /* Tamanho de fonte ajustado */
+}
+
+.tag:hover {
+    background-color: #e0e0e0; /* Escurece um pouco no hover */
+}
+
+.answers div {
+    background-color: #ffffff; /* Matches the question background */
+    border: 1px solid #e0e0e0; /* Light border for structure */
+    border-radius: 10px; /* Rounded corners like the question */
+    padding: 20px; /* Adequate padding for readability */
+    margin-bottom: 15px; /* Space between answers */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+/* Styling for small text, like the "Posted by" section */
+.answers div small {
+    color: #888; /* Light gray for secondary info */
+    font-size: 0.9em; /* Slightly smaller text size */
+}
+
+/* Highlight answer on hover */
+.answers div:hover {
+    background-color: #f9f9f9; /* Slightly darker background on hover */
+}
+
+/* Add some spacing for the buttons */
+.answers div .btn {
+    margin-top: 10px; /* Space between the text and buttons */
+    margin-right: 10px; /* Space between buttons */
+}
+
+/* Style for the answer textarea */
+.add-answer textarea {
+    width: 100%; /* Full width */
+    border: 1px solid #ccc; /* Border similar to question box */
+    border-radius: 5px; /* Rounded corners */
+    padding: 10px; /* Internal padding for comfort */
+    font-size: 1em; /* Standard font size */
+    margin-bottom: 10px; /* Space before the submit button */
+}
+
+/* Submit button for answers */
+.add-answer button {
+    background-color: #8C0000; /* Matches the edit button style */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.add-answer button:hover {
+    background-color: #555555; /* Consistent hover effect */
+}
+
+#edit-answer {
+    background-color: #b0b0b0; /* Darker grey */
+    border-color: #b0b0b0;      /* Light grey border */
+    color: white;               /* Dark text for contrast */
+}
+
+#edit-answer:hover {
+    background-color: #b0b0b0; /* Slightly darker grey for hover */
+    border-color: #a0a0a0;     /* Slightly darker border on hover */
+}
+
+</style>
+
 <head>
     <link rel="stylesheet" href="{{ asset('css/confirm.css') }}">
     <script src="{{ asset('js/confirm.js') }}"></script>
@@ -67,8 +161,14 @@
                 @auth
                     <!-- Botão de Editar Resposta -->
                     @if(auth()->id() == $answer->author->user_id)
-                        <a href="{{ route('answers.edit', $answer->answer_id) }}" class="btn btn-warning">Edit Answer</a>
+                        <form action="{{ route('answers.edit', $answer->answer_id) }}" method="GET" style="display:inline;">
+                            @csrf
+                            <button type="submit" class="btn btn-warning" id="edit-answer">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                        </form>
                     @endif
+
                     
                     <!-- Botão de Deletar Resposta -->
                     @if((auth()->id() == $answer->author->user_id && !$answer->isVerified()) || (auth()->user()->isModerator() || auth()->user()->isAdmin()) )
