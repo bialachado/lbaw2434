@@ -45,7 +45,7 @@
                     $verifiedUser = $user->verifiedUser;  // Assuming the relationship is defined
                 @endphp
 
-                @if($verifiedUser->status == true)
+                @if($verifiedUser && $verifiedUser->status !== null && $verifiedUser->status == true)
                     <p><strong>Degree:</strong> {{ $verifiedUser->degree ?? 'N/A' }}</p>
                     <p><strong>School:</strong> {{ $verifiedUser->school ?? 'N/A' }}</p>
                 @endif
