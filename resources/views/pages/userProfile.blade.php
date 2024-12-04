@@ -48,9 +48,6 @@
                 @if($verifiedUser)
                     <p><strong>Degree:</strong> {{ $verifiedUser->degree ?? 'N/A' }}</p>
                     <p><strong>School:</strong> {{ $verifiedUser->school ?? 'N/A' }}</p>
-                @else
-                    <p><strong>Degree:</strong> N/A</p>
-                    <p><strong>School:</strong> N/A</p>
                 @endif
                 <p><strong>Descrição:</strong> {{ $user->description ?? 'Olá! Ainda não tenho descrição.' }}</p>
             </div>  

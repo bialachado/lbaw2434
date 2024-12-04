@@ -29,3 +29,64 @@
     background-color: #e0e0e0; /* Escurece um pouco no hover */
 }
 
+.answers div {
+    background-color: #ffffff; /* Matches the question background */
+    border: 1px solid #e0e0e0; /* Light border for structure */
+    border-radius: 10px; /* Rounded corners like the question */
+    padding: 20px; /* Adequate padding for readability */
+    margin-bottom: 15px; /* Space between answers */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+/* Styling for small text, like the "Posted by" section */
+.answers div small {
+    color: #888; /* Light gray for secondary info */
+    font-size: 0.9em; /* Slightly smaller text size */
+}
+
+/* Highlight answer on hover */
+.answers div:hover {
+    background-color: #f9f9f9; /* Slightly darker background on hover */
+}
+
+/* Add some spacing for the buttons */
+.answers div .btn {
+    margin-top: 10px; /* Space between the text and buttons */
+    margin-right: 10px; /* Space between buttons */
+}
+
+/* Style for the answer textarea */
+.add-answer textarea {
+    width: 100%; /* Full width */
+    border: 1px solid #ccc; /* Border similar to question box */
+    border-radius: 5px; /* Rounded corners */
+    padding: 10px; /* Internal padding for comfort */
+    font-size: 1em; /* Standard font size */
+    margin-bottom: 10px; /* Space before the submit button */
+}
+
+/* Submit button for answers */
+.add-answer button {
+    background-color: #8C0000; /* Matches the edit button style */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.add-answer button:hover {
+    background-color: #555555; /* Consistent hover effect */
+}
+
+#edit-answer {
+    background-color: #b0b0b0; /* Darker grey */
+    border-color: #b0b0b0;      /* Light grey border */
+    color: white;               /* Dark text for contrast */
+}
+
+#edit-answer:hover {
+    background-color: #b0b0b0; /* Slightly darker grey for hover */
+    border-color: #a0a0a0;     /* Slightly darker border on hover */
+}

@@ -24,7 +24,7 @@
         <div class="nav-tabs">
             <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home Page</a>
             @auth
-            <a href="{{ route('question_myFeed') }}" class="{{ request()->routeIs('question_myFeed') ? 'active' : '' }}">My Feed</a>
+            <a href="{{ route('myFeed') }}" class="{{ request()->routeIs('myFeed') ? 'active' : '' }}">My Feed</a>
             @endauth
         </div>
 
@@ -34,12 +34,9 @@
             <a href="#" class="btn btn-bordeaux" data-toggle="modal" data-target="#exampleModalCenter">Filter By Tag</a>
             <!-- Button to create a new question -->
             @auth
-                <a href="{{ route('questions.create') }}"  class="btn btn-bordeaux floating-button">New Question</a>
+            <a href="{{ route('questions.create') }}"  class="btn btn-bordeaux floating-button">New Question</a>
             @if (auth()->user()->isAdmin())
-                <a href="{{ route('user_administration') }}" class="btn btn-bordeaux">Administer Users</a>
-            @endif
-            @if (auth()->user()->isAdmin() || auth()->user()->isModerator())
-                <a href="{{ route('admin.verificationRequests') }}" class="btn btn-bordeaux">View Verification Requests</a>
+            <a href="{{ route('user_administration') }}" class="btn btn-bordeaux">Administer Users</a>
             @endif
 
             @endauth
@@ -105,8 +102,7 @@
                     </a>
                     <p>{{ Str::limit($question->content, 100) }}</p>
                     <small>Posted by
-                        {{ $question->author->first_name }}
-                        {{ $question->author->last_name }}
+                        {{ $question->author->name }}
                         on
                         {{ $question->created_date ? \Carbon\Carbon::parse($question->created_date)->format('M d, Y') : 'Date not available' }}
                     </small>
