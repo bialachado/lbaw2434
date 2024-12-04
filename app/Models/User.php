@@ -127,10 +127,11 @@ class User extends Authenticatable
         return $this->belongsToMany(
             Tag::class,
             'askleic.user_follows_tag', 
-            'user_id',          
-            'tag_id'            
-        );
+            'user_id',                  
+            'tag_id'                   
+        )->as('followed_tags');        
     }
+
 
     public function applyForVerification(Request $request)
     {

@@ -67,7 +67,7 @@ class UserProfileController extends Controller
         ]);
     }
 
-    // Atualiza o perfil do usuário
+    // Atualiza o perfil 
     public function update(Request $request, $id)
     {
     if (auth()->id() != $id) {

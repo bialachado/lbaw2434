@@ -187,28 +187,24 @@ class QuestionController extends Controller
         return view('pages.homePage', compact('title', 'latestQuestions', 'allTags'));
     }
 
-
     public function myFeed()
 {
     $user = Auth::user();
 
-    $followedTags = $user->followedTags->pluck('tag_id');
+    $followedTags = $user->followedTags;
 
-    $feedQuestions = Question::whereHas('tags', function ($query) use ($followedTags) {
-        $query->whereIn('askleic.tag.tag_id', $followedTags);
-    })
-    ->with('tags') 
-    ->orderBy('created_date', 'desc') 
-    ->get();
+    $taggedQuestions = Question::whereHas('tags', function ($query) use ($followedTags) {
+        $query->whereIn('askleic.question_has_tag.tag_id', $followedTags->pluck('tag_id'));
+    })->with('tags')->get();
+
+    $personalQuestions = $user->questions()->with('tags')->get();
+
+    $feedQuestions = $personalQuestions->merge($taggedQuestions)->sortByDesc('created_date');
 
     $allTags = Tag::all();
 
-    return view('pages.myFeed', [
-        'feedQuestions' => $feedQuestions,
-        'allTags' => $allTags,
-        'followedTags' => $user->followedTags, // Adiciona as tags seguidas à view
-        'title' => 'My Feed',
-    ]);
+    return view('pages.myFeed', compact('feedQuestions', 'allTags', 'followedTags'))->with('title', 'My Feed');
 }
 
-}
+    
+}    

@@ -88,10 +88,11 @@ class Question extends Model
         return $this->belongsToMany(
             Tag::class,
             'askleic.question_has_tag', 
-            'question_id', 
-            'tag_id' 
-        );
+            'question_id',              
+            'tag_id'                    
+        )->as('question_tags');         
     }
+
 
     // Scope for full-text search
     public function scopeSearch(Builder $query, $term)
