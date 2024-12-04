@@ -75,12 +75,14 @@ class User extends Authenticatable
         return $this->hasOne(VerifiedUser::class, 'user_id', 'user_id');
     }
 
-    public function isVerifiedUser()
+    public function isVerified()
     {
-       return DB::table('askleic.verified_user')
+        return DB::table('askleic.verified_user')
             ->where('user_id', $this->user_id)
+            ->where('status', true)
             ->exists();
     }
+
 
     // Relacionamento com as respostas do usuário
     public function answers()

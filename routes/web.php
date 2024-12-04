@@ -12,6 +12,7 @@ use App\Http\Controllers\SearchController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AnswerController;
 use App\Http\Controllers\TagController;
+use App\Http\Controllers\VerifiedUserController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes

@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-
+use App\Models\VerifiedUser;
 class VerifiedUserController extends Controller
 {
     public function checkVerificationStatus()
@@ -29,7 +29,8 @@ class VerifiedUserController extends Controller
 
         $verifiedUser->delete();
 
-        return redirect()->route('verification_requests')->with('success', 'Verification request deleted successfully!');
+        return redirect()->route('admin.verificationRequests')->with('success', 'Verification request deleted successfully!');
+
     }
 
 }

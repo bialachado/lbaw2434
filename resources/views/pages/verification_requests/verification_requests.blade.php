@@ -57,7 +57,7 @@
                                             </button>
                                         </div>
                                         <div class="modal-body text-center">
-                                            <img src="{{ asset('storage/id_pictures/' . $verification->id_picture) }}" alt="ID Picture" class="img-fluid">
+                                            <img src="{{ asset('storage/' . $verification->id_picture) }}" alt="ID Picture" class="img-fluid">
                                         </div>
                                     </div>
                                 </div>
@@ -66,8 +66,19 @@
                             <!-- Approve Verification Button -->
                             <form action="{{ route('admin.approveVerification', $verification->user_id) }}" method="POST" style="display:inline;">
                                 @csrf
-                                <button type="submit" class="btn btn-success">Approve</button>
+                                <button type="submit" class="btn btn-success" title="Approve">
+                                    <i class="fas fa-check"></i>
+                                </button>
                             </form>
+
+                            <form action="{{ route('verified_users.destroy', $verification->user_id) }}" method="POST" style="display:inline;">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger" title="Delete">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+
 
                         </td>
                     </tr>
