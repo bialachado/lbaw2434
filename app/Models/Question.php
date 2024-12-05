@@ -138,4 +138,16 @@ class Question extends Model
             'tag' => $tag->name,  
         ]);
     }
+
+    public function followers()
+{
+    return $this->belongsToMany(
+        User::class,
+        'askleic.user_follows_question', 
+        'question_id',                  
+        'user_id'                       
+    );
+}
+
+
 }

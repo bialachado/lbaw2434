@@ -32,6 +32,8 @@ DROP TABLE IF EXISTS askLeic.question_has_tag; -- R23
 DROP TABLE IF EXISTS askLeic.vote_on_question; -- R24
 DROP TABLE IF EXISTS askLeic.vote_on_answer; -- R25
 DROP TABLE IF EXISTS askLeic.user_has_notification; -- R26
+DROP TABLE IF EXISTS askLeic.user_follows_question; 
+DROP TABLE IF EXISTS askLeic.user_follows_tag; 
 
 
 
@@ -274,6 +276,14 @@ CREATE TABLE user_follows_tag (
     FOREIGN KEY (tag_id) REFERENCES askLeic.tag(tag_id) ON DELETE CASCADE
 );
 
+CREATE TABLE user_follows_question (
+    user_id INTEGER NOT NULL,
+    question_id INTEGER NOT NULL,
+    follow_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, question_id),
+    FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (question_id) REFERENCES askLeic.question(question_id) ON DELETE CASCADE
+);
 
 
 ----------------------------------

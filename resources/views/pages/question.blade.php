@@ -3,13 +3,10 @@
 
 <head>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
-
     <link rel="stylesheet" href="{{ asset('css/confirm.css') }}">
     <script src="{{ asset('js/confirm.js') }}"></script>
     <link href="{{ url('css/question.css') }}" rel="stylesheet">
 </head>
-
-@section('content')
 
 <div class="question-container">
     <h1>{{ $question->title }}</h1>
@@ -38,6 +35,23 @@
         </div>
     @endif
 
+    <!-- Follow/Unfollow Button -->
+    @auth
+        <div class="follow-button">
+            @if (auth()->user()->followedQuestions->contains($question->question_id))
+                <form action="{{ route('questions.unfollow', $question->question_id) }}" method="POST" style="display:inline;">
+                    @csrf
+                    <button type="submit" class="btn btn-secondary">Unfollow</button>
+                </form>
+            @else
+                <form action="{{ route('questions.follow', $question->question_id) }}" method="POST" style="display:inline;">
+                    @csrf
+                    <button type="submit" class="btn btn-primary">Follow</button>
+                </form>
+            @endif
+        </div>
+    @endauth
+
     <hr>
 
     <div class="answers">
@@ -48,7 +62,7 @@
         @else
             @foreach ($question->answers as $answer)
                 <div>
-                    <p>{{$answer->content }}</p>
+                    <p>{{ $answer->content }}</p>
 
                     <small>
                         Posted by
@@ -69,7 +83,6 @@
                                 </button>
                             </form>
                         @endif
-
 
                         <!-- Botão de Deletar Resposta -->
                         @if((auth()->id() == $answer->author->user_id && !$answer->isVerified()) || (auth()->user()->isModerator() || auth()->user()->isAdmin()))
@@ -102,9 +115,8 @@
         @else
             <p>Please <a href="{{ route('login') }}">login</a> to add an answer.</p>
         @endauth
-
-
     </div>
+
     <!-- Edit and Delete Buttons -->
     @auth
         @if ($question->author_id === auth()->user()->user_id || auth()->user()->isModerator() || auth()->user()->isAdmin())
@@ -112,16 +124,13 @@
             <a href="#" class="btn btn-danger" onclick="event.preventDefault(); openModal()">Delete Question</a>
 
             <!-- Hidden Form for Deletion -->
-            <form action="{{ route('questions.delete', $question->question_id) }}" method="POST" style="display: none;"
-                id="deleteForm">
+            <form action="{{ route('questions.delete', $question->question_id) }}" method="POST" style="display: none;" id="deleteForm">
                 @csrf
                 @method('DELETE')
             </form>
         @endif
     @endauth
 </div>
-
-
 
 <!-- Custom Modal -->
 <div id="deleteModal" class="modal">
@@ -134,8 +143,5 @@
         </div>
     </div>
 </div>
-
-
-
 
 @endsection

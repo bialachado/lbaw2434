@@ -72,6 +72,12 @@ Route::controller(QuestionController::class)->group(function () {
     Route::put('/questions/{id}', 'update')->name('questions.update');
     Route::get('/questions/{id}', 'show')->where('id', '[0-9]+')->name('question.show');
     Route::get('/questions/filter-by-tag', 'filterByTags')->name('questions.filterByTags');
+
+    // Routes for Follow e Unfollow
+    Route::middleware('auth')->group(function () {
+        Route::post('/questions/{id}/follow', 'follow')->name('questions.follow');
+        Route::post('/questions/{id}/unfollow', 'unfollow')->name('questions.unfollow');
+    });
 });
 
 //-- Answer Routes --//
@@ -105,3 +111,4 @@ Route::post('/apply-for-verification', [UserController::class, 'applyForVerifica
 Route::get('/verification-requests', [UserController::class, 'verificationRequests'])->name('admin.verificationRequests');
 Route::delete('/verified-users/{id}', [VerifiedUserController::class, 'destroyVerifiedUser'])->name('verified_users.destroy');
 Route::post('/verification-approve/{userId}', [UserController::class, 'approveVerification'])->name('admin.approveVerification');
+

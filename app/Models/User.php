@@ -133,6 +133,18 @@ class User extends Authenticatable
     }
 
 
+    public function followedQuestions()
+    {
+        return $this->belongsToMany(
+            Question::class,
+            'askleic.user_follows_question', 
+            'user_id',                      
+            'question_id'                   
+        );
+    }
+
+
+
     public function applyForVerification(Request $request)
     {
         $request->validate([
@@ -163,7 +175,7 @@ class User extends Authenticatable
 
     public function isVerificationPending()
     {
-        $verifiedUser = $this->verifiedUser;  // Assuming the relation is defined properly
+        $verifiedUser = $this->verifiedUser;  
         return $verifiedUser && !$verifiedUser->status;
     }
 }

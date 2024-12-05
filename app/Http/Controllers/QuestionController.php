@@ -188,6 +188,32 @@ class QuestionController extends Controller
     }
 
 
+    public function followQuestion($id)
+    {
+        $user = Auth::user();
+        $question = Question::findOrFail($id);
+
+        if (!$user->followedQuestions()->where('question_id', $id)->exists()) {
+            $user->followedQuestions()->attach($id);
+            return redirect()->back()->with('success', 'You are now following this question.');
+        }
+
+        return redirect()->back()->with('info', 'You are already following this question.');
+    }
+
+    public function unfollowQuestion($id)
+    {
+        $user = Auth::user();
+        $question = Question::findOrFail($id);
+
+        if ($user->followedQuestions()->where('question_id', $id)->exists()) {
+            $user->followedQuestions()->detach($id);
+            return redirect()->back()->with('success', 'You have unfollowed this question.');
+        }
+
+        return redirect()->back()->with('info', 'You are not following this question.');
+    }
+
 
     public function myFeed(Request $request)
 {
@@ -196,7 +222,7 @@ class QuestionController extends Controller
     // Obter as tags seguidas pelo utilizador
     $followedTags = $user->followedTags;
 
-    // Tags selecionadas no filtro (se existir)
+    // Tags selecionadas no filtro 
     $filteredTags = $request->get('tags', []);
 
     // Questões relacionadas às tags seguidas 
@@ -214,7 +240,7 @@ class QuestionController extends Controller
         });
     })->get();
 
-    // Questões q utilizador respondeu
+    // Questões que o utilizador respondeu
     $answeredQuestions = Question::whereHas('answers', function ($query) use ($user) {
         $query->where('author_id', $user->user_id);
     })->with('tags')->when(!empty($filteredTags), function ($query) use ($filteredTags) {
@@ -223,10 +249,20 @@ class QuestionController extends Controller
         });
     })->get();
 
-    // Combinar todas as questões e ordenar por data
+    // Questões seguidas pelo utilizador
+    $followedQuestions = Question::whereHas('followers', function ($query) use ($user) {
+        $query->where('askleic.user_follows_question.user_id', $user->user_id);
+    })->with('tags')->when(!empty($filteredTags), function ($query) use ($filteredTags) {
+        $query->whereHas('tags', function ($subQuery) use ($filteredTags) {
+            $subQuery->whereIn('askleic.question_has_tag.tag_id', $filteredTags);
+        });
+    })->get();
+
+    // Combina todas as questões e ordenar por data
     $feedQuestions = $personalQuestions
         ->merge($taggedQuestions)
         ->merge($answeredQuestions)
+        ->merge($followedQuestions)
         ->sortByDesc('created_date');
 
     // Todas as tags disponíveis para o filtro
@@ -234,6 +270,34 @@ class QuestionController extends Controller
 
     return view('pages.myFeed', compact('feedQuestions', 'allTags', 'followedTags'))->with('title', 'My Feed');
 }
+
+
+public function follow($id)
+{
+    $user = Auth::user();
+
+    if (!$user->followedQuestions()->where('askleic.user_follows_question.question_id', $id)->exists()) {
+        $user->followedQuestions()->attach($id);
+        return back()->with('success', 'You are now following this question.');
+    }
+
+    return back()->with('info', 'You are already following this question.');
+}
+
+
+
+public function unfollow($id)
+{
+    $user = Auth::user();
+
+    if ($user->followedQuestions()->where('askleic.user_follows_question.question_id', $id)->exists()) {
+        $user->followedQuestions()->detach($id);
+        return back()->with('success', 'You have unfollowed this question.');
+    }
+
+    return back()->with('info', 'You are not following this question.');
+}
+
 
 
     
