@@ -75,8 +75,9 @@ Route::controller(QuestionController::class)->group(function () {
 
     // Routes for Follow e Unfollow
     Route::middleware('auth')->group(function () {
-        Route::post('/questions/{id}/follow', 'follow')->name('questions.follow');
-        Route::post('/questions/{id}/unfollow', 'unfollow')->name('questions.unfollow');
+        Route::post('/questions/{id}/follow', [QuestionController::class, 'follow'])->name('questions.follow');
+        Route::delete('/questions/{id}/unfollow', [QuestionController::class, 'unfollow'])->name('questions.unfollow');
+
     });
 });
 

@@ -271,32 +271,32 @@ class QuestionController extends Controller
     return view('pages.myFeed', compact('feedQuestions', 'allTags', 'followedTags'))->with('title', 'My Feed');
 }
 
-
 public function follow($id)
 {
     $user = Auth::user();
+    $question = Question::findOrFail($id);
 
     if (!$user->followedQuestions()->where('askleic.user_follows_question.question_id', $id)->exists()) {
         $user->followedQuestions()->attach($id);
-        return back()->with('success', 'You are now following this question.');
+        return response()->json(['status' => 'success', 'action' => 'follow'], 200);
     }
 
-    return back()->with('info', 'You are already following this question.');
+    return response()->json(['status' => 'error', 'message' => 'Already following'], 400);
 }
-
-
 
 public function unfollow($id)
 {
     $user = Auth::user();
+    $question = Question::findOrFail($id);
 
     if ($user->followedQuestions()->where('askleic.user_follows_question.question_id', $id)->exists()) {
         $user->followedQuestions()->detach($id);
-        return back()->with('success', 'You have unfollowed this question.');
+        return response()->json(['status' => 'success', 'action' => 'unfollow'], 200);
     }
 
-    return back()->with('info', 'You are not following this question.');
+    return response()->json(['status' => 'error', 'message' => 'Not following'], 400);
 }
+
 
 
 

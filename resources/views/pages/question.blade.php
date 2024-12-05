@@ -1,4 +1,5 @@
 @extends('layouts.app')
+
 @section('content')
 
 <head>
@@ -6,6 +7,7 @@
     <link rel="stylesheet" href="{{ asset('css/confirm.css') }}">
     <script src="{{ asset('js/confirm.js') }}"></script>
     <link href="{{ url('css/question.css') }}" rel="stylesheet">
+    <meta name="csrf-token" content="{{ csrf_token() }}"> <!-- Adicionado para suporte a AJAX -->
 </head>
 
 <div class="question-container">
@@ -37,17 +39,15 @@
 
     <!-- Follow/Unfollow Button -->
     @auth
-        <div class="follow-button">
+        <div id="follow-question-container-{{ $question->question_id }}">
             @if (auth()->user()->followedQuestions->contains($question->question_id))
-                <form action="{{ route('questions.unfollow', $question->question_id) }}" method="POST" style="display:inline;">
-                    @csrf
-                    <button type="submit" class="btn btn-secondary">Unfollow</button>
-                </form>
+                <button class="btn btn-danger follow-btn" data-question-id="{{ $question->question_id }}">
+                    Unfollow
+                </button>
             @else
-                <form action="{{ route('questions.follow', $question->question_id) }}" method="POST" style="display:inline;">
-                    @csrf
-                    <button type="submit" class="btn btn-primary">Follow</button>
-                </form>
+                <button class="btn btn-primary follow-btn" data-question-id="{{ $question->question_id }}">
+                    Follow
+                </button>
             @endif
         </div>
     @endauth
@@ -90,7 +90,7 @@
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-danger">
-                                    <i class="fas fa-trash"></i> <!-- Font Awesome trash icon -->
+                                    <i class="fas fa-trash"></i>
                                 </button>
                             </form>
                         @endif
@@ -143,5 +143,52 @@
         </div>
     </div>
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const followButtons = document.querySelectorAll('.follow-btn');
+
+        followButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                const questionId = this.dataset.questionId;
+                const action = this.classList.contains('btn-primary') ? 'follow' : 'unfollow';
+                const url = action === 'follow'
+                    ? `/questions/${questionId}/follow`
+                    : `/questions/${questionId}/unfollow`;
+
+                fetch(url, {
+                    method: action === 'follow' ? 'POST' : 'DELETE',
+                    headers: {
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                        'Content-Type': 'application/json',
+                    },
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        const container = document.querySelector(`#follow-question-container-${questionId}`);
+                        if (data.action === 'follow') {
+                            container.innerHTML = `
+                                <button class="btn btn-danger follow-btn" data-question-id="${questionId}">
+                                    Unfollow
+                                </button>
+                            `;
+                        } else {
+                            container.innerHTML = `
+                                <button class="btn btn-primary follow-btn" data-question-id="${questionId}">
+                                    Follow
+                                </button>
+                            `;
+                        }
+                        attachFollowEvent(container.querySelector('.follow-btn'));
+                    } else {
+                        console.error(data.message || 'Action failed');
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+            });
+        });
+    });
+</script>
 
 @endsection

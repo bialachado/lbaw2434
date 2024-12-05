@@ -393,6 +393,46 @@
     </div>
 </div>
 
+<div class="container-box">
+    <h2>
+        @if(auth()->id() == $user->user_id)
+            Followed Questions
+        @else
+            Questions Followed by {{ $user->first_name }} {{ $user->last_name }}
+        @endif
+    </h2>
+
+    @forelse ($user->followedQuestions as $question)
+        <div class="question-item">
+            <!-- Título da Pergunta -->
+            <a href="{{ url('/questions/' . $question->question_id) }}" class="question-link">
+                <h3 class="question-title">{{ $question->title }}</h3>
+            </a>
+            <!-- Trecho do conteúdo da pergunta -->
+            <p class="question-snippet">
+                {{ Str::limit($question->content, 100) }}
+            </p>
+            <!-- Metadados da pergunta -->
+            <small class="question-meta">
+                Posted by 
+                <a href="{{ route('userProfile', $question->author->user_id) }}">
+                    {{ $question->author->first_name }} {{ $question->author->last_name }}
+                </a>
+                on {{ \Carbon\Carbon::parse($question->created_date)->format('M d, Y') }}
+            </small>
+        </div>
+        <hr>
+    @empty
+        <p>
+            @if(auth()->id() == $user->user_id)
+                You are not following any questions.
+            @else
+                {{ $user->first_name }} {{ $user->last_name }} is not following any questions.
+            @endif
+        </p>
+    @endforelse
+</div>
+
 
 <!-- My Questions Section -->
 <div class="container-box">
