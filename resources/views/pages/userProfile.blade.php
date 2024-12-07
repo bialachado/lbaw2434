@@ -495,7 +495,7 @@
         Delete Account
     </button>
 </div>
-@if(auth()->user()->isVerified())
+@if(auth()->check() && auth()->user()->isVerified() || !auth()->check())
     <!-- User is verified, do not show the button -->
 @else
     <button type="button" class="btn btn-primary {{ auth()->user()->isVerificationPending() ? 'pending' : '' }}"
