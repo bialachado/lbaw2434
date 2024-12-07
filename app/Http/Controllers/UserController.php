@@ -261,9 +261,11 @@ class UserController extends Controller
 
         if ($request->hasFile('profile_picture')) {
             // Delete old profile picture if it exists
-            if (!empty($user->profile_picture) && Storage::disk('public')->exists($user->profile_picture)) {
-                Storage::disk('public')->delete($user->profile_picture);
-            }
+            if (!empty($user->profile_picture) 
+                    && Storage::disk('public')->exists($user->profile_picture) 
+                    && $user->profile_picture !== 'profile_pictures/7q8OoIMKQPTfsmgx0ypnYXtPkgWtbiEy6AhbPoOZ.jpg') {
+                    Storage::disk('public')->delete($user->profile_picture);
+                }
             
 
             // Store the new file and get the path
