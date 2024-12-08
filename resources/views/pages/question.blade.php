@@ -91,7 +91,7 @@
 
                     @auth
                         <!-- Botão de Editar Resposta -->
-                        @if(auth()->id() == $answer->author->user_id)
+                        @if(auth()->id() == $answer->author->user_id && !$answer->isVerified() )
                             <form action="{{ route('answers.edit', $answer->answer_id) }}" method="GET" style="display:inline;">
                                 @csrf
                                 <button type="submit" class="btn btn-warning" id="edit-answer">
