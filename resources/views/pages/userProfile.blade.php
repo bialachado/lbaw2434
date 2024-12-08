@@ -331,13 +331,10 @@
 
 
 <!-- Followed Tags Section -->
+@if(auth()->id() == $user->user_id)
 <div class="container-box">
     <h2>
-        @if(auth()->id() == $user->user_id)
             Followed Tags
-        @else
-            Tags Followed by {{ $user->first_name }} {{ $user->last_name }}
-        @endif
     </h2>
 
     @forelse ($user->followedTags as $tag)
@@ -356,6 +353,7 @@
         </button>
     @endif
 </div>
+@endif
 
 <!-- Modal for Adding Tags -->
 <div class="modal fade" id="addTagModal" tabindex="-1" role="dialog" aria-labelledby="addTagModalTitle"
@@ -393,13 +391,10 @@
     </div>
 </div>
 
+@if(auth()->id() == $user->user_id)
 <div class="container-box">
     <h2>
-        @if(auth()->id() == $user->user_id)
             Followed Questions
-        @else
-            Questions Followed by {{ $user->first_name }} {{ $user->last_name }}
-        @endif
     </h2>
 
     @forelse ($user->followedQuestions as $question)
@@ -432,6 +427,7 @@
         </p>
     @endforelse
 </div>
+@endif
 
 
 <!-- My Questions Section -->
