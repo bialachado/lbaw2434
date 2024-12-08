@@ -71,7 +71,7 @@
 
                     <p>{{ $answer->content }}</p>
 
-                    @if(auth()->user()->isVerified() && !$answer->isVerified())
+                    @if((auth()->check() && (auth()->user()->isVerified())) && !$answer->isVerified())
                         <form action="{{ route('answers.verify', $answer->answer_id) }}" method="POST" style="display:inline;">
                             @csrf
                             <button type="submit" class="btn btn-success">
