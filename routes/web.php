@@ -112,4 +112,6 @@ Route::post('/apply-for-verification', [UserController::class, 'applyForVerifica
 Route::get('/verification-requests', [UserController::class, 'verificationRequests'])->name('admin.verificationRequests');
 Route::delete('/verified-users/{id}', [VerifiedUserController::class, 'destroyVerifiedUser'])->name('verified_users.destroy');
 Route::post('/verification-approve/{userId}', [UserController::class, 'approveVerification'])->name('admin.approveVerification');
+Route::post('/answers/{id}/verify', [AnswerController::class, 'verify'])->name('answers.verify');
+
 

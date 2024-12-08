@@ -126,4 +126,20 @@ class Answer extends Model
         return $this->hasOne(AnswerToQuestion::class, 'answer_id');  // Specify the correct foreign key
     }
 
+    public function verify()
+    {
+        // Check if the answer is already verified
+        if ($this->verified) {
+            throw new \Exception('Answer is already verified.');
+        }
+
+        // Update the verified field to true
+        $this->verified = true;
+
+        // Save the changes
+        $this->save();
+
+        // Return the updated instance
+        return $this;
+    }
 }

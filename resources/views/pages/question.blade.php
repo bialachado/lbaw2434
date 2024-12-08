@@ -62,11 +62,27 @@
         @else
             @foreach ($question->answers as $answer)
                 <div>
+                    @if($answer->isVerified())
+                    <h3>
+                        <span class="badge badge-success">Verified <i class="fa-solid fa-check"></i></span>
+                    </h3>
+
+                    @endif
+
                     <p>{{ $answer->content }}</p>
 
+                    @if(auth()->user()->isVerified() && !$answer->isVerified())
+                        <form action="{{ route('answers.verify', $answer->answer_id) }}" method="POST" style="display:inline;">
+                            @csrf
+                            <button type="submit" class="btn btn-success">
+                                <i class="fa-solid fa-check"></i> 
+                            </button>
+                        </form>
+                    @endif
+                    
                     <small>
                         Posted by
-                        <a href="{{ route('userProfile', $answer->author->user_id) }}">
+                        <a href="{{ route('userProfile', parameters: $answer->author->user_id) }}">
                             {{ $answer->author->first_name }} {{ $answer->author->last_name }}
                         </a>
                         on

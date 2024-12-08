@@ -495,9 +495,7 @@
         Delete Account
     </button>
 </div>
-@if((auth()->check() && auth()->user()->isVerified() || !auth()->check()) || (auth()->id() !== $user->id))
-    <!-- User is verified, do not show the button -->
-@else
+@if((auth()->check() && (!auth()->user()->isVerified())) && auth()->id() == $user->user_id )
     <button type="button" class="btn btn-primary {{ auth()->user()->isVerificationPending() ? 'pending' : '' }}"
         data-toggle="modal" data-target="#verificationModal" {{ auth()->user()->isVerificationPending() ? 'disabled' : '' }}>
 
@@ -508,6 +506,7 @@
         @endif
 
     </button>
+    <!-- User is verified, do not show the button -->
 @endif
 
 

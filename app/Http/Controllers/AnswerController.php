@@ -65,9 +65,6 @@ class AnswerController extends Controller
                          ->with('success', 'Your answer has been posted!');
     }
 
-    
-
-
 
     public function edit($id)
     {
@@ -143,9 +140,6 @@ class AnswerController extends Controller
                         ->with('success', 'Answer deleted successfully');
     }
 
-
-
-
     public function getQuestionIdForAnswer($answerId)
     {
         $answer = Answer::find($answerId);  // Find the answer by ID
@@ -157,7 +151,17 @@ class AnswerController extends Controller
         return null;  // Return null if no question is associated
     }
 
-    
+    public function verify($id)
+    {
+        $answer = Answer::findOrFail($id);
 
-    
+        // Ensure the user is verified and answer isn't already verified
+        if (auth()->user()->isVerified() && !$answer->isVerified()) {
+            $answer->verify();
+            return redirect()->back()->with('success', 'Answer has been verified.');
+        }
+
+        return redirect()->back()->with('error', 'Unable to verify the answer.');
+    }
+
 }

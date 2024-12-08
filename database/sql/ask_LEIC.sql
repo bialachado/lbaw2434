@@ -601,20 +601,28 @@ EXECUTE FUNCTION fn_notify_question_reported();
 
 CREATE OR REPLACE FUNCTION fn_verify_answer() RETURNS TRIGGER AS $$
 BEGIN
-    IF NEW.verified = TRUE THEN
-        UPDATE  askLeic.answer SET verified = TRUE WHERE answer_id = NEW.answer_id;
-
-    --IF NEW.verified_by IS NOT NULL THEN
-        --UPDATE answer SET verified = TRUE WHERE answer_id = NEW.answer_id;
+    -- If the answer is being marked as verified and is not already verified
+    IF NEW.verified = TRUE AND OLD.verified = FALSE THEN
+        -- Only perform the update if the answer was not verified previously
+        UPDATE askLeic.answer 
+        SET verified = TRUE
+        WHERE answer_id = NEW.answer_id;
     END IF;
-    RETURN NEW;
-END $$ LANGUAGE plpgsql;
 
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Drop the existing trigger if it exists
+DROP TRIGGER IF EXISTS trg_verify_answer ON askLeic.answer;
+
+-- Create the trigger again with the new condition
 CREATE TRIGGER trg_verify_answer
-AFTER UPDATE ON  askLeic.answer
+AFTER UPDATE ON askLeic.answer
 FOR EACH ROW
-WHEN (NEW.verified = TRUE)
+WHEN (NEW.verified = TRUE AND OLD.verified = FALSE)
 EXECUTE FUNCTION fn_verify_answer();
+
 
 /*
 -- Creates a notification when an answer is verified
@@ -684,21 +692,26 @@ EXECUTE FUNCTION enforce_one_report_per_user();
 
 
 -- Restrição para impedir a edição de respostas verificadas
-CREATE OR REPLACE FUNCTION enforce_edit_unverified_answer() RETURNS TRIGGER AS $$
+CREATE OR REPLACE FUNCTION restrict_edit_verified_content() RETURNS TRIGGER AS $$
 BEGIN
-    -- Verifica se a resposta já foi verificada e impede a edição
-    IF OLD.verified = TRUE THEN
-        RAISE EXCEPTION 'You cannot edit a verified answer.';
+    -- Prevent editing content for verified answers
+    IF OLD.verified = TRUE AND NEW.content IS DISTINCT FROM OLD.content THEN
+        RAISE EXCEPTION 'You cannot edit the content of a verified answer.';
     END IF;
-    
+
     RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
 
-CREATE TRIGGER check_answer_edit_before_update
+DROP TRIGGER IF EXISTS check_answer_content_edit ON askLeic.answer;
+
+CREATE TRIGGER check_answer_content_edit
 BEFORE UPDATE ON askLeic.answer
 FOR EACH ROW
-EXECUTE FUNCTION enforce_edit_unverified_answer();
+EXECUTE FUNCTION restrict_edit_verified_content();
+
+
+
 
 -------------------------------------
 -- TRANSACTIONS
