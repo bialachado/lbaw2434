@@ -115,3 +115,12 @@ Route::post('/verification-approve/{userId}', [UserController::class, 'approveVe
 Route::post('/answers/{id}/verify', [AnswerController::class, 'verify'])->name('answers.verify');
 
 
+//-- Admin Routes --//
+Route::middleware('auth')->group(function () {
+    Route::get('/admin/tags', [TagController::class, 'index'])->name('admin.tags.manage');
+    Route::get('/admin/tags/create', [TagController::class, 'create'])->name('admin.tags.create');
+    Route::post('/admin/tags', [TagController::class, 'store'])->name('admin.tags.store');
+    Route::get('/admin/tags/{id}/edit', [TagController::class, 'edit'])->name('admin.tags.edit');
+    Route::put('/admin/tags/{id}', [TagController::class, 'update'])->name('admin.tags.update');
+    Route::delete('/admin/tags/{id}', [TagController::class, 'destroy'])->name('admin.tags.destroy');
+});

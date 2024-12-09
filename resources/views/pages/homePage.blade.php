@@ -8,7 +8,6 @@
 <!-- HTML -->
 <div class="container">
     <!-- Tags Column -->
-
     <div class="tags-column">
         <h3>Explore Tags</h3>
         <ul>
@@ -37,6 +36,9 @@
             <a href="{{ route('questions.create') }}"  class="btn btn-bordeaux floating-button">New Question</a>
             @if (auth()->user()->isAdmin())
             <a href="{{ route('user_administration') }}" class="btn btn-bordeaux">Administer Users</a>
+            @endif
+            @if (auth()->user()->isAdmin() || auth()->user()->isModerator())
+            <a href="{{ route('admin.tags.manage') }}" class="btn btn-bordeaux">Manage Tags</a>
             @endif
             @if (auth()->user()->isAdmin() || auth()->user()->isModerator())
                 <a href="{{ route('admin.verificationRequests') }}" class="btn btn-bordeaux">View Verification Requests</a>
