@@ -7,6 +7,7 @@ use Carbon\Carbon;
 use App\Models\UserPostsAnswers;
 use App\Models\Vote;
 use App\Models\VoteOnAnswer;
+use App\Models\AnswerToAnswer;
 
 class Answer extends Model
 {
@@ -142,4 +143,15 @@ class Answer extends Model
         // Return the updated instance
         return $this;
     }
+
+    public function answers()
+    {
+        return $this->belongsToMany(
+            Answer::class,         
+            'askleic.answer_to_answer', 
+            'answer_reply',          
+            'answer'             
+        )->using(AnswerToAnswer::class); 
+    }
+
 }

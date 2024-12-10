@@ -66,6 +66,69 @@ class AnswerController extends Controller
     }
 
 
+    public function createAnswerToAnswer(Request $request)
+    {
+        $this->authorize('create', Answer::class); 
+        $user = auth()->user();
+
+        $request->validate([
+            'content' => 'required|max:1500',
+            'answer_id' => 'required|exists:askleic.answer,answer_id', // Ensure the answer being replied to exists
+        ]);
+
+        $newAnswer = Answer::create([
+            'content' => $request->content,
+            'created_date' => now(),
+        ]);
+
+        UserPostsAnswer::create([
+            'user_id' => $user->user_id,
+            'answer_id' => $newAnswer->answer_id,
+        ]);
+
+        AnswerToAnswer::create([
+            'answer_reply' => $newAnswer->answer_id, // New answer's ID
+            'answer' => $request->answer_id,        // Existing answer being replied to
+        ]);
+
+        return redirect()->route('question.show', ['id' => $request->question_id])
+        ->with('success', 'Your reply has been submitted!');
+    }
+
+    public function storeAnswerToAnswer(Request $request, $id)
+    {
+        // Validate the content
+        $request->validate([
+            'content' => 'required|max:1500',
+        ]);
+
+        $parentAnswer = Answer::findOrFail($id);
+
+        $reply = Answer::create([
+            'content' => $request->content,
+            'created_date' => now(),
+            'author_id' => auth()->id(), // Assuming 'author_id' links to the user
+        ]);
+
+        AnswerToAnswer::create([
+            'answer_reply' => $reply->answer_id, // New answer ID (reply)
+            'answer' => $parentAnswer->answer_id, // Parent answer ID
+        ]);
+
+        return redirect()->route('question.show', ['id' => $id])
+                         ->with('success', 'Your answer has been posted!');
+    }
+
+
+
+
+
+
+
+
+
+
+
     public function edit($id)
     {
         $answer = Answer::findOrFail($id);
