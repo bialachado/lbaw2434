@@ -4,11 +4,18 @@
 
 <head>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/confirm.css') }}">
+    
+    <!-- Load jQuery (if you need it for other parts) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Then load your custom script -->
     <script src="{{ asset('js/confirm.js') }}"></script>
+    
+    <link rel="stylesheet" href="{{ asset('css/confirm.css') }}">
     <link href="{{ url('css/question.css') }}" rel="stylesheet">
-    <meta name="csrf-token" content="{{ csrf_token() }}"> <!-- Adicionado para suporte a AJAX -->
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 </head>
+
 
 <div class="question-container">
     <h1>{{ $question->title }}</h1>
@@ -60,60 +67,69 @@
         @if ($question->answers->isEmpty())
             <p>No answers yet. Be the first to answer!</p>
         @else
-            @foreach ($question->answers as $answer)
-                <div>
-                    @if($answer->isVerified())
-                    <h3>
-                        <span class="badge badge-success">Verified <i class="fa-solid fa-check"></i></span>
-                    </h3>
+        @foreach ($question->answers as $answer)
+    <div>
+        @if($answer->isVerified())
+        <h3>
+            <span class="badge badge-success">Verified <i class="fa-solid fa-check"></i></span>
+        </h3>
+        @endif
 
-                    @endif
+        <p>{{ $answer->content }}</p>
 
-                    <p>{{ $answer->content }}</p>
+        @if((auth()->check() && (auth()->user()->isVerified())) && !$answer->isVerified())
+            <form action="{{ route('answers.verify', $answer->answer_id) }}" method="POST" style="display:inline;">
+                @csrf
+                <button type="submit" class="btn btn-success">
+                    <i class="fa-solid fa-check"></i> 
+                </button>
+            </form>
+        @endif
 
-                    @if((auth()->check() && (auth()->user()->isVerified())) && !$answer->isVerified())
-                        <form action="{{ route('answers.verify', $answer->answer_id) }}" method="POST" style="display:inline;">
-                            @csrf
-                            <button type="submit" class="btn btn-success">
-                                <i class="fa-solid fa-check"></i> 
-                            </button>
-                        </form>
-                    @endif
-                    
-                    <small>
-                        Posted by
-                        <a href="{{ route('userProfile', parameters: $answer->author->user_id) }}">
-                            {{ $answer->author->first_name }} {{ $answer->author->last_name }}
-                        </a>
-                        on
-                        {{ $answer->created_date ? \Carbon\Carbon::parse($answer->created_date)->format('M d, Y') : 'Date not available' }}
-                    </small>
+        <small>
+            Posted by
+            <a href="{{ route('userProfile', parameters: $answer->author->user_id) }}">
+                {{ $answer->author->first_name }} {{ $answer->author->last_name }}
+            </a>
+            on
+            {{ $answer->created_date ? \Carbon\Carbon::parse($answer->created_date)->format('M d, Y') : 'Date not available' }}
+        </small>
 
-                    @auth
-                        <!-- Botão de Editar Resposta -->
-                        @if(auth()->id() == $answer->author->user_id && !$answer->isVerified() )
-                            <form action="{{ route('answers.edit', $answer->answer_id) }}" method="GET" style="display:inline;">
-                                @csrf
-                                <button type="submit" class="btn btn-warning" id="edit-answer">
-                                    <i class="fa-solid fa-pen-to-square"></i>
-                                </button>
-                            </form>
-                        @endif
+        @auth
+        <!-- Botão de Editar Resposta -->
+        @if(auth()->id() == $answer->author->user_id && !$answer->isVerified())
+            <form action="{{ route('answers.edit', $answer->answer_id) }}" method="GET" style="display:inline;">
+                @csrf
+                <button type="submit" class="btn btn-warning" id="edit-answer">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                </button>
+            </form>
+        @endif
 
-                        <!-- Botão de Deletar Resposta -->
-                        @if((auth()->id() == $answer->author->user_id && !$answer->isVerified()) || (auth()->user()->isModerator() || auth()->user()->isAdmin()))
-                            <form action="{{ route('answers.delete', $answer->answer_id) }}" method="POST" style="display:inline;">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-danger">
-                                    <i class="fas fa-trash"></i>
-                                </button>
-                            </form>
-                        @endif
-                    @endauth
-                </div>
-                <br>
-            @endforeach
+        <!-- Botão de Deletar Resposta -->
+        @if((auth()->id() == $answer->author->user_id && !$answer->isVerified()) || (auth()->user()->isModerator() || auth()->user()->isAdmin()))
+            <form action="{{ route('answers.delete', $answer->answer_id) }}" method="POST" style="display:inline;">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn btn-danger">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </form>
+        @endif
+        @endauth
+
+        <button class="btn btn-info toggle-replies" data-answer-id="{{ $answer->answer_id }}">
+            <span class="toggle-icon"><i class="fa fa-chevron-down"></i></span> 
+            <span class="reply-count">{{ $answer->replies_count }} replies</span>
+        </button>
+
+
+        
+
+    </div>
+    <br>
+@endforeach
+
         @endif
     </div>
 

@@ -149,9 +149,8 @@ class Answer extends Model
         return $this->belongsToMany(
             Answer::class,         
             'askleic.answer_to_answer', 
-            'answer_reply',          
-            'answer'             
+            'answer',          
+            'answer_reply'             
         )->using(AnswerToAnswer::class); 
     }
-
 }

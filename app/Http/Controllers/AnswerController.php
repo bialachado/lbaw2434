@@ -8,6 +8,7 @@ use App\Models\UserPostsAnswer;
 use App\Models\Question;
 use Illuminate\Http\Request;
 use App\Controllers\QuestionController;
+use App\Models\AnswerToAnswer;
 
 class AnswerController extends Controller
 {
@@ -66,59 +67,51 @@ class AnswerController extends Controller
     }
 
 
-    public function createAnswerToAnswer(Request $request)
+    public function createAnswerToAnswer(Request $request, $answerId)
+{
+    $this->authorize('create', Answer::class);
+
+    $user = auth()->user();
+
+    $request->validate([
+        'content' => 'required|max:1500',
+        'answer_id' => 'exists:askleic.answer,answer_id', // Ensure the parent answer exists
+    ]);
+
+    $parentAnswer = Answer::findOrFail($answerId);
+
+    $newAnswer = Answer::create([
+        'content' => $request->content,
+        'created_date' => now(),
+        'author_id' => $user->id, // Assuming 'author_id' links to the user
+    ]);
+
+    // Log the user who created the answer (if necessary)
+    UserPostsAnswer::create([
+        'user_id' => $user->user_id,
+        'answer_id' => $newAnswer->answer_id,
+    ]);
+
+    // Link the new answer to the parent answer
+    AnswerToAnswer::create([
+        'answer_reply' => $newAnswer->answer_id, // New answer ID (reply)
+        'answer' => $parentAnswer->answer_id, // Parent answer ID
+    ]);
+
+    return redirect()->route('question.show', ['id' => $parentAnswer->question_id])
+                     ->with('success', 'Your reply has been submitted!');
+}
+
+
+    public function fetchReplies($answerId)
     {
-        $this->authorize('create', Answer::class); 
-        $user = auth()->user();
+        $answer = Answer::findOrFail($answerId);
 
-        $request->validate([
-            'content' => 'required|max:1500',
-            'answer_id' => 'required|exists:askleic.answer,answer_id', // Ensure the answer being replied to exists
-        ]);
+        // Use the `answers()` relationship to get replies
+        $replies = $answer->answers;
 
-        $newAnswer = Answer::create([
-            'content' => $request->content,
-            'created_date' => now(),
-        ]);
-
-        UserPostsAnswer::create([
-            'user_id' => $user->user_id,
-            'answer_id' => $newAnswer->answer_id,
-        ]);
-
-        AnswerToAnswer::create([
-            'answer_reply' => $newAnswer->answer_id, // New answer's ID
-            'answer' => $request->answer_id,        // Existing answer being replied to
-        ]);
-
-        return redirect()->route('question.show', ['id' => $request->question_id])
-        ->with('success', 'Your reply has been submitted!');
+        return response()->json($replies);
     }
-
-    public function storeAnswerToAnswer(Request $request, $id)
-    {
-        // Validate the content
-        $request->validate([
-            'content' => 'required|max:1500',
-        ]);
-
-        $parentAnswer = Answer::findOrFail($id);
-
-        $reply = Answer::create([
-            'content' => $request->content,
-            'created_date' => now(),
-            'author_id' => auth()->id(), // Assuming 'author_id' links to the user
-        ]);
-
-        AnswerToAnswer::create([
-            'answer_reply' => $reply->answer_id, // New answer ID (reply)
-            'answer' => $parentAnswer->answer_id, // Parent answer ID
-        ]);
-
-        return redirect()->route('question.show', ['id' => $id])
-                         ->with('success', 'Your answer has been posted!');
-    }
-
 
 
 

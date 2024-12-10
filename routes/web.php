@@ -115,3 +115,7 @@ Route::post('/verification-approve/{userId}', [UserController::class, 'approveVe
 Route::post('/answers/{id}/verify', [AnswerController::class, 'verify'])->name('answers.verify');
 
 
+// Route to create a reply
+Route::post('/answers/{answerId}/reply', [AnswerController::class, 'createAnswerToAnswer'])->name('answers.reply');
+// Route to fetch replies
+Route::get('/answers/{answerId}/replies', [AnswerController::class, 'fetchReplies'])->name('answers.replies');
