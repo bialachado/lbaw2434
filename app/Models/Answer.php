@@ -153,4 +153,11 @@ class Answer extends Model
             'answer_reply'             
         )->using(AnswerToAnswer::class); 
     }
+
+
+    public function getReplyCount()
+    {
+        // Use the 'answers' relationship to count the replies
+        return $this->answers()->count(); // This will count how many replies are related to the answer
+    }
 }

@@ -120,8 +120,9 @@
 
         <button class="btn btn-info toggle-replies" data-answer-id="{{ $answer->answer_id }}">
             <span class="toggle-icon"><i class="fa fa-chevron-down"></i></span> 
-            <span class="reply-count">{{ $answer->replies_count }} replies</span>
+            <span class="reply-count">{{ $answer->getReplyCount() }} replies</span>
         </button>
+
 
 
         

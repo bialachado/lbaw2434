@@ -66,6 +66,15 @@ class AnswerController extends Controller
                          ->with('success', 'Your answer has been posted!');
     }
 
+    public function index()
+    {
+        // Fetch answers and load the number of replies using the getReplyCount method
+        $answers = Answer::all();  // Retrieve all answers
+    
+        // Pass answers to the view
+        return view('your_view', compact('answers'));
+    }
+
 
     public function createAnswerToAnswer(Request $request, $answerId)
 {
@@ -73,6 +82,7 @@ class AnswerController extends Controller
 
     $user = auth()->user();
 
+    // Validate the request
     $request->validate([
         'content' => 'required|max:1500',
         'answer_id' => 'exists:askleic.answer,answer_id', // Ensure the parent answer exists
@@ -80,13 +90,13 @@ class AnswerController extends Controller
 
     $parentAnswer = Answer::findOrFail($answerId);
 
+    // Create a new answer as a reply
     $newAnswer = Answer::create([
         'content' => $request->content,
         'created_date' => now(),
-        'author_id' => $user->id, // Assuming 'author_id' links to the user
     ]);
 
-    // Log the user who created the answer (if necessary)
+    // Log the user who created the reply
     UserPostsAnswer::create([
         'user_id' => $user->user_id,
         'answer_id' => $newAnswer->answer_id,
@@ -94,13 +104,20 @@ class AnswerController extends Controller
 
     // Link the new answer to the parent answer
     AnswerToAnswer::create([
-        'answer_reply' => $newAnswer->answer_id, // New answer ID (reply)
-        'answer' => $parentAnswer->answer_id, // Parent answer ID
+        'answer_reply' => $newAnswer->answer_id,
+        'answer' => $parentAnswer->answer_id,
     ]);
 
-    return redirect()->route('question.show', ['id' => $parentAnswer->question_id])
-                     ->with('success', 'Your reply has been submitted!');
+    // Return the newly created reply as JSON for frontend to update dynamically
+    return response()->json([
+        'success' => true,
+        'reply' => [
+            'content' => $newAnswer->content,
+            'created_date' => $newAnswer->created_date->toDateTimeString(),
+        ],
+    ]);
 }
+
 
 
     public function fetchReplies($answerId)
@@ -113,6 +130,19 @@ class AnswerController extends Controller
         return response()->json($replies);
     }
 
+    public function getReplyCount($answerId)
+    {
+        // Find the answer
+        $answer = Answer::findOrFail($answerId);
+
+        // Use the `answers()` relationship to get replies (this uses the 'answer_to_answer' pivot table)
+        $replies = $answer->answers; // Fetch all replies
+
+        // Return the count of replies
+        return response()->json([
+            'replies_count' => $replies->count() // Return the number of replies
+        ]);
+    }
 
 
 

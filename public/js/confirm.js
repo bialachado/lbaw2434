@@ -13,6 +13,8 @@ function confirmDelete() {
     document.getElementById('deleteForm').submit();
 }
 
+
+
 $(document).ready(function () {
     // Toggle replies visibility and load them dynamically
     $('.toggle-replies').on('click', function () {
