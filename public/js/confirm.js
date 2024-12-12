@@ -19,7 +19,7 @@ $(document).ready(function () {
     // Toggle replies visibility and load them dynamically
     $('.toggle-replies').on('click', function () {
         const answerId = $(this).data('answer-id'); // Get the ID of the clicked answer
-        const answerElement = $(this).closest('div'); // Get the parent answer element where the replies should be inserted
+        const answerElement = $(this).closest('div'); // Get the parent answer element
         const icon = $(this).find('.toggle-icon i'); // Find the toggle icon (chevron)
         const replyCount = $(this).find('.reply-count'); // Find the reply count text
 
@@ -42,13 +42,16 @@ $(document).ready(function () {
                         answerElement.append('<p>No replies yet.</p>');
                     }
 
+                    // Append the "Add Reply" form dynamically
+                    
+
                     // Mark the answer as having loaded replies
                     answerElement.addClass('loaded');
-                    
+
                     // Update the toggle icon and text
                     icon.removeClass('fa-chevron-down').addClass('fa-chevron-up');
                     replyCount.text(`${replies.length} replies`);
-                    
+
                     // Make replies container visible
                     answerElement.find('.reply').show(); // Simply show the container
                 })
@@ -58,7 +61,7 @@ $(document).ready(function () {
                 });
         } else {
             // Toggle visibility if replies are already loaded
-            answerElement.find('.reply').toggle(); // Show or hide the replies directly beneath the answer
+            answerElement.find('.reply').toggle();
 
             // Toggle the icon direction
             if (icon.hasClass('fa-chevron-down')) {
@@ -68,4 +71,23 @@ $(document).ready(function () {
             }
         }
     });
+
+
 });
+
+$(document).on('click', '.toggle-replies', function () {
+    const answerId = $(this).data('answer-id');  // Get the answer ID from the button
+    const formContainer = $(this).closest('div').find('.reply-form-container'); // Find the form container
+
+    // Toggle visibility of the form container
+    formContainer.slideToggle();  // Use slideToggle for smooth transition
+
+    // Optionally, change the icon based on visibility
+    const icon = $(this).find('.toggle-icon i');
+    if (formContainer.is(':visible')) {
+        icon.removeClass('fa-chevron-down').addClass('fa-chevron-up');
+    } else {
+        icon.removeClass('fa-chevron-up').addClass('fa-chevron-down');
+    }
+});
+

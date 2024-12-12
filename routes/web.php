@@ -120,3 +120,11 @@ Route::post('/answers/{answerId}/reply', [AnswerController::class, 'createAnswer
 // Route to fetch replies
 Route::get('/answers/{answerId}/replies', [AnswerController::class, 'fetchReplies'])->name('answers.replies');
 Route::get('/answers/{answerId}/reply-count', [AnswerController::class, 'getReplyCount']);
+Route::post('/answers/{answerId}/reply', [AnswerController::class, 'createAnswerToAnswer'])->name('answers.replies.create');
+Route::get('/get-reply-form/{answerId}', function ($answerId) {
+    return view('reply_form', ['answerId' => $answerId]);
+});
+
+
+Route::post('/answers/{answerId}/reply', [AnswerController::class, 'createAnswerToAnswer']);
+Route::post('/answers/{answerId}/reply', [AnswerController::class, 'createAnswerToAnswer'])->name('answers.reply');

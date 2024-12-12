@@ -109,13 +109,7 @@ class AnswerController extends Controller
     ]);
 
     // Return the newly created reply as JSON for frontend to update dynamically
-    return response()->json([
-        'success' => true,
-        'reply' => [
-            'content' => $newAnswer->content,
-            'created_date' => $newAnswer->created_date->toDateTimeString(),
-        ],
-    ]);
+    return redirect()->back()->with('success', 'Your reply has been posted!');
 }
 
 

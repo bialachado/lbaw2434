@@ -123,6 +123,20 @@
             <span class="reply-count">{{ $answer->getReplyCount() }} replies</span>
         </button>
 
+       
+        @auth
+        <form class="reply-form" data-answer-id="{{ $answer->answer_id }}" method="POST" action="{{ route('answers.reply', $answer->answer_id) }}">
+                @csrf
+                <textarea name="content" rows="4" placeholder="Write your reply..." required></textarea>
+                <button type="submit">Submit Reply</button>
+            </form>
+            <p class="success-message" style="color: green; display: none;">Your reply has been posted!</p>
+        @else
+            <p>Please <a href="{{ route('login') }}">login</a> to add a reply.</p>
+        @endauth
+                        
+
+        
 
 
         
