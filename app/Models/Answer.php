@@ -90,16 +90,29 @@ class Answer extends Model
         );
     }
 
+    /*
     public function votes()
     {
         return $this->belongsToMany(
-            Vote::class, 
-            'askleic.vote_on_answer', 
-            'answer_id',  
-            'vote_id' 
-        )->using(VoteOnAnswer::class); 
+            Vote::class,
+            'askleic.vote_on_answer',
+            'answer_id',
+            'vote_id'
+        )->withPivot('vote_type');
     }
-
+        */
+        public function votes()
+{
+    return $this->belongsToMany(
+        Vote::class,
+        'askleic.vote_on_answer',
+        'answer_id',
+        'vote_id'
+    )->select(
+        'askleic.vote.*',
+        'askleic.vote_on_answer.answer_id as vote_answer_id'
+    );
+}
 
 
     public function isVerified()
@@ -142,4 +155,29 @@ class Answer extends Model
         // Return the updated instance
         return $this;
     }
+
+    public function getUpvotesAttribute()
+{
+    return $this->votes()->where('vote_type', true)->count();
+}
+
+public function getDownvotesAttribute()
+{
+    return $this->votes()->where('vote_type', false)->count();
+}
+
+public function upvotesCount()
+{
+    return $this->votes()
+        ->where('askleic.vote.vote_type', true)
+        ->count();
+}
+
+public function downvotesCount()
+{
+    return $this->votes()
+        ->where('askleic.vote.vote_type', false)
+        ->count();
+}
+
 }

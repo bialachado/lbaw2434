@@ -13,6 +13,8 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\AnswerController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\VerifiedUserController;
+use App\Http\Controllers\VoteController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -123,4 +125,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/tags/{id}/edit', [TagController::class, 'edit'])->name('admin.tags.edit');
     Route::put('/admin/tags/{id}', [TagController::class, 'update'])->name('admin.tags.update');
     Route::delete('/admin/tags/{id}', [TagController::class, 'destroy'])->name('admin.tags.destroy');
+});
+
+//-- Vote Routes --//
+Route::middleware('auth')->group(function () {
+    Route::post('/answers/{id}/vote', [VoteController::class, 'voteOnAnswer'])->name('answers.vote');
 });

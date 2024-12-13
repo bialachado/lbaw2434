@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="{{ asset('css/confirm.css') }}">
     <script src="{{ asset('js/confirm.js') }}"></script>
     <link href="{{ url('css/question.css') }}" rel="stylesheet">
-    <meta name="csrf-token" content="{{ csrf_token() }}"> <!-- Adicionado para suporte a AJAX -->
+    <meta name="csrf-token" content="{{ csrf_token() }}"> 
 </head>
 
 <div class="question-container">
@@ -55,67 +55,57 @@
     <hr>
 
     <div class="answers">
-        <h2>Answers ({{ $question->answers->count() }})</h2>
+    <h2>Answers ({{ $question->answers->count() }})</h2>
 
-        @if ($question->answers->isEmpty())
-            <p>No answers yet. Be the first to answer!</p>
-        @else
-            @foreach ($question->answers as $answer)
-                <div>
-                    @if($answer->isVerified())
-                    <h3>
-                        <span class="badge badge-success">Verified <i class="fa-solid fa-check"></i></span>
-                    </h3>
+    @if ($question->answers->isEmpty())
+        <p>No answers yet. Be the first to answer!</p>
+    @else
+        @foreach ($question->answers as $answer)
+            <div class="answer-container mb-4 p-3 border rounded">
+                @if($answer->isVerified())
+                    <span class="badge badge-success">Verified <i class="fa-solid fa-check"></i></span>
+                @endif
 
-                    @endif
+                <p>{{ $answer->content }}</p>
 
-                    <p>{{ $answer->content }}</p>
-
-                    @if((auth()->check() && (auth()->user()->isVerified())) && !$answer->isVerified())
-                        <form action="{{ route('answers.verify', $answer->answer_id) }}" method="POST" style="display:inline;">
-                            @csrf
-                            <button type="submit" class="btn btn-success">
-                                <i class="fa-solid fa-check"></i> 
-                            </button>
-                        </form>
-                    @endif
-                    
-                    <small>
-                        Posted by
-                        <a href="{{ route('userProfile', parameters: $answer->author->user_id) }}">
-                            {{ $answer->author->first_name }} {{ $answer->author->last_name }}
-                        </a>
-                        on
-                        {{ $answer->created_date ? \Carbon\Carbon::parse($answer->created_date)->format('M d, Y') : 'Date not available' }}
-                    </small>
-
+                <!-- Votação -->
+                <div class="d-flex align-items-center">
                     @auth
-                        <!-- Botão de Editar Resposta -->
-                        @if(auth()->id() == $answer->author->user_id && !$answer->isVerified() )
-                            <form action="{{ route('answers.edit', $answer->answer_id) }}" method="GET" style="display:inline;">
+                        <div class="vote-buttons mr-3">
+                            <!-- Upvote -->
+                            <form method="POST" action="{{ route('answers.vote', $answer->answer_id) }}" style="display:inline;">
                                 @csrf
-                                <button type="submit" class="btn btn-warning" id="edit-answer">
-                                    <i class="fa-solid fa-pen-to-square"></i>
+                                <input type="hidden" name="vote_type" value="1">
+                                <button type="submit" class="btn btn-success btn-sm">
+                                    <i class="fas fa-thumbs-up"></i> {{ $answer->upvotesCount() }}
                                 </button>
                             </form>
-                        @endif
 
-                        <!-- Botão de Deletar Resposta -->
-                        @if((auth()->id() == $answer->author->user_id && !$answer->isVerified()) || (auth()->user()->isModerator() || auth()->user()->isAdmin()))
-                            <form action="{{ route('answers.delete', $answer->answer_id) }}" method="POST" style="display:inline;">
+                            <!-- Downvote -->
+                            <form method="POST" action="{{ route('answers.vote', $answer->answer_id) }}" style="display:inline;">
                                 @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-danger">
-                                    <i class="fas fa-trash"></i>
+                                <input type="hidden" name="vote_type" value="0">
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    <i class="fas fa-thumbs-down"></i> {{ $answer->downvotesCount() }}
                                 </button>
                             </form>
-                        @endif
+                        </div>
                     @endauth
+
+                    <!-- Informações do Autor -->
+                    <small class="text-muted">
+                        Posted by
+                        <a href="{{ route('userProfile', $answer->author->user_id) }}">
+                            {{ $answer->author->first_name }} {{ $answer->author->last_name }}
+                        </a> on
+                        {{ \Carbon\Carbon::parse($answer->created_date)->format('M d, Y') }}
+                    </small>
                 </div>
-                <br>
-            @endforeach
-        @endif
-    </div>
+            </div>
+        @endforeach
+    @endif
+</div>
+
 
     <!-- Add Answer Form -->
     <div class="add-answer">

@@ -30,4 +30,14 @@ class Vote extends Model
     {
         return $this->belongsTo(User::class, 'user_id', 'user_id');
     }
+
+    public function answers()
+    {
+        return $this->belongsToMany(
+            Answer::class, 
+            'askleic.vote_on_answer', 
+            'vote_id', 
+            'answer_id'
+        );
+    }
 }
