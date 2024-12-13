@@ -108,21 +108,26 @@ class AnswerController extends Controller
         'answer' => $parentAnswer->answer_id,
     ]);
 
-    // Return the newly created reply as JSON for frontend to update dynamically
+    // Redirect back with a success message
     return redirect()->back()->with('success', 'Your reply has been posted!');
 }
 
+    
 
 
-    public function fetchReplies($answerId)
-    {
-        $answer = Answer::findOrFail($answerId);
 
-        // Use the `answers()` relationship to get replies
-        $replies = $answer->answers;
+public function fetchReplies($answerId)
+{
+    // Retrieve the answer by its ID or throw a 404 error if not found
+    $answer = Answer::findOrFail($answerId);
 
-        return response()->json($replies);
-    }
+    // Get the replies, including the author information for each reply
+    $replies = $answer->answers()->with('author')->get();
+
+    // Return the replies along with their author information as JSON
+    return response()->json($replies);
+}
+
 
     public function getReplyCount($answerId)
     {

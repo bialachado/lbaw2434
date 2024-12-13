@@ -157,7 +157,6 @@ class Answer extends Model
 
     public function getReplyCount()
     {
-        // Use the 'answers' relationship to count the replies
-        return $this->answers()->count(); // This will count how many replies are related to the answer
+        return $this->answers()->count(); 
     }
 }
