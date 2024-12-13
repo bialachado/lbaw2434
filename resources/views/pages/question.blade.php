@@ -123,23 +123,77 @@
             <span class="reply-count">{{ $answer->getReplyCount() }} replies</span>
         </button>
 
-       
-        @auth
-        <form class="reply-form" data-answer-id="{{ $answer->answer_id }}" method="POST" action="{{ route('answers.reply', $answer->answer_id) }}">
-                @csrf
-                <textarea name="content" rows="4" placeholder="Write your reply..." required></textarea>
-                <button type="submit">Submit Reply</button>
-            </form>
-            <p class="success-message" style="color: green; display: none;">Your reply has been posted!</p>
-        @else
-            <p>Please <a href="{{ route('login') }}">login</a> to add a reply.</p>
-        @endauth
-                        
+        <script>
+                $(document).ready(function () {
+            // Toggle replies visibility and load them dynamically
+            $('.toggle-replies').on('click', function () {
+                const answerId = $(this).data('answer-id'); // Get the ID of the clicked answer
+                const answerElement = $(this).closest('div'); // Get the parent answer element
+                const icon = $(this).find('.toggle-icon i'); // Find the toggle icon (chevron)
+                const replyCount = $(this).find('.reply-count'); // Find the reply count text
 
-        
+                // Check if replies have already been loaded
+                if (!answerElement.hasClass('loaded')) {
+                    // Fetch replies via fetch API
+                    fetch(`/answers/${answerId}/replies`)
+                        .then(response => response.json()) // Parse JSON response
+                        .then(replies => {
+                            if (replies.length > 0) {
+                                replies.forEach(reply => {
+                                    answerElement.append(`
+                                        <div class="reply" style="margin-bottom: 10px;">
+                                            <p>${reply.content}</p>
+                                            <small>Posted on ${new Date(reply.created_date).toLocaleDateString()}</small>
+                                        </div>
+                                    `);
+                                });
+                            } else {
+                                answerElement.append('<p>No replies yet.</p>');
+                            }
 
+                            // Add reply form at the end of loaded replies
+                            const replyFormHtml = `
+                                @auth
+                                <form class="reply-form" data-answer-id="{{ $answer->answer_id }}" method="POST" action="{{ route('answers.reply', $answer->answer_id) }}">
+                                        @csrf
+                                        <textarea name="content" rows="4" placeholder="Write your reply..." required></textarea>
+                                        <button type="submit">Submit Reply</button>
+                                    </form>
+                                    <p class="success-message" style="color: green; display: none;">Your reply has been posted!</p>
+                                @else
+                                    <p>Please <a href="{{ route('login') }}">login</a> to add a reply.</p>
+                                @endauth
+                            `;
+                            answerElement.append(replyFormHtml);
 
-        
+                            // Mark the answer as having loaded replies
+                            answerElement.addClass('loaded');
+
+                            // Update the toggle icon and text
+                            icon.removeClass('fa-chevron-down').addClass('fa-chevron-up');
+                            replyCount.text(`${replies.length} replies`);
+
+                            // Make replies container visible
+                            answerElement.find('.reply').show();
+                        })
+                        .catch(error => {
+                            console.error('Error fetching replies:', error);
+                            alert('Failed to load replies. Please try again.');
+                        });
+                } else {
+                    // Toggle visibility if replies are already loaded
+                    answerElement.find('.reply').toggle();
+
+                    // Toggle the icon direction
+                    if (icon.hasClass('fa-chevron-down')) {
+                        icon.removeClass('fa-chevron-down').addClass('fa-chevron-up');
+                    } else {
+                        icon.removeClass('fa-chevron-up').addClass('fa-chevron-down');
+                    }
+                }
+            });
+        });
+       </script>
 
     </div>
     <br>
