@@ -145,10 +145,23 @@ CREATE TABLE vote ( -- R11
 );
 
 
-CREATE TABLE notification ( --R12
-    notification_id SERIAL PRIMARY KEY NOT NULL,
-    date TIMESTAMP NOT NULL CHECK (date <= CURRENT_DATE) 
+
+CREATE TABLE notification ( -- R12
+    notification_id SERIAL PRIMARY KEY,         
+    user_id INT NOT NULL,                       
+    question_id INT,                            
+    answer_id INT,                              
+    responder_id INT NOT NULL,                  
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,      
+    is_read BOOLEAN DEFAULT FALSE,              
+    
+    -- Restrições e relações
+    FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id),      
+    FOREIGN KEY (question_id) REFERENCES askLeic.question(question_id), 
+    FOREIGN KEY (answer_id) REFERENCES askLeic.answer(answer_id),     
+    FOREIGN KEY (responder_id) REFERENCES askLeic."user"(user_id)   
 );
+
 
 
 CREATE TABLE badge_notification ( -- R13
@@ -516,23 +529,18 @@ CREATE OR REPLACE FUNCTION fn_notify_new_reply() RETURNS TRIGGER AS $$
 DECLARE
     original_author_id INTEGER;
 BEGIN
-    -- Obtém o ID do autor da resposta original usando a relação user_posts_answer e o campo answer_reply da tabela answer_to_answer
+    -- Obter o ID do autor da resposta original
     SELECT user_id INTO original_author_id
     FROM askLeic.user_posts_answer
     WHERE answer_id = NEW.answer;
 
-    -- Insere a notificação com apenas a data atual (sem hora) para satisfazer a restrição
-    INSERT INTO askLeic.notification (date)
-    VALUES (CURRENT_DATE);
-
-    -- Associa a notificação ao utilizador
-    INSERT INTO askLeic.user_has_notification (user_id, notification_id)
-    VALUES (original_author_id, CURRVAL(pg_get_serial_sequence('notification', 'notification_id')));
+    -- Inserir notificação
+    INSERT INTO askLeic.notification (user_id, answer_id, responder_id, created_at)
+    VALUES (original_author_id, NEW.answer, NEW.answer_reply, CURRENT_TIMESTAMP);
 
     RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
-
 
 /*
 -- Creates a notification when a new vote is added to an answer
@@ -566,31 +574,16 @@ CREATE OR REPLACE FUNCTION fn_notify_question_reported() RETURNS TRIGGER AS $$
 DECLARE
     admin_or_mod INTEGER;
 BEGIN
-    -- Notifica todos os administradores
-    FOR admin_or_mod IN SELECT admin_id AS user_id FROM  askLeic.admin LOOP
-        -- Insere a notificação
-        INSERT INTO notification (date)
-        VALUES (CURRENT_TIMESTAMP);
-
-        -- Associa a notificação ao administrador
-        INSERT INTO  askLeic.user_has_notification (user_id, notification_id)
-        VALUES (admin_or_mod, CURRVAL(pg_get_serial_sequence('notification', 'notification_id')));
-    END LOOP;
-
-    -- Notifica todos os moderadores
-    FOR admin_or_mod IN SELECT moderator_id AS user_id FROM moderator LOOP
-        -- Insere a notificação
-        INSERT INTO notification (date)
-        VALUES (CURRENT_TIMESTAMP);
-
-        -- Associa a notificação ao moderador
-        INSERT INTO  askLeic.user_has_notification (user_id, notification_id)
-        VALUES (admin_or_mod, CURRVAL(pg_get_serial_sequence('notification', 'notification_id')));
+    -- Notificar administradores e moderadores
+    FOR admin_or_mod IN (SELECT admin_id FROM askLeic.admin UNION SELECT moderator_id FROM askLeic.moderator) LOOP
+        INSERT INTO askLeic.notification (user_id, question_id, responder_id, created_at)
+        VALUES (admin_or_mod, NEW.question_id, NEW.reporter_id, CURRENT_TIMESTAMP);
     END LOOP;
 
     RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
+
 
 CREATE TRIGGER trg_notify_question_reported
 AFTER INSERT ON askLeic.question_reports
@@ -630,22 +623,19 @@ CREATE OR REPLACE FUNCTION fn_notify_answer_verified() RETURNS TRIGGER AS $$
 DECLARE
     author_id INTEGER;
 BEGIN
-    -- Verifica se a resposta foi alterada para verificada
     IF NEW.verified = TRUE AND OLD.verified = FALSE THEN
-        -- Obtém o ID do autor da resposta
-        SELECT user_id INTO author_id FROM  askLeic.answer WHERE answer_id = NEW.answer_id;
+        SELECT user_id INTO author_id
+        FROM askLeic.user_posts_answer
+        WHERE answer_id = NEW.answer_id;
 
-        -- Insere a notificação
-        INSERT INTO notification (date)
-        VALUES (CURRENT_TIMESTAMP);
-
-        -- Associa a notificação ao autor da resposta
-        INSERT INTO user_has_notification (user_id, notification_id)
-        VALUES (author_id, CURRVAL(pg_get_serial_sequence('notification', 'notification_id')));
+        INSERT INTO askLeic.notification (user_id, answer_id, responder_id, date)
+        VALUES (author_id, NEW.answer_id, NEW.answer_id, CURRENT_TIMESTAMP);
     END IF;
+
     RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
+
 
 CREATE TRIGGER trg_notify_answer_verified
 AFTER UPDATE ON  askLeic.answer
@@ -711,7 +701,46 @@ FOR EACH ROW
 EXECUTE FUNCTION restrict_edit_verified_content();
 
 
+-- NOVO: para notificações de resposta a perguntas
+CREATE OR REPLACE FUNCTION create_question_notification()
+RETURNS TRIGGER AS $$
+DECLARE
+    question_author_id INTEGER;
+    related_question_id INTEGER;
+    answer_author_id INTEGER;
+BEGIN
+    -- Obter o ID da pergunta associada à resposta
+    SELECT question_id INTO related_question_id
+    FROM askLeic.answer_to_question
+    WHERE answer_id = NEW.answer_id;
 
+    -- Obter o autor da pergunta
+    SELECT author_id INTO question_author_id
+    FROM askLeic.question
+    WHERE question_id = related_question_id;
+
+    -- Obter o autor da resposta a partir da tabela intermediária user_posts_answer
+    SELECT user_id INTO answer_author_id
+    FROM askLeic.user_posts_answer
+    WHERE answer_id = NEW.answer_id;
+
+    -- Inserir notificação apenas se o autor da pergunta for diferente do autor da resposta
+    IF question_author_id IS NOT NULL AND question_author_id != answer_author_id THEN
+        INSERT INTO askLeic.notification (user_id, question_id, responder_id, created_at, is_read)
+        VALUES (question_author_id, related_question_id, answer_author_id, CURRENT_TIMESTAMP, FALSE);
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Recriar o trigger
+DROP TRIGGER IF EXISTS trigger_answer_notification ON askLeic.answer;
+
+CREATE TRIGGER trigger_answer_notification
+AFTER INSERT ON askLeic.answer
+FOR EACH ROW
+EXECUTE FUNCTION create_question_notification();
 
 -------------------------------------
 -- TRANSACTIONS

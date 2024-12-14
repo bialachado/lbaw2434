@@ -251,13 +251,15 @@ INSERT INTO askLeic.vote (vote_type, user_id) VALUES
 (TRUE, 4);   -- Example: User with ID 4 liked a post
 
 
-INSERT INTO askLeic.notification (date)
+INSERT INTO askLeic.notification (user_id, question_id, responder_id, created_at, is_read)
 VALUES 
-(CURRENT_DATE - INTERVAL '1 day'),
-(CURRENT_DATE - INTERVAL '2 days'),
-(CURRENT_DATE - INTERVAL '3 days'),
-(CURRENT_DATE - INTERVAL '4 days'),
-(CURRENT_DATE - INTERVAL '5 days');
+(10, 1, 2, CURRENT_TIMESTAMP - INTERVAL '1 day', FALSE),
+(15, 2, 3, CURRENT_TIMESTAMP - INTERVAL '2 days', FALSE),
+(20, 3, 4, CURRENT_TIMESTAMP - INTERVAL '3 days', FALSE),
+(25, 4, 5, CURRENT_TIMESTAMP - INTERVAL '4 days', FALSE),
+(30, 5, 6, CURRENT_TIMESTAMP - INTERVAL '5 days', FALSE);
+
+
 
 -- LINK RELATIONS
 
