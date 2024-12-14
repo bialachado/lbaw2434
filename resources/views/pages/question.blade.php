@@ -178,51 +178,7 @@
     </div>
 </div>
 
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const followButtons = document.querySelectorAll('.follow-btn');
+<script src="{{ asset('js/followQuestion.js') }}"></script>
 
-        followButtons.forEach(button => {
-            button.addEventListener('click', function () {
-                const questionId = this.dataset.questionId;
-                const action = this.classList.contains('btn-primary') ? 'follow' : 'unfollow';
-                const url = action === 'follow'
-                    ? `/questions/${questionId}/follow`
-                    : `/questions/${questionId}/unfollow`;
-
-                fetch(url, {
-                    method: action === 'follow' ? 'POST' : 'DELETE',
-                    headers: {
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-                        'Content-Type': 'application/json',
-                    },
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.status === 'success') {
-                        const container = document.querySelector(`#follow-question-container-${questionId}`);
-                        if (data.action === 'follow') {
-                            container.innerHTML = `
-                                <button class="btn btn-danger follow-btn" data-question-id="${questionId}">
-                                    Unfollow
-                                </button>
-                            `;
-                        } else {
-                            container.innerHTML = `
-                                <button class="btn btn-primary follow-btn" data-question-id="${questionId}">
-                                    Follow
-                                </button>
-                            `;
-                        }
-                        attachFollowEvent(container.querySelector('.follow-btn'));
-                    } else {
-                        console.error(data.message || 'Action failed');
-                    }
-                })
-                .catch(error => console.error('Error:', error));
-            });
-        });
-    });
-</script>
 
 @endsection
