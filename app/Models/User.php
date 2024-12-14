@@ -184,4 +184,30 @@ class User extends Authenticatable
     return $this->hasMany(Notification::class, 'user_id')->orderBy('created_at', 'desc');
 }
 
+    public function badges()
+    {
+        return $this->belongsToMany(
+            Badge::class,
+            'askleic.awarded_badges',
+            'user_id',
+            'badge_id'
+        );
+    }
+
+    public function questionsCount()
+    {
+        return $this->questions()->count();
+    }
+    
+
+    public function assignBadge($badgeName)
+{
+    $badge = Badge::where('name', $badgeName)->first();
+
+    if ($badge && !$this->badges->contains($badge->badge_id)) {
+        $this->badges()->attach($badge->badge_id);
+    }
+}
+
+
 }

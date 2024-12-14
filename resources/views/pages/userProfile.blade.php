@@ -429,7 +429,32 @@
 </div>
 @endif
 
+<!-- My Badges Section -->
+<div class="container-box">
+        <h2>
+            @if(auth()->id() == $user->user_id)
+                My Badges
+            @else
+                {{ $user->first_name }} {{ $user->last_name }}'s Badges
+            @endif
+        </h2>
 
+        @forelse($user->badges as $badge)
+            <div class="badge-item mb-3">
+                <h5><i class="fas fa-award" style="color: gold;"></i> {{ $badge->name }}</h5>
+                <p>{{ $badge->description }}</p>
+            </div>
+            <hr>
+        @empty
+            <p>
+                @if(auth()->id() == $user->user_id)
+                    You have not earned any badges yet.
+                @else
+                    {{ $user->first_name }} {{ $user->last_name }} has not earned any badges yet.
+                @endif
+            </p>
+        @endforelse
+    </div>
 <!-- My Questions Section -->
 <div class="container-box">
     <h2>
@@ -457,6 +482,9 @@
         <p>You haven't posted any questions yet.</p>
     @endforelse
 </div>
+
+
+
 
 <div class="container-box">
     <h2>
@@ -544,9 +572,6 @@
 
 
 </div>
-
-
-
 
 
 @endsection

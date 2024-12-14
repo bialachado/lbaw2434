@@ -125,7 +125,9 @@
             </div>
 
             </div> 
-            @endif
+            @else
+            <a class="button" href="{{ url('/login') }}">Login</a>
+        @endif
 
             </header>
         

@@ -40,6 +40,17 @@ class QuestionController extends Controller
 
         $question->tags()->sync($request->tags);
 
+        $totalQuestions = $user->questionsCount();
+
+        if ($totalQuestions == 1) {
+            $user->assignBadge('Iniciante');
+        } elseif ($totalQuestions == 5) {
+            $user->assignBadge('Explorador');
+        } elseif ($totalQuestions == 10) {
+            $user->assignBadge('Contribuinte');
+        }
+
+        
         return redirect()->route('home')
                         ->with('success', 'Question created successfully');
     }
