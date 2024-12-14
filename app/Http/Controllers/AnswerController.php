@@ -56,6 +56,19 @@ class AnswerController extends Controller
             ]);
         }
         
+        // **Notificar os seguidores da pergunta**
+        foreach ($question->followers as $follower) {
+            if ($follower->user_id != $user->user_id && $follower->user_id != $question->author_id) { 
+                // Evita notificar o autor da pergunta e o autor da resposta
+                Notification::create([
+                    'user_id' => $follower->user_id,
+                    'question_id' => $question->question_id,
+                    'responder_id' => $user->user_id,
+                    'created_at' => now(),
+                    'is_read' => false,
+                ]);
+            }
+        }
 
         // Redirect back to the question page using the question_id
         return redirect()->route('question.show', ['id' => $request->question_id])

@@ -17,7 +17,7 @@
                        style="text-decoration: none; color: inherit;">
                         <strong>
                             {{ $notification->responder->name ?? 'Unknown User' }}
-                            respondeu à sua pergunta "{{ $notification->question->title ?? 'question' }}"
+                            respondeu à pergunta "{{ $notification->question->title ?? 'question' }}"
                         </strong>
                         <small>{{ $notification->created_at->diffForHumans() }}</small>
                     </a>

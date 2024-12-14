@@ -99,7 +99,7 @@
                             class="notification-link" 
                             data-id="{{ $notification->notification_id }}">
                                 <strong>
-                                    {{ $notification->responder->name ?? 'Unknown User' }} respondeu à sua pergunta "{{ $notification->question->title ?? 'question' }}"
+                                    {{ $notification->responder->name ?? 'Unknown User' }} respondeu à pergunta "{{ $notification->question->title ?? 'question' }}"
                                 </strong>
                                 <small>{{ $notification->created_at->diffForHumans() }}</small>
                             </a>
