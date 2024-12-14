@@ -66,54 +66,66 @@
                 </div>
             </div>   
             
-            <!-- Notifications  -->
+            <!-- Notifications -->
             <div class="notifications-dropdown">
-                <span class="notifications-icon" onclick="toggleDropdown('notificationsDropdown')">
-                    <i class="fas fa-bell"></i>
-                    @if(Auth::user()->notifications()->where('is_read', false)->count() > 0)
-                        <span class="badge badge-danger">
-                            {{ Auth::user()->notifications()->where('is_read', false)->count() }}
-                        </span>
-                    @endif
-                </span>
-                <div id="notificationsDropdown" class="dropdown-content" style="display: none;">
-                    @php
-                        $notifications = Auth::user()->notifications()
-                            ->with('responder', 'question') // Carrega relações para exibir nomes
-                            ->orderBy('created_at', 'desc')
-                            ->limit(10)
-                            ->get();
-                    @endphp
+                            <span class="notifications-icon" onclick="toggleDropdown('notificationsDropdown')">
+                                <i class="fas fa-bell"></i>
+                                @if(Auth::user()->notifications()->where('is_read', false)->count() > 0)
+                                    <span class="badge badge-danger">
+                                        {{ Auth::user()->notifications()->where('is_read', false)->count() }}
+                                    </span>
+                                @endif
+                            </span>
+                            <div id="notificationsDropdown" class="dropdown-content" style="display: none;">
+                                @php
+                                    $notifications = Auth::user()->notifications()
+                                        ->with('responder', 'question')
+                                        ->orderBy('created_at', 'desc')
+                                        ->limit(10)
+                                        ->get();
+                                @endphp
 
-                    @if($notifications->isEmpty())
-                        <p>Sem notificações.</p>
+                                @if($notifications->isEmpty())
+                                    <p>Sem notificações.</p>
+                                @else
+                                    <ul>
+                                        @foreach($notifications as $notification)
+                                            <li style="display: flex; justify-content: space-between; align-items: center;">
+                                                <div>
+                                                <a href="{{ route('question.show', ['id' => $notification->question_id]) }}">
+                                                    <strong>
+                                                        {{ $notification->responder->name ?? 'Unknown User' }}
+                                                        respondeu à sua pergunta "{{ $notification->question->title ?? 'question' }}"
+                                                    </strong>
+                                                    <small>{{ $notification->created_at->diffForHumans() }}</small>
+                                                </a>
+
+                                                </div>
+                                                <form method="POST" action="{{ route('notifications.read', ['id' => $notification->notification_id]) }}">
+                                                    @csrf
+                                                    <button type="submit" style="border: none; background: none; color: green; cursor: pointer;" title="Marcar como lida">
+                                                        <i class="fas fa-check"></i>
+                                                    </button>
+                                                </form>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+
+                                    <form method="POST" action="{{ route('notifications.readAll') }}">
+                                        @csrf
+                                        <button type="submit" class="btn btn-sm btn-outline-primary">Marcar todas como lidas</button>
+                                    </form>
+                                @endif
+
+                                <a href="{{ route('notifications.index') }}" class="btn btn-sm btn-link">Ver todas</a>
+                            </div>
+                        </div>
                     @else
-                        <ul>
-                            @foreach($notifications as $notification)
-                                <li>
-                                    <a href="{{ route('notifications.read', ['id' => $notification->notification_id]) }}">
-                                        <strong>
-                                            {{ $notification->responder->name ?? 'Unknown User' }}  
-                                            respondeu à sua pergunta "{{ $notification->question->title ?? 'question' }}"
-                                        </strong>
-                                        <small>{{ $notification->created_at->diffForHumans() }}</small>
-                                    </a>
-                                </li>
-                            @endforeach
-                        </ul>
-                        <form method="POST" action="{{ route('notifications.readAll') }}">
-                            @csrf
-                            <button type="submit" class="btn btn-sm btn-outline-primary">Marcar todas como lidas</button>
-                        </form>
+                        <a class="button" href="{{ url('/login') }}">Login</a>
                     @endif
-                    <a href="{{ route('notifications.index') }}" class="btn btn-sm btn-link">Ver todas</a>
                 </div>
-            </div>
-        @else
-            <a class="button" href="{{ url('/login') }}">Login</a>
-        @endif
-    </div>
-        </header>
+            </header>
+
         
         <section id="content">
                 @yield('content')

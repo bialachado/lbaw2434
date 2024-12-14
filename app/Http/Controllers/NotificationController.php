@@ -31,8 +31,9 @@ class NotificationController extends Controller
 
         $notification->update(['is_read' => true]);
 
-        return redirect()->route('notifications.index')->with('success', 'Notificação marcada como lida.');
+        return redirect()->back()->with('success', 'Notificação marcada como lida.');
     }
+
 
     // Marcar todas as notificações como lidas
     public function markAllAsRead()
@@ -42,6 +43,8 @@ class NotificationController extends Controller
             ->where('is_read', false)
             ->update(['is_read' => true]);
 
-        return redirect()->route('notifications.index')->with('success', 'Todas as notificações foram marcadas como lidas.');
+        // Volta para a página anterior
+        return redirect()->back()->with('success', 'Todas as notificações foram marcadas como lidas.');
     }
+
 }
