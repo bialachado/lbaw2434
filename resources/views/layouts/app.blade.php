@@ -64,7 +64,35 @@
                     <hr>
                     <a href="{{ url('/logout') }}" class="logout-link">Logout</a>
                 </div>
-            </div>            
+            </div>   
+            <!-- Notifications Dropdown -->
+            <div class="notifications-dropdown">
+                    <span class="notifications-icon" onclick="toggleDropdown('notificationsDropdown')">
+                        <i class="fas fa-bell"></i>
+                        @if(Auth::user()->notifications()->where('is_read', false)->count() > 0)
+                            <span class="badge badge-danger">
+                                {{ Auth::user()->notifications()->where('is_read', false)->count() }}
+                            </span>
+                        @endif
+                    </span>
+                    <div id="notificationsDropdown" class="dropdown-content notifications-list">
+                        @php
+                            $notifications = Auth::user()->notifications()->orderBy('created_at', 'desc')->limit(10)->get();
+                        @endphp
+                        @if($notifications->isEmpty())
+                            <p>Sem notificações.</p>
+                        @else
+                            <ul>
+                                @foreach($notifications as $notification)
+                                    <li>
+                                        <small>{{ $notification->created_at->diffForHumans() }}</small>:
+                                        {{ $notification->message ?? 'Nova notificação' }}
+                                    </li>
+                                @endforeach
+                            </ul>
+                        @endif
+                    </div>
+                </div>       
         @else
             <a class="button" href="{{ url('/login') }}">Login</a>
         @endif
@@ -90,6 +118,20 @@
                 </li>
             </ul>
         </footer>
+        <script>
+    function toggleDropdown(id) {
+        const dropdown = document.getElementById(id);
+        dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+
+        // Fecha ao clicar fora
+        window.onclick = function (event) {
+            if (!event.target.matches('.notifications-icon, .user-icon')) {
+                document.getElementById('userDropdown').style.display = 'none';
+                document.getElementById('notificationsDropdown').style.display = 'none';
+            }
+        };
+    }
+</script>
         <!-- for m0dal related stuff-->
         <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
         <script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.3/dist/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>

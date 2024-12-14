@@ -117,6 +117,82 @@ header h1 img.logo {
     margin: 10px 0;
 }
 
+/* Notificações */
+/* Notifications Dropdown */
+.notifications-dropdown {
+    position: relative; /* Mantém a posição relativa ao ícone */
+    margin-left: 20px; /* Espaçamento entre o ícone e outros elementos */
+    cursor: pointer;
+}
+
+.notifications-dropdown .notifications-icon {
+    font-size: 1.5em;
+    color: #8C0000;
+    position: relative;
+    transition: transform 0.2s, color 0.3s;
+}
+
+.notifications-dropdown .notifications-icon:hover {
+    transform: scale(1.1);
+    color: #6b0000;
+}
+
+.notifications-dropdown .badge {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    background-color: #d9534f;
+    color: white;
+    font-size: 0.8em;
+    border-radius: 50%;
+    padding: 3px 7px;
+}
+
+.notifications-dropdown .dropdown-content {
+    display: none; /* Escondido por padrão */
+    position: absolute;
+    top: 40px; /* Ajusta a posição */
+    right: 0;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 300px; /* Largura da dropdown */
+    z-index: 1000;
+    padding: 10px;
+    max-height: 300px; /* Define altura máxima */
+    overflow-y: auto; /* Adiciona scroll quando necessário */
+}
+
+.notifications-dropdown .dropdown-content ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.notifications-dropdown .dropdown-content li {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    color: #333;
+    font-size: 0.9em;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.notifications-dropdown .dropdown-content li:last-child {
+    border-bottom: none;
+}
+
+.notifications-dropdown .dropdown-content li:hover {
+    background-color: #f8f8f8;
+    cursor: pointer;
+}
+
+.notifications-dropdown .dropdown-content p {
+    margin: 0;
+    text-align: center;
+    color: #999;
+    font-size: 0.9em;
+}
 
 main {
     padding-top: 110px; 

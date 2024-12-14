@@ -178,4 +178,10 @@ class User extends Authenticatable
         $verifiedUser = $this->verifiedUser;  
         return $verifiedUser && !$verifiedUser->status;
     }
+
+    public function notifications()
+{
+    return $this->hasMany(Notification::class, 'user_id')->orderBy('created_at', 'desc');
+}
+
 }
