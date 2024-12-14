@@ -8,6 +8,7 @@ use App\Models\UserPostsAnswer;
 use App\Models\Question;
 use Illuminate\Http\Request;
 use App\Controllers\QuestionController;
+use App\Models\Notification;
 
 class AnswerController extends Controller
 {
@@ -22,6 +23,9 @@ class AnswerController extends Controller
             'content' => 'required|max:1500',
             'question_id' => 'required|exists:question,question_id', // Ensure the question exists
         ]);
+        
+        $question = Question::findOrFail($request->question_id);
+
 
         // Create the answer
         $answer = Answer::create([
@@ -38,8 +42,20 @@ class AnswerController extends Controller
         // Link the answer to the question
         AnswerToQuestion::create([
             'answer_id' => $answer->answer_id,
-            'question_id' => $request->question_id, // Using the question_id from the form
+            'question_id' => $request->question_id, 
         ]);
+
+        // **Criar notificação para o autor da pergunta**
+        if ($question->author_id != $user->user_id) { 
+            Notification::create([
+                'user_id' => $question->author_id, // Autor da pergunta
+                'is_read' => false,
+                'created_at' => now(),
+                'responder_id' => $user->user_id, // Utilizador que respondeu
+                'question_id' => $question->question_id, 
+            ]);
+        }
+        
 
         // Redirect back to the question page using the question_id
         return redirect()->route('question.show', ['id' => $request->question_id])

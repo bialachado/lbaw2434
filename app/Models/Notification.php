@@ -9,10 +9,10 @@ class Notification extends Model
 {
     use HasFactory;
 
-    // Nome correto da tabela na base de dados
     protected $table = 'notification';
+    public $timestamps = false; 
+    protected $primaryKey = 'notification_id'; // chave primária da tabela
 
-    // Colunas que podem ser preenchidas
     protected $fillable = [
         'user_id',
         'question_id',
@@ -21,6 +21,12 @@ class Notification extends Model
         'created_at',
         'is_read',
     ];
+
+    // Garante que created_at será tratado como Carbon (por causa da logica na blade)
+    protected $casts = [
+        'created_at' => 'datetime',
+    ];
+
 
     // Relacionamento com o utilizador
     public function user()
@@ -39,4 +45,9 @@ class Notification extends Model
     {
         return $this->belongsTo(Answer::class, 'answer_id');
     }
+
+    public function responder()
+{
+    return $this->belongsTo(User::class, 'responder_id', 'user_id');
+}
 }

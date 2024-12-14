@@ -14,6 +14,7 @@ use App\Http\Controllers\AnswerController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\VerifiedUserController;
 use App\Http\Controllers\VoteController;
+use App\Http\Controllers\NotificationController;
 
 
 /*
@@ -130,4 +131,19 @@ Route::middleware('auth')->group(function () {
 //-- Vote Routes --//
 Route::middleware('auth')->group(function () {
     Route::post('/answers/{id}/vote', [VoteController::class, 'voteOnAnswer'])->name('answers.vote');
+});
+
+//-- Notifications Routes --//
+Route::middleware('auth')->group(function () {
+    // Lista todas as notificações
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+
+    // Marcar uma notificação como lida
+    Route::get('/notifications/read/{id}', [NotificationController::class, 'markAsRead'])
+        ->where('id', '[0-9]+') 
+        ->name('notifications.read');
+
+    // Marcar todas as notificações como lidas
+    Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])
+        ->name('notifications.readAll');
 });

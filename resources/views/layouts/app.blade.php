@@ -65,42 +65,59 @@
                     <a href="{{ url('/logout') }}" class="logout-link">Logout</a>
                 </div>
             </div>   
-            <!-- Notifications Dropdown -->
+            
+            <!-- Notifications  -->
             <div class="notifications-dropdown">
-                    <span class="notifications-icon" onclick="toggleDropdown('notificationsDropdown')">
-                        <i class="fas fa-bell"></i>
-                        @if(Auth::user()->notifications()->where('is_read', false)->count() > 0)
-                            <span class="badge badge-danger">
-                                {{ Auth::user()->notifications()->where('is_read', false)->count() }}
-                            </span>
-                        @endif
-                    </span>
-                    <div id="notificationsDropdown" class="dropdown-content notifications-list">
-                        @php
-                            $notifications = Auth::user()->notifications()->orderBy('created_at', 'desc')->limit(10)->get();
-                        @endphp
-                        @if($notifications->isEmpty())
-                            <p>Sem notificações.</p>
-                        @else
-                            <ul>
-                                @foreach($notifications as $notification)
-                                    <li>
-                                        <small>{{ $notification->created_at->diffForHumans() }}</small>:
-                                        {{ $notification->message ?? 'Nova notificação' }}
-                                    </li>
-                                @endforeach
-                            </ul>
-                        @endif
-                    </div>
-                </div>       
+                <span class="notifications-icon" onclick="toggleDropdown('notificationsDropdown')">
+                    <i class="fas fa-bell"></i>
+                    @if(Auth::user()->notifications()->where('is_read', false)->count() > 0)
+                        <span class="badge badge-danger">
+                            {{ Auth::user()->notifications()->where('is_read', false)->count() }}
+                        </span>
+                    @endif
+                </span>
+                <div id="notificationsDropdown" class="dropdown-content" style="display: none;">
+                    @php
+                        $notifications = Auth::user()->notifications()
+                            ->with('responder', 'question') // Carrega relações para exibir nomes
+                            ->orderBy('created_at', 'desc')
+                            ->limit(10)
+                            ->get();
+                    @endphp
+
+                    @if($notifications->isEmpty())
+                        <p>Sem notificações.</p>
+                    @else
+                        <ul>
+                            @foreach($notifications as $notification)
+                                <li>
+                                    <a href="{{ route('notifications.read', ['id' => $notification->notification_id]) }}">
+                                        <strong>
+                                            {{ $notification->responder->name ?? 'Unknown User' }}  
+                                            respondeu à sua pergunta "{{ $notification->question->title ?? 'question' }}"
+                                        </strong>
+                                        <small>{{ $notification->created_at->diffForHumans() }}</small>
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
+                        <form method="POST" action="{{ route('notifications.readAll') }}">
+                            @csrf
+                            <button type="submit" class="btn btn-sm btn-outline-primary">Marcar todas como lidas</button>
+                        </form>
+                    @endif
+                    <a href="{{ route('notifications.index') }}" class="btn btn-sm btn-link">Ver todas</a>
+                </div>
+            </div>
         @else
             <a class="button" href="{{ url('/login') }}">Login</a>
         @endif
     </div>
-</header>
-            <section id="content">
+        </header>
+        
+        <section id="content">
                 @yield('content')
-            </section>     
+        </section>     
         </main>
         <footer id="everywhere_footer">
             <ul class="nav-list">
@@ -118,20 +135,31 @@
                 </li>
             </ul>
         </footer>
-        <script>
-    function toggleDropdown(id) {
-        const dropdown = document.getElementById(id);
-        dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
 
-        // Fecha ao clicar fora
-        window.onclick = function (event) {
-            if (!event.target.matches('.notifications-icon, .user-icon')) {
-                document.getElementById('userDropdown').style.display = 'none';
-                document.getElementById('notificationsDropdown').style.display = 'none';
+        <script>
+            function toggleDropdown(dropdownId) {
+                // Fecha todas as dropdowns
+                document.querySelectorAll('.dropdown-content').forEach(function (dropdown) {
+                    dropdown.style.display = 'none';
+                });
+
+                // Abre a dropdown específica
+                const dropdown = document.getElementById(dropdownId);
+                if (dropdown) {
+                    dropdown.style.display = (dropdown.style.display === 'block') ? 'none' : 'block';
+                }
             }
-        };
-    }
-</script>
+
+            // Fecha dropdowns ao clicar fora
+            window.onclick = function (event) {
+                if (!event.target.matches('.user-icon, .notifications-icon, .user-icon *, .notifications-icon *')) {
+                    document.querySelectorAll('.dropdown-content').forEach(function (dropdown) {
+                        dropdown.style.display = 'none';
+                    });
+                }
+            };
+        </script>
+
         <!-- for m0dal related stuff-->
         <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
         <script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.3/dist/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
