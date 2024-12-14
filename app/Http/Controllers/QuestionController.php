@@ -41,6 +41,7 @@ class QuestionController extends Controller
         $question->tags()->sync($request->tags);
 
         $totalQuestions = $user->questionsCount();
+        $totalInteractions = $totalQuestions + $user->answers()->count();
 
         if ($totalQuestions == 1) {
             $user->assignBadge('Iniciante');
@@ -50,6 +51,9 @@ class QuestionController extends Controller
             $user->assignBadge('Contribuinte');
         }
 
+        if ($totalInteractions == 50) {
+            $user->assignBadge('Colaborador ativo');
+        }
         
         return redirect()->route('home')
                         ->with('success', 'Question created successfully');

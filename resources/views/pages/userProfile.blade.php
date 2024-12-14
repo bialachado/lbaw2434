@@ -431,30 +431,34 @@
 
 <!-- My Badges Section -->
 <div class="container-box">
-        <h2>
-            @if(auth()->id() == $user->user_id)
-                My Badges
-            @else
-                {{ $user->first_name }} {{ $user->last_name }}'s Badges
-            @endif
-        </h2>
+    <h2>
+        @if(auth()->id() == $user->user_id)
+            My Badges
+        @else
+            {{ $user->first_name }} {{ $user->last_name }}'s Badges
+        @endif
+    </h2>
 
-        @forelse($user->badges as $badge)
-            <div class="badge-item mb-3">
-                <h5><i class="fas fa-award" style="color: gold;"></i> {{ $badge->name }}</h5>
-                <p>{{ $badge->description }}</p>
-            </div>
-            <hr>
-        @empty
-            <p>
-                @if(auth()->id() == $user->user_id)
-                    You have not earned any badges yet.
-                @else
-                    {{ $user->first_name }} {{ $user->last_name }} has not earned any badges yet.
-                @endif
-            </p>
-        @endforelse
-    </div>
+    @if($user->badges->isNotEmpty())
+        <ul class="badge-list">
+            @foreach($user->badges as $badge)
+                <li class="badge-item">
+                    <i class="fas fa-award" style="color: gold;"></i>
+                    <strong>{{ $badge->name }}</strong>: {{ $badge->description }}
+                </li>
+            @endforeach
+        </ul>
+    @else
+        <p>
+            @if(auth()->id() == $user->user_id)
+                You have not earned any badges yet.
+            @else
+                {{ $user->first_name }} {{ $user->last_name }} has not earned any badges yet.
+            @endif
+        </p>
+    @endif
+</div>
+
 <!-- My Questions Section -->
 <div class="container-box">
     <h2>

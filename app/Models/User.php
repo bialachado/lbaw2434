@@ -204,10 +204,15 @@ class User extends Authenticatable
 {
     $badge = Badge::where('name', $badgeName)->first();
 
-    if ($badge && !$this->badges->contains($badge->badge_id)) {
+    // Verifica se o badge existe e se o usuário ainda não o possui
+    if ($badge && !$this->badges()
+        ->where('askleic.awarded_badges.badge_id', $badge->badge_id)
+        ->exists()) 
+    {
         $this->badges()->attach($badge->badge_id);
     }
 }
+
 
 
 }

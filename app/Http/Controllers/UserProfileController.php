@@ -38,7 +38,7 @@ class UserProfileController extends Controller
         'user' => $user,
     ]);
     */
-    $user = User::with(['followedTags', 'questions', 'answers'])->findOrFail($id);
+    $user = User::with(['followedTags', 'questions', 'answers', 'badges'])->findOrFail($id);
     $tags = Tag::all(); // Todas as tags disponíveis
 
     // Define o título da página dinamicamente

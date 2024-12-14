@@ -55,7 +55,49 @@ class AnswerController extends Controller
                 'question_id' => $question->question_id, 
             ]);
         }
-        
+
+        // Lógica para atribuir badges
+        $totalQuestions = $user->questions()->count();
+        $totalAnswers = $user->answers()->count();
+        $totalInteractions = $user->questions()->count() + $totalAnswers;
+        $totalQuestionUpvotes = $user->questions()
+            ->withSum('votes', 'value') // Soma os votos associados a cada pergunta
+            ->get()
+            ->sum('votes_sum_value');
+
+        // Calcular upvotes nas respostas
+        $totalAnswerUpvotes = $user->answers()
+            ->withSum('votes', 'value') // Soma os votos associados a cada resposta
+            ->get()
+            ->sum('votes_sum_value');
+
+        $totalUpvotes = $totalQuestionUpvotes + $totalAnswerUpvotes;
+
+
+        if ($totalAnswers == 5) {
+            $user->assignBadge('Respondo sempre');
+        }
+        if ($totalAnswers == 10) {
+            $user->assignBadge('Mentor');
+        }
+        if ($totalInteractions == 50) {
+            $user->assignBadge('Colaborador ativo');
+        }
+        // Badge "Guru" - 20 Perguntas Publicadas e 10 Respostas Publicadas
+        if ($totalQuestions >= 20 && $totalAnswers >= 10) {
+            $user->assignBadge('Guru');
+        }
+            
+        // Badge "Interagidor" - 10 Upvotes nas Perguntas
+        if ($totalQuestionUpvotes >= 10) {
+            $user->assignBadge('Interagidor');
+        }
+
+        // Badge "Super Utilizador" - 100 Upvotes Totais
+        if ($totalUpvotes >= 100) {
+            $user->assignBadge('Super Utilizador');
+        }
+
         // **Notificar os seguidores da pergunta**
         foreach ($question->followers as $follower) {
             if ($follower->user_id != $user->user_id && $follower->user_id != $question->author_id) { 
