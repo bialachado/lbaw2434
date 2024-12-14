@@ -92,6 +92,48 @@ class VoteController extends Controller
         return response()->json(['message' => 'Vote successfully created and linked to the answer.'], 201);
     }
 
+    public function voteOnQuestion(Request $request, $questionId)
+{
+    // Recuperar o usuário autenticado
+    $user = auth()->user();
+
+    // Verificar se o usuário está autenticado
+    if (!$user) {
+        return response()->json(['success' => false, 'message' => 'Usuário não autenticado.'], 401);
+    }
+
+    // Validar o tipo de voto (upvote ou downvote)
+    $request->validate([
+        'vote_type' => ['required', 'boolean'], // 1 para upvote, 0 para downvote
+    ]);
+
+    // Verificar se o usuário já votou nesta questão
+    $existingVote = Vote::where('user_id', $user->user_id)
+                        ->whereHas('questions', function ($query) use ($questionId) {
+                            $query->where('askleic.vote_on_question.question_id', $questionId);
+                        })->first();
+
+    // Se o usuário já votou, atualizamos o voto
+    if ($existingVote) {
+        // Atualizar o tipo de voto (upvote ou downvote)
+        $existingVote->update(['vote_type' => $request->vote_type]);
+
+    } else {
+        // Criar um novo voto para o usuário
+        $vote = Vote::create([
+            'vote_type' => $request->vote_type,
+            'user_id' => $user->user_id,
+        ]);
+
+        // Associar o voto à questão
+        $vote->questions()->attach($questionId);
+    }
+
+    return back()->with('success', 'Your vote has been recorded!');
+}
+    
+
+
     /**
      * Atualizar ou Remover um voto existente numa resposta.
      */

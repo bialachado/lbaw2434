@@ -40,4 +40,24 @@ class Vote extends Model
             'answer_id'
         );
     }
+
+    public function questions()
+    {
+        return $this->belongsToMany(
+            Question::class,
+            'vote_on_question',
+            'vote_id',          
+            'question_id'       
+        );
+    }
+
+    public function votes()
+    {
+        return $this->belongsToMany(
+            Vote::class, 
+            'askleic.vote_on_question', 
+            'question_id', 
+            'vote_id'
+        )->using(VoteOnQuestion::class);
+    }
 }
