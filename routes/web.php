@@ -15,6 +15,7 @@ use App\Http\Controllers\TagController;
 use App\Http\Controllers\VerifiedUserController;
 use App\Http\Controllers\VoteController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\BadgeController;
 
 
 /*
@@ -145,3 +146,15 @@ Route::middleware('auth')->group(function () {
     Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])
         ->name('notifications.readAll');
 });
+
+
+//-- Badges Routes --//
+Route::middleware('auth')->group(function () {
+    Route::get('/admin/badges', [BadgeController::class, 'index'])->name('admin.badges.manage');
+    Route::post('/admin/badges', [BadgeController::class, 'store'])->name('admin.badges.store');
+    Route::get('/admin/badges/{id}/edit', [BadgeController::class, 'edit'])->name('admin.badges.edit');
+    Route::put('/admin/badges/{id}', [BadgeController::class, 'update'])->name('admin.badges.update');
+    Route::delete('/admin/badges/{id}', [BadgeController::class, 'destroy'])->name('admin.badges.destroy');
+});
+
+

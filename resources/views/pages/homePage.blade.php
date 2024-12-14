@@ -41,6 +41,10 @@
             <a href="{{ route('admin.tags.manage') }}" class="btn btn-bordeaux">Manage Tags</a>
             @endif
             @if (auth()->user()->isAdmin() || auth()->user()->isModerator())
+                <a href="{{ route('admin.badges.manage') }}" class="btn btn-bordeaux">Manage Badges</a>
+            @endif
+
+            @if (auth()->user()->isAdmin() || auth()->user()->isModerator())
                 <a href="{{ route('admin.verificationRequests') }}" class="btn btn-bordeaux">View Verification Requests</a>
             @endif
 
