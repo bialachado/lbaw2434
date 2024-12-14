@@ -135,16 +135,13 @@ Route::middleware('auth')->group(function () {
 
 //-- Notifications Routes --//
 Route::middleware('auth')->group(function () {
-    // Listar todas as notificações do user autenticado
     Route::get('/notifications', [NotificationController::class, 'index'])
         ->name('notifications.index');
 
-    // Marcar uma notificação específica como lida
     Route::post('/notifications/read/{id}', [NotificationController::class, 'markAsRead'])
         ->where('id', '[0-9]+')
         ->name('notifications.read');
 
-    // Marcar todas as notificações como lidas
     Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])
         ->name('notifications.readAll');
 });

@@ -26,14 +26,13 @@ class NotificationController extends Controller
         $notification = Notification::find($id);
 
         if (!$notification || $notification->user_id != Auth::id()) {
-            return redirect()->route('notifications.index')->with('error', 'Notificação não encontrada.');
+            return response()->json(['success' => false, 'message' => 'Notificação não encontrada.'], 404);
         }
 
         $notification->update(['is_read' => true]);
 
-        return redirect()->back()->with('success', 'Notificação marcada como lida.');
+        return response()->json(['success' => true, 'message' => 'Notificação marcada como lida.']);
     }
-
 
     // Marcar todas as notificações como lidas
     public function markAllAsRead()
@@ -43,8 +42,6 @@ class NotificationController extends Controller
             ->where('is_read', false)
             ->update(['is_read' => true]);
 
-        // Volta para a página anterior
-        return redirect()->back()->with('success', 'Todas as notificações foram marcadas como lidas.');
+        return response()->json(['success' => true, 'message' => 'Todas as notificações foram marcadas como lidas.']);
     }
-
 }

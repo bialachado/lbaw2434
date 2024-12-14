@@ -67,6 +67,7 @@
             </div>   
             
             <!-- Notifications -->
+            <!-- Notifications Dropdown -->
             <div class="notifications-dropdown">
                             <span class="notifications-icon" onclick="toggleDropdown('notificationsDropdown')">
                                 <i class="fas fa-bell"></i>
@@ -76,105 +77,108 @@
                                     </span>
                                 @endif
                             </span>
-                            <div id="notificationsDropdown" class="dropdown-content" style="display: none;">
-                                @php
-                                    $notifications = Auth::user()->notifications()
-                                        ->with('responder', 'question')
-                                        ->orderBy('created_at', 'desc')
-                                        ->limit(10)
-                                        ->get();
-                                @endphp
 
-                                @if($notifications->isEmpty())
-                                    <p>Sem notificações.</p>
-                                @else
-                                    <ul>
-                                        @foreach($notifications as $notification)
-                                            <li style="display: flex; justify-content: space-between; align-items: center;">
-                                                <div>
-                                                <a href="{{ route('question.show', ['id' => $notification->question_id]) }}">
-                                                    <strong>
-                                                        {{ $notification->responder->name ?? 'Unknown User' }}
-                                                        respondeu à sua pergunta "{{ $notification->question->title ?? 'question' }}"
-                                                    </strong>
-                                                    <small>{{ $notification->created_at->diffForHumans() }}</small>
-                                                </a>
+                    <div id="notificationsDropdown" class="dropdown-content" style="display: none;">
+                @php
+                    $notifications = Auth::user()->notifications()
+                        ->with('responder', 'question')
+                        ->orderBy('created_at', 'desc')
+                        ->limit(10)
+                        ->get();
+                @endphp
 
-                                                </div>
-                                                <form method="POST" action="{{ route('notifications.read', ['id' => $notification->notification_id]) }}">
-                                                    @csrf
-                                                    <button type="submit" style="border: none; background: none; color: green; cursor: pointer;" title="Marcar como lida">
-                                                        <i class="fas fa-check"></i>
-                                                    </button>
-                                                </form>
-                                            </li>
-                                        @endforeach
-                                    </ul>
-
-                                    <form method="POST" action="{{ route('notifications.readAll') }}">
-                                        @csrf
-                                        <button type="submit" class="btn btn-sm btn-outline-primary">Marcar todas como lidas</button>
-                                    </form>
-                                @endif
-
-                                <a href="{{ route('notifications.index') }}" class="btn btn-sm btn-link">Ver todas</a>
-                            </div>
+                @if($notifications->isEmpty())
+                    <p>Sem notificações.</p>
+                @else
+                <ul class="list-group">
+                @foreach($notifications as $notification)
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <!-- Link para a pergunta -->
+                        <div>
+                            <a href="{{ route('question.show', ['id' => $notification->question_id]) }}" 
+                            class="notification-link" 
+                            data-id="{{ $notification->notification_id }}">
+                                <strong>
+                                    {{ $notification->responder->name ?? 'Unknown User' }} respondeu à sua pergunta "{{ $notification->question->title ?? 'question' }}"
+                                </strong>
+                                <small>{{ $notification->created_at->diffForHumans() }}</small>
+                            </a>
                         </div>
-                    @else
-                        <a class="button" href="{{ url('/login') }}">Login</a>
-                    @endif
-                </div>
-            </header>
-
-        
-        <section id="content">
-                @yield('content')
-        </section>     
-        </main>
-        <footer id="everywhere_footer">
-            <ul class="nav-list">
-                <li class="nav-item">
-                    <a class="nav-link" href="/about">About Us</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/mainFeatures">Main Features</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/suggestions">Suggestions</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/contacts">Contact Us</a>
-                </li>
+                        
+                        <!-- Botão para marcar como lida -->
+                        <button class="notification-mark-read btn btn-success btn-sm" 
+                                data-id="{{ $notification->notification_id }}">
+                            <i class="fas fa-check"></i>
+                        </button>
+                    </li>
+                @endforeach
             </ul>
-        </footer>
 
-        <script>
-            function toggleDropdown(dropdownId) {
-                // Fecha todas as dropdowns
-                document.querySelectorAll('.dropdown-content').forEach(function (dropdown) {
-                    dropdown.style.display = 'none';
-                });
 
-                // Abre a dropdown específica
-                const dropdown = document.getElementById(dropdownId);
-                if (dropdown) {
-                    dropdown.style.display = (dropdown.style.display === 'block') ? 'none' : 'block';
-                }
-            }
+                    <!-- Botão para ver todas as notificações -->
+                    <div class="text-center mt-2">
+                        <a href="{{ route('notifications.index') }}" class="btn btn-link btn-sm">
+                            Ver todas as notificações
+                        </a>
+                    </div>
+                @endif
+            </div>
 
-            // Fecha dropdowns ao clicar fora
-            window.onclick = function (event) {
-                if (!event.target.matches('.user-icon, .notifications-icon, .user-icon *, .notifications-icon *')) {
+            </div> 
+            @endif
+
+            </header>
+        
+            <section id="content">
+                    @yield('content')
+            </section>     
+            </main>
+            <footer id="everywhere_footer">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/mainFeatures">Main Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/suggestions">Suggestions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/contacts">Contact Us</a>
+                    </li>
+                </ul>
+            </footer>
+
+            <script>
+                function toggleDropdown(dropdownId) {
+                    // Fecha todas as dropdowns
                     document.querySelectorAll('.dropdown-content').forEach(function (dropdown) {
                         dropdown.style.display = 'none';
                     });
-                }
-            };
-        </script>
 
-        <!-- for m0dal related stuff-->
-        <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
-        <script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.3/dist/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
-    </body>
+                    // Abre a dropdown específica
+                    const dropdown = document.getElementById(dropdownId);
+                    if (dropdown) {
+                        dropdown.style.display = (dropdown.style.display === 'block') ? 'none' : 'block';
+                    }
+                }
+
+                // Fecha dropdowns ao clicar fora
+                window.onclick = function (event) {
+                    if (!event.target.matches('.user-icon, .notifications-icon, .user-icon *, .notifications-icon *')) {
+                        document.querySelectorAll('.dropdown-content').forEach(function (dropdown) {
+                            dropdown.style.display = 'none';
+                        });
+                    }
+                };
+            </script>
+
+            <!-- for m0dal related stuff-->
+            <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+            <script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.3/dist/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
+            <script src="{{ url('js/notifications.js') }}"></script>
+
+        </body>
 </html>
