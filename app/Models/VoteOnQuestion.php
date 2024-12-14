@@ -25,4 +25,9 @@ class VoteOnQuestion extends Pivot
         'vote_id',
         'question_id',
     ];
+
+    public function vote()
+    {
+        return $this->belongsTo(Vote::class, 'vote_id'); 
+    }
 }

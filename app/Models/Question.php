@@ -70,6 +70,16 @@ class Question extends Model
             'vote_id' 
         )->using(VoteOnQuestion::class); 
     }
+    
+    public function upvotesCount()
+    {
+        return $this->votes()->where('vote_type', true)->count();
+    }
+
+    public function downvotesCount()
+    {
+        return $this->votes()->where('vote_type', false)->count();
+    }
 
     // Relationship to Answers
     public function answers()

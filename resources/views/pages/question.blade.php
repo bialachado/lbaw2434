@@ -37,6 +37,7 @@
         </div>
     @endif
 
+    
     <!-- Follow/Unfollow Button -->
     @auth
         <div id="follow-question-container-{{ $question->question_id }}">
@@ -52,7 +53,34 @@
         </div>
     @endauth
 
+    <!-- Votação -->
+    <div class="d-flex align-items-center">
+        @auth
+            <div class="vote-buttons mr-3">
+                <!-- Upvote -->
+                <form method="POST" action="{{ route('question.vote', $question->question_id) }}" style="display:inline;">
+                    @csrf
+                    <input type="hidden" name="vote_type" value="1">
+                    <button type="submit" class="btn btn-success btn-sm">
+                        <i class="fas fa-thumbs-up"></i> {{ $question->upvotesCount() }}
+                    </button>
+                </form>
+
+                <!-- Downvote -->
+                <form method="POST" action="{{ route('question.vote', $question->question_id) }}" style="display:inline;">
+                    @csrf
+                    <input type="hidden" name="vote_type" value="0">
+                    <button type="submit" class="btn btn-danger btn-sm">
+                        <i class="fas fa-thumbs-down"></i> {{ $question->downvotesCount() }}
+                    </button>
+                </form>
+            </div>
+        @endauth
+    </div>
+
     <hr>
+
+
 
     <div class="answers">
     <h2>Answers ({{ $question->answers->count() }})</h2>
