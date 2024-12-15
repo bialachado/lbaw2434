@@ -233,15 +233,21 @@ public function fetchReplies($answerId)
     }
 
     public function getQuestionIdForAnswer($answerId)
-    {
-        $answer = Answer::find($answerId);  // Find the answer by ID
+{
+    $answer = Answer::find($answerId);
 
-        if ($answer && $answer->question) {
-            return $answer->question->question_id;  // Return the associated question_id
+    if ($answer) {
+        if ($answer->question) {
+            return $answer->question->question_id;
         }
 
-        return null;  // Return null if no question is associated
+        if ($answer->answer && $answer->answer->question) {
+            return $answer->answer->question->question_id;
+        }
     }
+    return null;
+}
+
 
     public function verify($id)
     {

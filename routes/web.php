@@ -128,3 +128,5 @@ Route::get('/get-reply-form/{answerId}', function ($answerId) {
 
 Route::post('/answers/{answerId}/reply', [AnswerController::class, 'createAnswerToAnswer']);
 Route::post('/answers/{answerId}/reply', [AnswerController::class, 'createAnswerToAnswer'])->name('answers.reply');
+
+

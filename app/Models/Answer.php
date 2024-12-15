@@ -113,14 +113,32 @@ class Answer extends Model
     return $this->hasOne(AnswerToQuestion::class, 'answer_id', 'answer_id');
     }
 
-    public function getQuestionId()
+    public function mother_answer()
     {
-        // Fetch the record from the AnswerToQuestion pivot table
-        $answerToQuestion = AnswerToQuestion::where('answer_id', $this->answer_id)->first();
-
-        // Return the question_id if found, otherwise return null
-        return $answerToQuestion ? $answerToQuestion->question_id : null;
+        return $this->belongsToMany(
+            Answer::class,          // The related model (Answer)
+            'askleic.answer_to_answer',  // The pivot table name
+            'answer_reply',         // The foreign key on the pivot table (the child answer)
+            'answer'                // The related key on the pivot table (the mother answer)
+        )->using(AnswerToAnswer::class);  // Use the pivot model if necessary
     }
+
+    public function getQuestionId()
+{
+    // First, try to find the answer's question directly
+    if ($this->question) {
+        return $this->question->question_id;
+    }
+
+    // If no direct question, check the mother answer (i.e., the related answer)
+    $motherAnswer = $this->mother_answer()->first();
+
+    if ($motherAnswer && $motherAnswer->question) {
+        return $motherAnswer->question->question_id;
+    }
+    return null;
+}
+
 
     public function answerToQuestion()
     {
