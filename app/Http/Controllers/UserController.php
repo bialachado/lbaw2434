@@ -7,7 +7,7 @@ use App\Models\AdminUser;
 use App\Models\ModeratorUser;
 use App\Models\VerifiedUser;
 use Illuminate\Http\Request;
-use App\Models\User; 
+use App\Models\User;
 use Illuminate\Support\Facades\Storage;
 
 class UserController extends Controller
@@ -21,10 +21,10 @@ class UserController extends Controller
     public function index()
     {
         $title = "Users";
-        
+
         // Fetch all users
         $users = User::all();
-    
+
         // Determine roles
         foreach ($users as $user) {
             if (AdminUser::where('admin_id', $user->user_id)->exists()) {
@@ -35,18 +35,18 @@ class UserController extends Controller
                 $user->role = 'User';
             }
         }
-    
+
         return view('pages.admin.userAdministration', compact('users', 'title'));
     }
 
     public function destroy($id)
     {
         $user = User::findOrFail($id);
-        
+
         // Anonymize user data instead of deleting, (truncated hash of id for easier randomness)
-        $user->name = 'DELETED['.  substr(hash("md5", $id), 0, 10) .']';
-        $user->email = 'DELETED[' .  substr(hash("md5", $id), 0, 10) . ']@example.com';
-        
+        $user->name = 'DELETED[' . substr(hash("md5", $id), 0, 10) . ']';
+        $user->email = 'DELETED[' . substr(hash("md5", $id), 0, 10) . ']@example.com';
+
         $user->first_name = "[DELETED";
         $user->last_name = "USER]";
         $user->description = "[THIS USER HAS BEEN DELETED]";
@@ -58,14 +58,14 @@ class UserController extends Controller
         $user->save();
 
         //quit session of user deleted, also works in deleting own account
-        if (auth()->id() === (int)$id) {
-            auth()->logout();
-        } 
-        
+        //if (auth()->id() === (int)$id) {
+        //    auth()->logout();
+        //} 
+
         return redirect()->route('user_administration')->with('success', 'User anonymized and logged out successfully!');
     }
 
-    
+
     public function create(Request $request)
     {
         $request->validate([
@@ -100,17 +100,17 @@ class UserController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'profile_picture'=> 'profile_pictures/default-profile.jpg',
+            'profile_picture' => 'profile_pictures/default-profile.jpg',
         ]);
-        
-        
+
+
         if ($request->role === 'admin') {
             AdminUser::create(['admin_id' => $user->user_id]);
         } elseif ($request->role === 'moderator') {
             ModeratorUser::create(['moderator_id' => $user->user_id]);
         }
 
-        return redirect()->route('user_administration') 
+        return redirect()->route('user_administration')
             ->withSuccess('New user created successfully!');
     }
 
@@ -131,7 +131,7 @@ class UserController extends Controller
             'password.confirmed' => 'The password confirmation does not match.',
             'password_confirmation.required' => 'Password confirmation is required.',
         ];
-    
+
         // Validation rules
         $request->validate([
             'name' => [
@@ -148,10 +148,10 @@ class UserController extends Controller
             'description' => 'nullable|string|max:150',
             'password' => 'nullable|string|min:6|confirmed', // Password validation (optional)
         ], $messages);
-    
+
         // Find the user by ID
         $user = User::findOrFail($id);
-    
+
         // Prepare data to update
         $updateData = [
             'name' => $request->name,
@@ -160,19 +160,19 @@ class UserController extends Controller
             'last_name' => $request->last_name,
             'description' => $request->description,
         ];
-    
+
         // If password is provided, hash and update it
         if ($request->filled('password')) {
             $updateData['password'] = Hash::make($request->password);
         }
-    
+
         // Update user details
         $user->update($updateData);
-    
+
         return redirect()->route('user_administration')->with('success', 'User updated successfully!');
     }
-    
-    
+
+
 
 
     public function applyForVerification(Request $request)
@@ -261,12 +261,14 @@ class UserController extends Controller
 
         if ($request->hasFile('profile_picture')) {
             // Delete old profile picture if it exists
-            if (!empty($user->profile_picture) 
-                    && Storage::disk('public')->exists($user->profile_picture) 
-                    && $user->profile_picture !== 'profile_pictures/7q8OoIMKQPTfsmgx0ypnYXtPkgWtbiEy6AhbPoOZ.jpg') {
-                    Storage::disk('public')->delete($user->profile_picture);
-                }
-            
+            if (
+                !empty($user->profile_picture)
+                && Storage::disk('public')->exists($user->profile_picture)
+                && $user->profile_picture !== 'profile_pictures/7q8OoIMKQPTfsmgx0ypnYXtPkgWtbiEy6AhbPoOZ.jpg'
+            ) {
+                Storage::disk('public')->delete($user->profile_picture);
+            }
+
 
             // Store the new file and get the path
             $path = $request->file('profile_picture')->store('profile_pictures', 'public');

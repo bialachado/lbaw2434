@@ -55,6 +55,11 @@ class User extends Authenticatable
             ->exists();
     }
 
+    public function isDeleted()
+    {
+        return str_starts_with($this->username, 'DELETED');
+    }
+
     // Relacionamento com o modelo ModeratorUser
     public function moderator()
     {
@@ -64,8 +69,8 @@ class User extends Authenticatable
     public function isModerator()
     {
         return DB::table('askleic.moderator')
-                ->where('moderator_id', $this->user_id)
-                ->exists();  // ensures it returns a boolean (true or false)
+            ->where('moderator_id', $this->user_id)
+            ->exists();  // ensures it returns a boolean (true or false)
     }
 
 
@@ -88,11 +93,11 @@ class User extends Authenticatable
     public function answers()
     {
         return $this->belongsToMany(
-            Answer::class, 
+            Answer::class,
             'askleic.user_posts_answer',
-            'user_id',                  
-            'answer_id'                 
-        )->using(UserPostsAnswer::class); 
+            'user_id',
+            'answer_id'
+        )->using(UserPostsAnswer::class);
     }
 
     // Relacionamento com as perguntas feitas pelo usuário
@@ -104,7 +109,7 @@ class User extends Authenticatable
     //FT SEARCH
     public function scopeSearch(Builder $query, $term)
     {
-       
+
         $term = preg_replace('/[^\w\sáàãâäéèêëíìîïóòôöúùûüç]/i', ' ', $term);
         $term = trim($term);
         $term = preg_replace('/(\&|\||:|!|-|\(|\))/', ' ', $term);
@@ -126,10 +131,10 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(
             Tag::class,
-            'askleic.user_follows_tag', 
-            'user_id',                  
-            'tag_id'                   
-        )->as('followed_tags');        
+            'askleic.user_follows_tag',
+            'user_id',
+            'tag_id'
+        )->as('followed_tags');
     }
 
 
@@ -137,9 +142,9 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(
             Question::class,
-            'askleic.user_follows_question', 
-            'user_id',                      
-            'question_id'                   
+            'askleic.user_follows_question',
+            'user_id',
+            'question_id'
         );
     }
 
@@ -175,7 +180,7 @@ class User extends Authenticatable
 
     public function isVerificationPending()
     {
-        $verifiedUser = $this->verifiedUser;  
+        $verifiedUser = $this->verifiedUser;
         return $verifiedUser && !$verifiedUser->status;
     }
 }
