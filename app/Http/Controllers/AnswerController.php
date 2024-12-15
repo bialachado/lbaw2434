@@ -9,6 +9,7 @@ use App\Models\Question;
 use Illuminate\Http\Request;
 use App\Controllers\QuestionController;
 use App\Models\Notification;
+use App\Models\AnswerToAnswer;
 
 class AnswerController extends Controller
 {
@@ -23,7 +24,7 @@ class AnswerController extends Controller
             'content' => 'required|max:1500',
             'question_id' => 'required|exists:question,question_id', // Ensure the question exists
         ]);
-        
+    
         $question = Question::findOrFail($request->question_id);
 
 
@@ -116,6 +117,97 @@ class AnswerController extends Controller
                          ->with('success', 'Your answer has been posted!');
     }
 
+    public function index()
+    {
+        // Fetch answers and load the number of replies using the getReplyCount method
+        $answers = Answer::all();  // Retrieve all answers
+    
+        // Pass answers to the view
+        return view('your_view', compact('answers'));
+    }
+
+
+    public function createAnswerToAnswer(Request $request, $answerId)
+    {
+        $this->authorize('create', Answer::class);
+    
+        $user = auth()->user();
+    
+        $request->validate([
+            'content' => 'required|max:1500',
+            'answer_id' => 'exists:askleic.answer,answer_id', // Ensure the parent answer exists
+        ]);
+    
+        $parentAnswer = Answer::findOrFail($answerId);
+    
+        $newAnswer = Answer::create([
+            'content' => $request->content,
+            'created_date' => now(),
+        ]);
+    
+        UserPostsAnswer::create([
+            'user_id' => $user->user_id,
+            'answer_id' => $newAnswer->answer_id,
+        ]);
+    
+        AnswerToAnswer::create([
+            'answer_reply' => $newAnswer->answer_id,
+            'answer' => $parentAnswer->answer_id,
+        ]);
+    
+        return response()->json([
+            'success' => true,
+            'reply' => [
+                'content' => $newAnswer->content,
+                'created_date' => $newAnswer->created_date,
+                'author' => [
+                    'user_id' => $user->user_id,
+                    'first_name' => $user->first_name,
+                    'last_name' => $user->last_name,
+                ],
+            ],
+        ]);
+    }
+    
+
+    
+
+
+
+public function fetchReplies($answerId)
+{
+    // Retrieve the answer by its ID or throw a 404 error if not found
+    $answer = Answer::findOrFail($answerId);
+
+    // Get the replies, including the author information for each reply
+    $replies = $answer->answers()->with('author')->get();
+
+    // Return the replies along with their author information as JSON
+    return response()->json($replies);
+}
+
+
+    public function getReplyCount($answerId)
+    {
+        // Find the answer
+        $answer = Answer::findOrFail($answerId);
+
+        // Use the `answers()` relationship to get replies (this uses the 'answer_to_answer' pivot table)
+        $replies = $answer->answers; // Fetch all replies
+
+        // Return the count of replies
+        return response()->json([
+            'replies_count' => $replies->count() // Return the number of replies
+        ]);
+    }
+
+
+
+
+
+
+
+
 
     public function edit($id)
     {
@@ -192,15 +284,21 @@ class AnswerController extends Controller
     }
 
     public function getQuestionIdForAnswer($answerId)
-    {
-        $answer = Answer::find($answerId);  // Find the answer by ID
+{
+    $answer = Answer::find($answerId);
 
-        if ($answer && $answer->question) {
-            return $answer->question->question_id;  // Return the associated question_id
+    if ($answer) {
+        if ($answer->question) {
+            return $answer->question->question_id;
         }
 
-        return null;  // Return null if no question is associated
+        if ($answer->answer && $answer->answer->question) {
+            return $answer->answer->question->question_id;
+        }
     }
+    return null;
+}
+
 
     public function verify($id)
     {
