@@ -135,42 +135,50 @@ class VoteController extends Controller
 
 
     /**
-     * Atualizar ou Remover um voto existente numa resposta.
+     * Atualizar um voto existente numa resposta.
      */
     public function voteOnAnswer(Request $request, $answerId)
-{
-    $user = auth()->user();
+    {
+        $request->validate(['vote_type' => 'required|boolean']);
 
-    // Validação
-    $request->validate([
-        'vote_type' => 'required|boolean',
-    ]);
+        $user = auth()->user();
+        $answer = Answer::findOrFail($answerId);
+        $voteType = $request->input('vote_type');
 
-    // Verificar se o voto já existe
-    $existingVote = Vote::where('user_id', $user->user_id)
-                        ->whereHas('answers', function ($query) use ($answerId) {
-                            $query->where('askleic.vote_on_answer.answer_id', $answerId);
-                        })->first();
+        // Verificar se o utilizador já votou nesta resposta
+        $existingVote = Vote::where('user_id', $user->user_id)
+                            ->whereHas('answers', function ($query) use ($answerId) {
+                                $query->where('askleic.vote_on_answer.answer_id', $answerId);
+                            })->first();
 
-    if ($existingVote) {
-        // Atualizar o voto existente
-        $existingVote->update(['vote_type' => $request->vote_type]);
-    } else {
-        // Criar um novo voto
-        $vote = Vote::create([
-            'vote_type' => $request->vote_type,
-            'user_id' => $user->user_id,
-        ]);
+        if ($existingVote) {
+            // Atualiza o tipo de voto
+            $existingVote->update(['vote_type' => $voteType]);
+        } else {
+            // Cria um novo voto
+            $vote = Vote::create([
+                'vote_type' => $voteType,
+                'user_id' => $user->user_id,
+            ]);
 
-        // Associar o voto à resposta
-        VoteOnAnswer::create([
-            'vote_id' => $vote->vote_id,
-            'answer_id' => $answerId,
+            // Associa o voto à resposta
+            VoteOnAnswer::create([
+                'vote_id' => $vote->vote_id,
+                'answer_id' => $answerId,
+            ]);
+        }
+
+        // Recalcular os votos
+        $upvotes = $answer->upvotesCount();
+        $downvotes = $answer->downvotesCount();
+
+        return response()->json([
+            'status' => 'success',
+            'upvotes' => $upvotes,
+            'downvotes' => $downvotes,
         ]);
     }
 
-    return back()->with('success', 'Your vote has been recorded!');
-}
 
     /**
      * Atualizar as tags seguidas pelo usuário.

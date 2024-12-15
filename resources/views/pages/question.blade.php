@@ -114,6 +114,7 @@
                                 <span id="downvotes-answer-{{ $answer->answer_id }}">{{ $answer->downvotesCount() }}</span>
                             </button>
 
+
                         </div>
                     @endauth
 
