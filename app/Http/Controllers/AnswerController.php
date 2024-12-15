@@ -77,40 +77,47 @@ class AnswerController extends Controller
 
 
     public function createAnswerToAnswer(Request $request, $answerId)
-{
-    $this->authorize('create', Answer::class);
-
-    $user = auth()->user();
-
-    // Validate the request
-    $request->validate([
-        'content' => 'required|max:1500',
-        'answer_id' => 'exists:askleic.answer,answer_id', // Ensure the parent answer exists
-    ]);
-
-    $parentAnswer = Answer::findOrFail($answerId);
-
-    // Create a new answer as a reply
-    $newAnswer = Answer::create([
-        'content' => $request->content,
-        'created_date' => now(),
-    ]);
-
-    // Log the user who created the reply
-    UserPostsAnswer::create([
-        'user_id' => $user->user_id,
-        'answer_id' => $newAnswer->answer_id,
-    ]);
-
-    // Link the new answer to the parent answer
-    AnswerToAnswer::create([
-        'answer_reply' => $newAnswer->answer_id,
-        'answer' => $parentAnswer->answer_id,
-    ]);
-
-    // Redirect back with a success message
-    return redirect()->back()->with('success', 'Your reply has been posted!');
-}
+    {
+        $this->authorize('create', Answer::class);
+    
+        $user = auth()->user();
+    
+        $request->validate([
+            'content' => 'required|max:1500',
+            'answer_id' => 'exists:askleic.answer,answer_id', // Ensure the parent answer exists
+        ]);
+    
+        $parentAnswer = Answer::findOrFail($answerId);
+    
+        $newAnswer = Answer::create([
+            'content' => $request->content,
+            'created_date' => now(),
+        ]);
+    
+        UserPostsAnswer::create([
+            'user_id' => $user->user_id,
+            'answer_id' => $newAnswer->answer_id,
+        ]);
+    
+        AnswerToAnswer::create([
+            'answer_reply' => $newAnswer->answer_id,
+            'answer' => $parentAnswer->answer_id,
+        ]);
+    
+        return response()->json([
+            'success' => true,
+            'reply' => [
+                'content' => $newAnswer->content,
+                'created_date' => $newAnswer->created_date,
+                'author' => [
+                    'user_id' => $user->user_id,
+                    'first_name' => $user->first_name,
+                    'last_name' => $user->last_name,
+                ],
+            ],
+        ]);
+    }
+    
 
     
 

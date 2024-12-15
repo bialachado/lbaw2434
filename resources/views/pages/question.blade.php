@@ -126,85 +126,160 @@
 
         <!-- Tem se esar aqui  se nao o htl que tem n da load corretamente -->
         <script>
-    $(document).ready(function () {
-        $('.toggle-replies').on('click', function () {
-            const answerId = $(this).data('answer-id'); 
-            const answerElement = $(this).closest('div');
-            const icon = $(this).find('.toggle-icon i'); 
-            const replyCount = $(this).find('.reply-count'); 
+    document.addEventListener('DOMContentLoaded', function () {
+        // Toggle replies logic
+        document.querySelectorAll('.toggle-replies').forEach(button => {
+            // Avoid duplicate listeners
+            if (button.dataset.initialized) return;
+            button.dataset.initialized = true;
 
-            // Check if replies are already loaded
-            if (!answerElement.hasClass('loaded')) {
-                
-                fetch(`/answers/${answerId}/replies`)
-                    .then(response => response.json()) // Parse JSON response
-                    .then(replies => {
-                        if (replies.length > 0) {
-                            replies.forEach(reply => {
-                                console.log(reply); // Debugging to inspect the reply object
+            button.addEventListener('click', function () {
+                const answerId = this.getAttribute('data-answer-id');
+                const answerElement = this.closest('div');
+                const icon = this.querySelector('.toggle-icon i');
+                const replyCount = this.querySelector('.reply-count');
 
-                                answerElement.append(`
-                                <div class="reply" style="margin-bottom: 10px;">
-                                    <p>${reply.content || 'No content available'}</p>
-                                    <small>
-                                        Posted by 
-                                        ${reply.author ? `
-                                            <a href="/userProfile/${reply.author.user_id}">
-                                                ${reply.author.first_name || 'Unknown'} ${reply.author.last_name || ''}
-                                            </a>` : 'Unknown Author'}
-                                        on ${reply.created_date ? new Date(reply.created_date.replace(' ', 'T')).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Date not available'}
-                                    </small>
-                                </div>
-                                `);
-                            });
-                        } else {
-                            answerElement.append('<p>No replies yet.</p>');
-                        }
+                // Check if replies are already loaded
+                if (!answerElement.classList.contains('loaded')) {
+                    fetch(`/answers/${answerId}/replies`)
+                        .then(response => response.json())
+                        .then(replies => {
+                            if (replies.length > 0) {
+                                replies.forEach(reply => {
+                                    // Check if the reply is already appended
+                                    if (!answerElement.querySelector(`[data-reply-id="${reply.answer_id}"]`)) {
+                                        const replyHtml = `
+                                            <div class="reply" data-reply-id="${reply.answer_id}" style="margin-bottom: 10px;">
+                                                <p>${reply.content || 'No content available'}</p>
+                                                <small>
+                                                    Posted by 
+                                                    ${reply.author ? `
+                                                        <a href="/userProfile/${reply.author.user_id}">
+                                                            ${reply.author.first_name || 'Unknown'} ${reply.author.last_name || ''}
+                                                        </a>` : 'Unknown Author'}
+                                                    on ${reply.created_date ? 
+                                                        new Date(reply.created_date.replace(' ', 'T')).toLocaleDateString('en-US', { 
+                                                            month: 'short', day: 'numeric', year: 'numeric' 
+                                                        }) : 'Date not available'}
+                                                </small>
+                                            </div>`;
+                                        answerElement.insertAdjacentHTML('beforeend', replyHtml);
+                                    }
+                                });
+                            } else {
+                                // Display message if no replies exist
+                                if (!answerElement.querySelector('.no-replies-message')) {
+                                    answerElement.insertAdjacentHTML('beforeend', '<p class="no-replies-message">No replies yet.</p>');
+                                }
+                            }
 
-                        // Add reply form at the end of loaded replies
-                        const replyFormHtml = ` 
-                            @auth
-                            <form class="reply-form" data-answer-id="{{ $answer->answer_id }}" method="POST" action="{{ route('answers.reply', $answer->answer_id) }}">
-                                @csrf
-                                <textarea name="content" rows="4" placeholder="Write your reply..." required></textarea>
-                                <button type="submit">Submit Reply</button>
-                            </form>
-                            <p class="success-message" style="color: green; display: none;">Your reply has been posted!</p>
-                        @else
-                            <p>Please <a href="{{ route('login') }}">login</a> to add a reply.</p>
-                        @endauth
-                        `;
-                        answerElement.append(replyFormHtml);
+                            // Add reply form only if it doesn't already exist
+                            if (!answerElement.querySelector('.reply-form')) {
+                                const replyFormHtml = `
+                                    @auth
+                                    <form class="reply-form" data-answer-id="${answerId}" method="POST" action="{{ route('answers.reply', $answer->answer_id) }}">
+                                        @csrf
+                                        <textarea name="content" rows="4" placeholder="Write your reply..." required></textarea>
+                                        <button type="submit">Submit Reply</button>
+                                    </form>
+                                    <p class="success-message" style="color: green; display: none;">Your reply has been posted!</p>
+                                    @else
+                                    <p>Please <a href="{{ route('login') }}">login</a> to add a reply.</p>
+                                    @endauth`;
+                                answerElement.insertAdjacentHTML('beforeend', replyFormHtml);
+                            }
 
-                        // Mark the answer as having loaded replies
-                        answerElement.addClass('loaded');
+                            // Mark the answer as having loaded replies
+                            answerElement.classList.add('loaded');
 
-                        // Update the toggle icon and text
-                        icon.removeClass('fa-chevron-down').addClass('fa-chevron-up');
-                        replyCount.text(`${replies.length} replies`);
+                            // Update the toggle icon and text
+                            icon.classList.remove('fa-chevron-down');
+                            icon.classList.add('fa-chevron-up');
+                            replyCount.textContent = `${replies.length} replies`;
 
-                        // Make replies container visible
-                        answerElement.find('.reply').show();
-                    })
-                    .catch(error => {
-                        console.error('Error fetching replies:', error);
-                        alert('Failed to load replies. Please try again.');
-                    });
-            } else {
-                // Toggle visibility of replies and the form if they are already loaded
-                answerElement.find('.reply').toggle();
-                answerElement.find('.reply-form').toggle();
-
-                // Toggle the icon direction
-                if (icon.hasClass('fa-chevron-down')) {
-                    icon.removeClass('fa-chevron-down').addClass('fa-chevron-up');
+                            // Attach event listener for the reply form
+                            const replyForm = answerElement.querySelector('.reply-form');
+                            if (replyForm) {
+                                replyForm.addEventListener('submit', function (e) {
+                                    e.preventDefault(); // Prevent the page from reloading
+                                    handleReplyFormSubmit(replyForm);
+                                });
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error fetching replies:', error);
+                            alert('Failed to load replies. Please try again.');
+                        });
                 } else {
-                    icon.removeClass('fa-chevron-up').addClass('fa-chevron-down');
+                    // Toggle visibility of replies and the form if they are already loaded
+                    toggleRepliesVisibility(answerElement, icon);
                 }
-            }
+            });
         });
+
+        // Function to toggle visibility of replies
+        function toggleRepliesVisibility(answerElement, icon) {
+            answerElement.querySelectorAll('.reply, .reply-form, .no-replies-message').forEach(el => {
+                const currentDisplay = window.getComputedStyle(el).display;
+                el.style.display = currentDisplay === 'none' ? '' : 'none';
+            });
+
+            // Toggle the icon direction
+            if (icon.classList.contains('fa-chevron-down')) {
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            } else {
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            }
+        }
+
+        // Function to handle reply form submission
+        function handleReplyFormSubmit(form) {
+            const answerId = form.getAttribute('data-answer-id');
+            const formData = new FormData(form);
+
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const replyHtml = `
+                            <div class="reply" data-reply-id="${data.reply.answer_id}" style="margin-bottom: 10px;">
+                                <p>${data.reply.content || 'No content available'}</p>
+                                <small>
+                                    Posted by 
+                                    ${data.reply.author ? `
+                                        <a href="/userProfile/${data.reply.author.user_id}">
+                                            ${data.reply.author.first_name || 'Unknown'} ${data.reply.author.last_name || ''}
+                                        </a>` : 'Unknown Author'}
+                                    on ${data.reply.created_date ? 
+                                        new Date(data.reply.created_date.replace(' ', 'T')).toLocaleDateString('en-US', { 
+                                            month: 'short', day: 'numeric', year: 'numeric' 
+                                        }) : 'Date not available'}
+                                </small>
+                            </div>`;
+                        form.insertAdjacentHTML('beforebegin', replyHtml);
+                        form.reset(); // Clear the form
+                        form.nextElementSibling.style.display = 'block'; // Show success message
+                    } else {
+                        alert('Failed to post reply. Please try again.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error submitting reply:', error);
+                    alert('Failed to post reply. Please try again.');
+                });
+        }
     });
 </script>
+
+
 
 
     </div>
