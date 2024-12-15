@@ -112,7 +112,12 @@
 
                                             <!-- First Name -->
                                             <div class="form-group">
-                                                <label for="first_name">First Name</label>
+                                            <label for="first_name">
+                                                First Name
+                                                <span class="contextual-help" data-toggle="tooltip" title="Your first name, e.g., John.">
+                                                    <i class="fas fa-info-circle"></i>
+                                                </span>
+                                            </label>
                                                 <input type="text" class="form-control @error('first_name') is-invalid @enderror"
                                                     id="first_name" name="first_name" value="{{ old('first_name', $user->first_name) }}"
                                                     required>
@@ -131,7 +136,12 @@
 
                                             <!-- Last Name -->
                                             <div class="form-group">
-                                                <label for="last_name">Last Name</label>
+                                            <label for="last_name">
+                                                Last Name
+                                                <span class="contextual-help" data-toggle="tooltip" title="Your last name, e.g., Doe.">
+                                                    <i class="fas fa-info-circle"></i>
+                                                </span>
+                                            </label>
                                                 <input type="text" class="form-control @error('last_name') is-invalid @enderror"
                                                     id="last_name" name="last_name" value="{{ old('last_name', $user->last_name) }}"
                                                     required>
@@ -150,7 +160,12 @@
 
                                             <!-- Username -->
                                             <div class="form-group">
-                                                <label for="name">Username</label>
+                                            <label for="name">
+                                                Username
+                                                <span class="contextual-help" data-toggle="tooltip" title="This will be your unique display name.">
+                                                    <i class="fas fa-info-circle"></i>
+                                                </span>
+                                            </label>
                                                 <input type="text" class="form-control @error('name') is-invalid @enderror" id="name"
                                                     name="name" value="{{ old('name', $user->name) }}" required>
                                                 @error('name')
@@ -168,7 +183,12 @@
 
                                             <!-- Email -->
                                             <div class="form-group">
-                                                <label for="email">Email</label>
+                                            <label for="email">
+                                                Email
+                                                <span class="contextual-help" data-toggle="tooltip" title="Your valid email address.">
+                                                    <i class="fas fa-info-circle"></i>
+                                                </span>
+                                            </label>
                                                 <input type="email" class="form-control @error('email') is-invalid @enderror" id="email"
                                                     name="email" value="{{ old('email', $user->email) }}" required>
                                                 @error('email')
@@ -186,8 +206,12 @@
 
                                             <!-- Description -->
                                             <div class="form-group">
-                                                <label for="description">Description</label>
-                                                <textarea class="form-control @error('description') is-invalid @enderror"
+                                            <label for="description">
+                                                Description
+                                                <span class="contextual-help" data-toggle="tooltip" title="Tell us a bit about yourself. Max 150 characters.">
+                                                    <i class="fas fa-info-circle"></i>
+                                                </span>
+                                            </label>                                                <textarea class="form-control @error('description') is-invalid @enderror"
                                                     id="description" name="description"
                                                     rows="4">{{ old('description', $user->description) }}</textarea>
                                                 @error('description')
@@ -565,19 +589,34 @@
                 <form action="{{ route('user.applyForVerification') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="form-group">
-                        <label for="degree">Degree:</label>
+                    <label for="degree">
+                        Degree:
+                        <span class="contextual-help" data-toggle="tooltip" title="Enter your degree, e.g., Bachelor of Science in Computer Science.">
+                            <i class="fas fa-info-circle"></i>
+                        </span>
+                    </label>
                         <input type="text" class="form-control" name="degree" id="degree"
                             placeholder="e.g., Bachelor of Science in Computer Science" required>
                     </div>
 
                     <div class="form-group">
-                        <label for="school">School:</label>
+                    <label for="school">
+                            School:
+                            <span class="contextual-help" data-toggle="tooltip" title="Enter the name of your school or institution, e.g., Porto University.">
+                                <i class="fas fa-info-circle"></i>
+                            </span>
+                    </label>
                         <input type="text" class="form-control" name="school" id="school"
-                            placeholder="e.g., Harvard University" required>
+                            placeholder="e.g., Porto University" required>
                     </div>
 
                     <div class="form-group">
-                        <label for="id_picture">Upload ID (proof of teaching):</label>
+                    <label for="id_picture">
+                            Upload ID (proof of teaching):
+                            <span class="contextual-help" data-toggle="tooltip" title="Upload a valid proof of teaching, such as a teaching card, university ID, or similar document.">
+                                <i class="fas fa-info-circle"></i>
+                            </span>
+                    </label>
                         <input type="file" class="form-control-file" name="id_picture" id="id_picture" required>
                     </div>
 
