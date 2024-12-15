@@ -208,3 +208,18 @@ body {
     color: #721c24;
     border: 1px solid #f5c6cb;
 }
+
+.contextual-help {
+    display: inline-block;
+    margin-left: 8px;
+    cursor: pointer;
+}
+
+.contextual-help i {
+    color: #007bff;
+    font-size: 16px;
+}
+
+.contextual-help i:hover {
+    color: #0056b3;
+}

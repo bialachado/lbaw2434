@@ -335,6 +335,9 @@
 <div class="container-box">
     <h2>
             Followed Tags
+            <span class="contextual-help" data-toggle="tooltip" title="Here are the tags you're currently following. Click on the plus to add more tags or to edit your choices.">
+            <i class="fas fa-info-circle"></i>
+        </span>
     </h2>
 
     @forelse ($user->followedTags as $tag)
@@ -395,6 +398,9 @@
 <div class="container-box">
     <h2>
             Followed Questions
+            <span class="contextual-help" data-toggle="tooltip" title="Here are your following questions. To follow a question, open it and click 'Follow Question'. To unfollow, open it and click 'Unfollow'. You'll be notified when new answers are added.">
+            <i class="fas fa-info-circle"></i>
+        </span>
     </h2>
 
     @forelse ($user->followedQuestions as $question)
@@ -434,6 +440,9 @@
     <h2>
         @if(auth()->id() == $user->user_id)
             My Badges
+            <span class="contextual-help" data-toggle="tooltip" title="This section shows your accomplishments. Keep interacting within the app, posting, and you will achieve new badges!">
+                <i class="fas fa-info-circle"></i>
+            </span>
         @else
             {{ $user->first_name }} {{ $user->last_name }}'s Badges
         @endif
@@ -464,6 +473,9 @@
     <h2>
         @if(auth()->id() == $user->user_id)
             My Questions
+            <span class="contextual-help" data-toggle="tooltip" title="These are all your posted questions.">
+                <i class="fas fa-info-circle"></i>
+            </span>
         @else
             {{ $user->first_name }} {{ $user->last_name }}'s Questions
         @endif
@@ -494,6 +506,9 @@
     <h2>
         @if(auth()->id() == $user->user_id)
             My Answers
+            <span class="contextual-help" data-toggle="tooltip" title="These are all your answers.">
+                <i class="fas fa-info-circle"></i>
+            </span>
         @else
             {{ $user->first_name }} {{ $user->last_name }}'s Answers
         @endif
@@ -576,6 +591,16 @@
 
 
 </div>
+
+<!-- Scripts Necessários -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Ativar tooltips
+    document.addEventListener('DOMContentLoaded', function () {
+        $('[data-toggle="tooltip"]').tooltip();
+    });
+</script>
 
 
 @endsection
