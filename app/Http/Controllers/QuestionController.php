@@ -313,6 +313,31 @@ public function unfollow($id)
 }
 
 
+    public function vote(Request $request, $id)
+    {
+        $request->validate(['vote_type' => 'required|boolean']);
+
+        $user = auth()->user();
+        $question = Question::findOrFail($id);
+        $voteType = $request->input('vote_type'); // 1 = Upvote, 0 = Downvote
+
+        // Criar ou atualizar o voto
+        $question->votes()->updateOrCreate(
+            ['user_id' => $user->user_id],
+            ['vote_type' => $voteType]
+        );
+
+        // Recalcular upvotes e downvotes
+        $upvotes = $question->upvotesCount();
+        $downvotes = $question->downvotesCount();
+
+        return response()->json([
+            'status' => 'success',
+            'upvotes' => $upvotes,
+            'downvotes' => $downvotes,
+        ]);
+    }
+
 
 
     

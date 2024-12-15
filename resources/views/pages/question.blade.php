@@ -58,25 +58,23 @@
         @auth
             <div class="vote-buttons mr-3">
                 <!-- Upvote -->
-                <form method="POST" action="{{ route('question.vote', $question->question_id) }}" style="display:inline;">
-                    @csrf
-                    <input type="hidden" name="vote_type" value="1">
-                    <button type="submit" class="btn btn-success btn-sm">
-                        <i class="fas fa-thumbs-up"></i> {{ $question->upvotesCount() }}
-                    </button>
-                </form>
+                <button class="btn btn-success btn-sm vote-btn" 
+                        data-vote="1" 
+                        data-question-id="{{ $question->question_id }}">
+                    <i class="fas fa-thumbs-up"></i> <span id="upvotes-{{ $question->question_id }}">{{ $question->upvotesCount() }}</span>
+                </button>
+
 
                 <!-- Downvote -->
-                <form method="POST" action="{{ route('question.vote', $question->question_id) }}" style="display:inline;">
-                    @csrf
-                    <input type="hidden" name="vote_type" value="0">
-                    <button type="submit" class="btn btn-danger btn-sm">
-                        <i class="fas fa-thumbs-down"></i> {{ $question->downvotesCount() }}
-                    </button>
-                </form>
+            <button class="btn btn-danger btn-sm vote-btn" 
+                    data-vote="0" 
+                    data-question-id="{{ $question->question_id }}">
+                <i class="fas fa-thumbs-down"></i> <span id="downvotes-{{ $question->question_id }}">{{ $question->downvotesCount() }}</span>
+            </button>
             </div>
         @endauth
     </div>
+
 
     <hr>
 
@@ -101,22 +99,21 @@
                     @auth
                         <div class="vote-buttons mr-3">
                             <!-- Upvote -->
-                            <form method="POST" action="{{ route('answers.vote', $answer->answer_id) }}" style="display:inline;">
-                                @csrf
-                                <input type="hidden" name="vote_type" value="1">
-                                <button type="submit" class="btn btn-success btn-sm">
-                                    <i class="fas fa-thumbs-up"></i> {{ $answer->upvotesCount() }}
-                                </button>
-                            </form>
+                            <button class="btn btn-success btn-sm answer-vote-btn" 
+                                    data-answer-id="{{ $answer->answer_id }}" 
+                                    data-vote-type="1">
+                                <i class="fas fa-thumbs-up"></i> 
+                                <span id="upvotes-answer-{{ $answer->answer_id }}">{{ $answer->upvotesCount() }}</span>
+                            </button>
 
                             <!-- Downvote -->
-                            <form method="POST" action="{{ route('answers.vote', $answer->answer_id) }}" style="display:inline;">
-                                @csrf
-                                <input type="hidden" name="vote_type" value="0">
-                                <button type="submit" class="btn btn-danger btn-sm">
-                                    <i class="fas fa-thumbs-down"></i> {{ $answer->downvotesCount() }}
-                                </button>
-                            </form>
+                            <button class="btn btn-danger btn-sm answer-vote-btn" 
+                                    data-answer-id="{{ $answer->answer_id }}" 
+                                    data-vote-type="0">
+                                <i class="fas fa-thumbs-down"></i> 
+                                <span id="downvotes-answer-{{ $answer->answer_id }}">{{ $answer->downvotesCount() }}</span>
+                            </button>
+
                         </div>
                     @endauth
 
@@ -179,6 +176,7 @@
 </div>
 
 <script src="{{ asset('js/followQuestion.js') }}"></script>
+<script src="{{ asset('js/voteQuestion.js') }}"></script>
 
 
 @endsection

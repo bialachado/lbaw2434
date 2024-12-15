@@ -129,11 +129,15 @@ Route::middleware('auth')->group(function () {
     Route::delete('/admin/tags/{id}', [TagController::class, 'destroy'])->name('admin.tags.destroy');
 });
 
-//-- Vote Routes --//
+// Vote Routes
 Route::middleware('auth')->group(function () {
+    // Votos em Answers
     Route::post('/answers/{id}/vote', [VoteController::class, 'voteOnAnswer'])->name('answers.vote');
-    Route::post('/questions/{id}/vote', [VoteController::class, 'voteOnQuestion'])->name('question.vote');
+    
+    // Votos em Questions
+    Route::post('/questions/{id}/vote', [QuestionController::class, 'vote'])->name('questions.vote');
 });
+
 
 //-- Notifications Routes --//
 Route::middleware('auth')->group(function () {

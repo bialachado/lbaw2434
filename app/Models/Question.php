@@ -62,14 +62,14 @@ class Question extends Model
 
     // Relationship to Votes
     public function votes()
-    {
-        return $this->belongsToMany(
-            Vote::class, 
-            'askleic.vote_on_question', 
-            'question_id',  
-            'vote_id' 
-        )->using(VoteOnQuestion::class); 
-    }
+{
+    return $this->belongsToMany(
+        Vote::class, 
+        'askleic.vote_on_question', // Tabela intermediária
+        'question_id',              // Chave estrangeira na tabela intermediária
+        'vote_id'                   // Chave relacionada (vote_id)
+    );
+}
     
     public function upvotesCount()
     {
@@ -150,14 +150,14 @@ class Question extends Model
     }
 
     public function followers()
-{
-    return $this->belongsToMany(
-        User::class,
-        'askleic.user_follows_question', 
-        'question_id',                  
-        'user_id'                       
-    );
-}
+    {
+        return $this->belongsToMany(
+            User::class,
+            'askleic.user_follows_question', 
+            'question_id',                  
+            'user_id'                       
+        );
+    }
 
 
 }
