@@ -200,6 +200,7 @@ main {
 
 #content {
     padding: 20px;
+    padding-bottom: 50px;
 }
 
 /* Buttons */
@@ -241,7 +242,10 @@ a.button.button-outline:hover {
     text-align: center;
     padding: 10px 0;
     z-index: 900;
+    
 }
+
+
 
 .nav-list {
     display: flex;
