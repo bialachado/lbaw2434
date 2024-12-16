@@ -1,7 +1,9 @@
 @extends('layouts.app')
 
 @section('content')
-<form method="POST" action="{{ route('register') }}">
+<link href="{{ url('css/register.css') }}" rel="stylesheet">
+<form id="aa" method="POST" action="{{ route('register') }}">
+
     {{ csrf_field() }}
 
     <label for="name">Username</label>
@@ -45,10 +47,14 @@
     <label for="password-confirm">Confirm Password</label>
     <input id="password-confirm" type="password" name="password_confirmation" required>
 
-    <button type="submit">
+    <button type="submit" id="aaa" class="submit-button">
         Register
     </button>
-    <a class="button button-outline" href="{{ route('login') }}">Login</a>
+
+    <button type="submit" id="aaa" class="submit-button" onclick="window.location.href='{{ route('login') }}'">
+        Login
+    </button>
+
 </form>
 
 
