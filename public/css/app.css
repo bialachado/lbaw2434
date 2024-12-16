@@ -213,6 +213,7 @@ button, a.button {
     font-weight: bold;
     font-size: 1em;
     transition: background-color 0.2s ease;
+    margin-top: 10px;
 }
 
 
@@ -317,19 +318,26 @@ a.button.button-outline:hover {
     gap: 8px; /* Space between input and button */
     height: 40px; /* Set height for consistent alignment */
     margin: 0; /* Remove any default margin */
-    margin-top: 5px; /* Lower the search bar slightly */
+    margin-top: 10px; /* Lower the search bar slightly */
+    
+
+}
+
+img{
+    margin-top: 5px;
 }
 
 /* Input Field */
 .search-input {
     flex: 1; /* Make the input grow to fill space */
-    padding: 0.5em; /* Add padding for better usability */
+    
     font-size: 1em; /* Font size for input text */
     border: 1px solid #ccc; /* Add border */
     border-radius: 4px; /* Rounded corners */
     height: 100%; /* Match height of the container */
     outline: none; /* Remove outline */
     transition: border-color 0.3s ease;
+    margin-top: 5px;
 }
 
 .search-input:focus {
