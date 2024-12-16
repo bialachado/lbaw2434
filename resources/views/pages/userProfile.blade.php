@@ -556,12 +556,10 @@
         <p>You haven't posted any answers yet.</p>
     @endforelse
 </div>
-<div class="container-delete_account button">
-    <!-- DELETE ACCOUNT Button trigger modal -->
+
     <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#deleteAccoutModal">
         Delete Account
     </button>
-</div>
 @if((auth()->check() && (!auth()->user()->isVerified())) && auth()->id() == $user->user_id )
     <button type="button" class="btn btn-primary {{ auth()->user()->isVerificationPending() ? 'pending' : '' }}"
         data-toggle="modal" data-target="#verificationModal" {{ auth()->user()->isVerificationPending() ? 'disabled' : '' }}>
