@@ -130,3 +130,20 @@ button {
     background-color: #626262;
 }
 
+#like-answers{
+    background-color: transparent; 
+    color: green;
+    font-size: 1.4rem; 
+    border-color: white;
+    font-size: 2rem;
+    border: none;
+}
+
+#dislike-answers{
+    background-color: transparent; 
+    color: red;
+    font-size: 1.4rem; 
+    border-color: white;
+    font-size: 2rem;
+    border: none;
+}

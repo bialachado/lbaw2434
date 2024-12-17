@@ -112,14 +112,15 @@
 
 
                     @auth
+                        
                         <!-- Upvote -->
-                        <button class="btn btn-success btn-sm answer-vote-btn" data-answer-id="{{ $answer->answer_id }}" data-vote-type="1" style="background-color: white; color: green;font-size: 1.4rem; color: green;border-color: white;font-size: 2rem;background-color: #f9f9f9; border: none;">
+                        <button class="btn btn-success btn-sm answer-vote-btn" data-answer-id="{{ $answer->answer_id }}" data-vote-type="1" id="like-answers">
                             <i class="fas fa-thumbs-up"></i>
                             <span id="upvotes-answer-{{ $answer->answer_id }}">{{ $answer->upvotesCount() }}</span>
                         </button>
 
                         <!-- Downvote -->
-                        <button class="btn btn-danger btn-sm answer-vote-btn" data-answer-id="{{ $answer->answer_id }}" data-vote-type="0" style="background-color: white; color: green;font-size: 1.4rem; color: red;border-color: white;font-size: 2rem;background-color: #f9f9f9; border: none;">
+                        <button class="btn btn-danger btn-sm answer-vote-btn" data-answer-id="{{ $answer->answer_id }}" data-vote-type="0" id="dislike-answers">
                             <i class="fas fa-thumbs-down"></i>
                             <span id="downvotes-answer-{{ $answer->answer_id }}">{{ $answer->downvotesCount() }}</span>
                         </button>
