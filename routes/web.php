@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\AboutController;
+
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\Auth\LoginController;
@@ -14,7 +14,6 @@ use App\Http\Controllers\AnswerController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\VerifiedUserController;
 
-use App\Http\Middleware\CheckIfUserDeleted;
 
 /*
 |--------------------------------------------------------------------------
@@ -56,7 +55,7 @@ Route::controller(RegisterController::class)->group(function () {
 
 //-- UserProfile Routes --//
 Route::controller(UserProfileController::class)
-   
+
     ->group(function () {
         Route::get('/userProfile/{id}', 'showUserProfile')->name('userProfile');
         Route::get('/user/{id}/edit', 'edit')->name('user.edit');
