@@ -236,3 +236,4 @@ Route::middleware('auth')->group(function () {
     Route::delete('/admin/badges/{id}', [BadgeController::class, 'destroy'])->name('admin.badges.destroy');
 });
 
+Route::get('/load-more-questions', action: [HomePageController::class, 'loadMoreQuestions'])->name('questions.loadMore');

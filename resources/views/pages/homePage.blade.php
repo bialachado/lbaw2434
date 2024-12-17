@@ -2,8 +2,14 @@
 
 @section('content')
 
+
+
 <!-- CSS  -->
-<link href="{{ url('css/homePage.css') }}" rel="stylesheet">
+<head>
+    
+    <link href="{{ url('css/homePage.css') }}" rel="stylesheet">
+    <script src="{{ asset('js/morequestions.js') }}"></script>
+</head>
 
 <!-- HTML -->
 <div class="container">
@@ -94,33 +100,37 @@
 
         <!-- Questions -->
         <div class="questions">
-            @if ($latestQuestions->isEmpty())
-            <p>No questions available at the moment.</p>
-            @else
-            <ul>
-                @foreach ($latestQuestions as $question)
-                <li>
-                    <!-- Display Tags -->
-                    <div class="tags">
-                        @foreach ($question->tags as $tag)
-                        <span>{{ $tag->acronym }} ({{ $tag->full_name }})</span>
-                        @endforeach
-                    </div>
-                    <!-- Display Question -->
-                    <a href="{{ url('/questions/' . $question->question_id) }}">
-                        <h3>{{ $question->title }}</h3>
-                    </a>
-                    <p>{{ Str::limit($question->content, 100) }}</p>
-                    <small>Posted by
-                        {{ $question->author->name }}
-                        on
-                        {{ $question->created_date ? \Carbon\Carbon::parse($question->created_date)->format('M d, Y') : 'Date not available' }}
-                    </small>
-                </li>
+    @if ($latestQuestions->isEmpty())
+    <p>No questions available at the moment.</p>
+    @else
+    <ul id="question-list">
+        @foreach ($latestQuestions as $question)
+        <li>
+            <!-- Display Tags -->
+            <div class="tags">
+                @foreach ($question->tags as $tag)
+                <span>{{ $tag->acronym }} ({{ $tag->full_name }})</span>
                 @endforeach
-            </ul>
-            @endif
-        </div>
+            </div>
+            <!-- Display Question -->
+            <a href="{{ url('/questions/' . $question->question_id) }}">
+                <h3>{{ $question->title }}</h3>
+            </a>
+            <p>{{ Str::limit($question->content, 100) }}</p>
+            <small>Posted by
+                {{ $question->author->name }}
+                on
+                {{ $question->created_date ? \Carbon\Carbon::parse($question->created_date)->format('M d, Y') : 'Date not available' }}
+            </small>
+        </li>
+        @endforeach
+    </ul>
+    @endif
+</div>
+<div id="loader" style="text-align:center; display:none;">
+    <p>Loading...</p>
+</div>
+
     </div>
 </div>
 

@@ -23,6 +23,22 @@ class HomePageController extends Controller
         return view('pages.homePage', compact('title', 'latestQuestions', 'allTags'));
     }
 
+// In your QuestionController.php
+public function loadMoreQuestions(Request $request)
+{
+    $offset = $request->input('offset', 0); // Get the offset value from the request
+    $limit = 10; // Number of questions to load
+
+    $moreQuestions = Question::with('tags', 'author') // Make sure to load 'author' along with 'tags'
+    ->orderBy('created_date', 'desc')
+    ->skip($offset)
+    ->take($limit)
+    ->get();
+
+    return response()->json($moreQuestions);
+}
+
+
     //depois adaptar, quando tivermos tudo das tags
     public function showMyFeed()
     {
