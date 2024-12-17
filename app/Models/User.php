@@ -187,7 +187,7 @@ class User extends Authenticatable
     public function isBlocked()
     {
         return DB::table('askleic.blocked_user')
-            ->where('blocked_user_id', $this->user_id)
+            ->where('blockeduser_id', $this->user_id)
             ->exists();
     }
 }

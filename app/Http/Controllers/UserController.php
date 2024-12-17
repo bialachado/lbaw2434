@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Middleware\IsAdmin;
 use Illuminate\Support\Facades\Hash;
 use App\Models\AdminUser;
 use App\Models\ModeratorUser;
@@ -28,10 +29,20 @@ class UserController extends Controller
 
         // Determine roles
         foreach ($users as $user) {
-            if (AdminUser::where('admin_id', $user->user_id)->exists()) {
+            if ($user->isAdmin() === true) {
                 $user->role = 'Admin';
-            } elseif (ModeratorUser::where('moderator_id', $user->user_id)->exists()) {
-                $user->role = 'Moderator';
+            } elseif ($user->isModerator()) {
+                if ($user->isBlocked()) {
+                    $user->role = 'Blocked Moderator';
+                } else {
+                    $user->role = 'Moderator';
+                }
+
+
+            } elseif ($user->isBlocked()) {
+                $user->role = 'Blocked User';
+            } elseif ($user->isDeleted()) {
+                $user->role = 'Deleted';
             } else {
                 $user->role = 'User';
             }
