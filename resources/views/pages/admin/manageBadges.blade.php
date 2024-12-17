@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
+@if(auth()->user() && (auth()->user()->isAdmin() || auth()->user()->isModerator()))
 <div class="container">
     <h1>Manage Badges</h1>
 
@@ -73,4 +74,9 @@
         </table>
     @endif
 </div>
+@else
+<script>
+    window.location.href = "{{ route('home') }}"; // redirect to a route
+</script>
+@endif
 @endsection
