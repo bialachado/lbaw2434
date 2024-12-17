@@ -57,11 +57,6 @@ class UserController extends Controller
         // Save changes
         $user->save();
 
-        //quit session of user deleted, also works in deleting own account
-        //if (auth()->id() === (int)$id) {
-        //    auth()->logout();
-        //} 
-
         return redirect()->route('user_administration')->with('success', 'User anonymized and logged out successfully!');
     }
 

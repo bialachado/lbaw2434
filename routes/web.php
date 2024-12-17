@@ -14,6 +14,8 @@ use App\Http\Controllers\AnswerController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\VerifiedUserController;
 
+use App\Http\Middleware\CheckIfUserDeleted;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -53,15 +55,17 @@ Route::controller(RegisterController::class)->group(function () {
 });
 
 //-- UserProfile Routes --//
-Route::controller(UserProfileController::class)->group(function () {
-    Route::get('/userProfile/{id}', 'showUserProfile')->name('userProfile');
-    Route::get('/user/{id}/edit', 'edit')->name('user.edit');
-    Route::put('/user/{id}', 'update')->name('user.update');
-    Route::get('/user/{id}/change-password', 'changePassword')->name('password.change');
-    Route::put('/user/{id}/update-password', 'updatePassword')->name('password.update');
-    Route::get('/user/{user}', 'show')->name('user.show');
-    Route::post('/user/{id}/tags', [UserProfileController::class, 'addTags'])->name('user.addTags');
-});
+Route::controller(UserProfileController::class)
+   
+    ->group(function () {
+        Route::get('/userProfile/{id}', 'showUserProfile')->name('userProfile');
+        Route::get('/user/{id}/edit', 'edit')->name('user.edit');
+        Route::put('/user/{id}', 'update')->name('user.update');
+        Route::get('/user/{id}/change-password', 'changePassword')->name('password.change');
+        Route::put('/user/{id}/update-password', 'updatePassword')->name('password.update');
+        Route::get('/user/{user}', 'show')->name('user.show');
+        Route::post('/user/{id}/tags', 'addTags')->name('user.addTags');
+    });
 
 //-- Question Routes --//
 Route::controller(QuestionController::class)->group(function () {

@@ -57,7 +57,7 @@ class User extends Authenticatable
 
     public function isDeleted()
     {
-        return str_starts_with($this->username, 'DELETED');
+        return str_starts_with($this->name, 'DELETED');
     }
 
     // Relacionamento com o modelo ModeratorUser
