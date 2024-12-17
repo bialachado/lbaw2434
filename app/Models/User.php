@@ -183,4 +183,11 @@ class User extends Authenticatable
         $verifiedUser = $this->verifiedUser;
         return $verifiedUser && !$verifiedUser->status;
     }
+
+    public function isBlocked()
+    {
+        return DB::table('askleic.blocked_user')
+            ->where('blocked_user_id', $this->user_id)
+            ->exists();
+    }
 }

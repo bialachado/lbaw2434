@@ -151,7 +151,49 @@
                                     Edit Profile
                                 </button>
 
-                                <!-- Modal Structure (Unique for each user) -->
+                                @if($user->role != "Admin")
+                                    <!-- Block Button to Trigger Modal -->
+                                    <button type="button" class="btn btn-danger" data-toggle="modal"
+                                        data-target="#blockUserModal{{ $user->user_id }}">
+                                        Block
+                                    </button>
+
+                                    <!-- BLOCK MODAL Structure -->
+                                    <div class="modal fade" id="blockUserModal{{ $user->user_id }}" tabindex="-1" role="dialog"
+                                        aria-labelledby="blockUserModalTitle{{ $user->user_id }}" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered" role="document">
+                                            <div class="modal-content">
+
+                                                <!-- Modal Header -->
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="blockUserModalTitle{{ $user->user_id }}">Block User</h5>
+                                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                        <span aria-hidden="true">&times;</span>
+                                                    </button>
+                                                </div>
+
+                                                <!-- Modal Body -->
+                                                <div class="modal-body">
+                                                    Are you sure you want to block <strong>{{ $user->name }}</strong>?
+                                                    This action can be reversed later.
+                                                </div>
+
+                                                <!-- Modal Footer -->
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+
+                                                    <!-- Form to Block User -->
+                                                    <form method="POST" action="{{ route('user.block', ['id' => $user->user_id]) }}">
+                                                        @csrf
+                                                        @method('PUT')
+                                                        <button type="submit" class="btn btn-danger">Block User</button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endif
+                                <!-- EDIT Modal Structure (Unique for each user) -->
                                 <div class="modal fade" id="editProfileModal{{ $user->user_id }}" tabindex="-1" role="dialog"
                                     aria-labelledby="editProfileModalTitle{{ $user->user_id }}" aria-hidden="true">
                                     <div class="modal-dialog modal-dialog-centered" role="document">
@@ -225,78 +267,79 @@
                                                     @enderror
                                                 </div>
 
-    <!-- Email -->
-    <div class="form-group">
-        <label for="email">Email</label>
-        <input type="email" class="form-control @error('email') is-invalid @enderror"
-            id="email" name="email"
-            value="{{ old('email', $user->email) }}" required>
-        @error('email')
-        <span class="invalid-feedback">{{ $message }}</span>
-        <script>
-            Swal.fire({
-                icon: 'error',
-                title: 'Invalid email',
-                text: "{{ $message }}",
-            });
-         </script>
-        @enderror
-    </div>
-    
-<!-- Password -->
-<div class="form-group">
-        <label for="password">Password</label>
-        <input type="password" class="form-control @error('password') is-invalid @enderror"
-            id="password" name="password"
-            placeholder="Enter a new password (optional)"
-            value="{{ old('password') }}" autocomplete="new-password">
-        @error('password')
-        <span class="invalid-feedback">{{ $message }}</span>
-        <script>
-            Swal.fire({
-                icon: 'error',
-                title: 'Invalid password',
-                text: "{{ $message }}",
-            });
-        </script>
-        @enderror
-    </div>
+                                                <!-- Email -->
+                                                <div class="form-group">
+                                                    <label for="email">Email</label>
+                                                    <input type="email" class="form-control @error('email') is-invalid @enderror"
+                                                        id="email" name="email" value="{{ old('email', $user->email) }}" required>
+                                                    @error('email')
+                                                        <span class="invalid-feedback">{{ $message }}</span>
+                                                        <script>
+                                                            Swal.fire({
+                                                                icon: 'error',
+                                                                title: 'Invalid email',
+                                                                text: "{{ $message }}",
+                                                            });
+                                                        </script>
+                                                    @enderror
+                                                </div>
 
-    <!-- Confirm Password -->
-    <div class="form-group">
-        <label for="password_confirmation">Confirm Password</label>
-        <input type="password" class="form-control @error('password_confirmation') is-invalid @enderror"
-            id="password_confirmation" name="password_confirmation" 
-            placeholder="Confirm your password" 
-            value="{{ old('password_confirmation') }}" autocomplete="new-password">
-        @error('password_confirmation')
-        <span class="invalid-feedback">{{ $message }}</span>
-        <script>
-            Swal.fire({
-                icon: 'error',
-                title: 'Invalid password confirmation',
-                text: "{{ $message }}",
-            });
-        </script>
-        @enderror
-    </div>
+                                                <!-- Password -->
+                                                <div class="form-group">
+                                                    <label for="password">Password</label>
+                                                    <input type="password"
+                                                        class="form-control @error('password') is-invalid @enderror" id="password"
+                                                        name="password" placeholder="Enter a new password (optional)"
+                                                        value="{{ old('password') }}" autocomplete="new-password">
+                                                    @error('password')
+                                                        <span class="invalid-feedback">{{ $message }}</span>
+                                                        <script>
+                                                            Swal.fire({
+                                                                icon: 'error',
+                                                                title: 'Invalid password',
+                                                                text: "{{ $message }}",
+                                                            });
+                                                        </script>
+                                                    @enderror
+                                                </div>
 
-    <!-- Description -->
-    <div class="form-group">
-        <label for="description">Description</label>
-        <textarea class="form-control @error('description') is-invalid @enderror"
-            id="description" name="description" rows="4">{{ old('description', $user->description) }}</textarea>
-        @error('description')
-        <span class="invalid-feedback">{{ $message }}</span>
-        <script>
-            Swal.fire({
-                icon: 'error',
-                title: 'Invalid Description',
-                text: "{{ $message }}",
-            });
-         </script>
-        @enderror
-    </div>
+                                                <!-- Confirm Password -->
+                                                <div class="form-group">
+                                                    <label for="password_confirmation">Confirm Password</label>
+                                                    <input type="password"
+                                                        class="form-control @error('password_confirmation') is-invalid @enderror"
+                                                        id="password_confirmation" name="password_confirmation"
+                                                        placeholder="Confirm your password"
+                                                        value="{{ old('password_confirmation') }}" autocomplete="new-password">
+                                                    @error('password_confirmation')
+                                                        <span class="invalid-feedback">{{ $message }}</span>
+                                                        <script>
+                                                            Swal.fire({
+                                                                icon: 'error',
+                                                                title: 'Invalid password confirmation',
+                                                                text: "{{ $message }}",
+                                                            });
+                                                        </script>
+                                                    @enderror
+                                                </div>
+
+                                                <!-- Description -->
+                                                <div class="form-group">
+                                                    <label for="description">Description</label>
+                                                    <textarea class="form-control @error('description') is-invalid @enderror"
+                                                        id="description" name="description"
+                                                        rows="4">{{ old('description', $user->description) }}</textarea>
+                                                    @error('description')
+                                                        <span class="invalid-feedback">{{ $message }}</span>
+                                                        <script>
+                                                            Swal.fire({
+                                                                icon: 'error',
+                                                                title: 'Invalid Description',
+                                                                text: "{{ $message }}",
+                                                            });
+                                                        </script>
+                                                    @enderror
+                                                </div>
 
                                                 <div class="modal-footer">
                                                     <button type="button" class="btn btn-secondary"

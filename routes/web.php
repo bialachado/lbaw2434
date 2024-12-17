@@ -127,3 +127,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/admin/tags/{id}', [TagController::class, 'update'])->name('admin.tags.update');
     Route::delete('/admin/tags/{id}', [TagController::class, 'destroy'])->name('admin.tags.destroy');
 });
+
+
+
+Route::put('/user/{id}/block', [UserController::class, 'block'])->name('user.block');

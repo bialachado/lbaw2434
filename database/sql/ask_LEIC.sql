@@ -34,7 +34,7 @@ DROP TABLE IF EXISTS askLeic.vote_on_answer; -- R25
 DROP TABLE IF EXISTS askLeic.user_has_notification; -- R26
 DROP TABLE IF EXISTS askLeic.user_follows_question; 
 DROP TABLE IF EXISTS askLeic.user_follows_tag; 
-
+DROP TABLE IF EXISTS askLeic.blocked_user;
 
 
 
@@ -86,6 +86,11 @@ CREATE TABLE admin ( -- R02
 CREATE TABLE moderator ( -- R03
     moderator_id INTEGER PRIMARY KEY NOT NULL,
     FOREIGN KEY (moderator_id) REFERENCES askLeic."user"(user_id) ON DELETE CASCADE
+);
+
+CREATE TABLE blocked_user ( 
+    blockedUser_id INTEGER PRIMARY KEY NOT NULL,
+    FOREIGN KEY (blockedUser_id) REFERENCES askLeic."user"(user_id) 
 );
 
 CREATE TABLE verified_user ( -- R05

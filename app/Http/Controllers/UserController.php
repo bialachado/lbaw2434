@@ -8,6 +8,7 @@ use App\Models\ModeratorUser;
 use App\Models\VerifiedUser;
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\BlockedUser;
 use Illuminate\Support\Facades\Storage;
 
 class UserController extends Controller
@@ -168,8 +169,6 @@ class UserController extends Controller
     }
 
 
-
-
     public function applyForVerification(Request $request)
     {
         $request->validate([
@@ -278,5 +277,21 @@ class UserController extends Controller
         return redirect()->route('userProfile')->with('error', 'No file uploaded.');
     }
 
+    public function block($id)
+    {
 
+        $user = User::findOrFail($id);
+
+        if ($user->is_blocked) {
+            return redirect()->back()->with('warning', 'User is already blocked.');
+        }
+
+        BlockedUser::create([
+            'blockeduser_id' => $user->user_id,
+        ]);
+
+        $user->save();
+
+        return redirect()->back()->with('success', 'User has been blocked successfully.');
+    }
 }
