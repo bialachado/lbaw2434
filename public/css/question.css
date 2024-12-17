@@ -2,7 +2,7 @@
     background-color: #8C0000; /* Cor vermelha (#8C0000) */
     color: white; /* Texto branco */
     border: 1px solid #8C0000; /* Borda vermelha */
-    padding: 10px 20px; /* Espaçamento interno */
+    padding: 10px 10px; /* Espaçamento interno */
     border-radius: 5px; /* Bordas arredondadas */
     text-decoration: none; /* Remove underline */
     display: inline-block;
@@ -10,11 +10,7 @@
     font-family: 'Epilogue', sans-serif;
 }
 
-/* Botão Edit Answer: cor cinza escuro após hover */
-.btn.btn-warning:hover {
-    background-color: #555555; /* Cor de fundo cinza escuro */
-    border-color: #555555; /* Borda cinza escuro */
-}
+
 
 /* Tags: cor de fundo cinza */
 .tag {
@@ -120,7 +116,7 @@ button {
     border-radius: 5px;
 }
 
-#aaaa:hover {
+#aaaa:hover, #edit-answer:hover {
     background-color: #8C0000; /* Change background color on hover */
     transform: scale(1.05); /* Slightly increase size */
 }
@@ -129,3 +125,8 @@ button {
     outline: none; /* Removes the default outline */
     box-shadow: 0 0 0 2px #8C0000; /* Adds a custom red border when focused */
 }
+
+#edit-answer{
+    background-color: #626262;
+}
+

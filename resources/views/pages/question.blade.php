@@ -66,14 +66,14 @@
     @auth
         <div class="vote-buttons mr-3">
             <!-- Upvote -->
-            <button class="btn btn-success btn-sm vote-btn" data-vote="1" data-question-id="{{ $question->question_id }}">
+            <button class="btn btn-success btn-sm vote-btn" data-vote="1" data-question-id="{{ $question->question_id }}" style="background-color: white; color: green;border-color: white;font-size: 1.4rem;background-color: #f9f9f9; border: none;">
                 <i class="fas fa-thumbs-up"></i> <span
                     id="upvotes-{{ $question->question_id }}">{{ $question->upvotesCount() }}</span>
             </button>
 
 
             <!-- Downvote -->
-            <button class="btn btn-danger btn-sm vote-btn" data-vote="0" data-question-id="{{ $question->question_id }}">
+            <button class="btn btn-danger btn-sm vote-btn" data-vote="0" data-question-id="{{ $question->question_id }}" style="background-color: white; color: red;border-color: white;font-size: 1.4rem;background-color: #f9f9f9; border: none;">
                 <i class="fas fa-thumbs-down"></i> <span
                     id="downvotes-{{ $question->question_id }}">{{ $question->downvotesCount() }}</span>
             </button>
@@ -113,15 +113,13 @@
 
                     @auth
                         <!-- Upvote -->
-                        <button class="btn btn-success btn-sm answer-vote-btn" data-answer-id="{{ $answer->answer_id }}"
-                            data-vote-type="1">
+                        <button class="btn btn-success btn-sm answer-vote-btn" data-answer-id="{{ $answer->answer_id }}" data-vote-type="1" style="background-color: white; color: green;font-size: 1.4rem; color: green;border-color: white;font-size: 2rem;background-color: #f9f9f9; border: none;">
                             <i class="fas fa-thumbs-up"></i>
                             <span id="upvotes-answer-{{ $answer->answer_id }}">{{ $answer->upvotesCount() }}</span>
                         </button>
 
                         <!-- Downvote -->
-                        <button class="btn btn-danger btn-sm answer-vote-btn" data-answer-id="{{ $answer->answer_id }}"
-                            data-vote-type="0">
+                        <button class="btn btn-danger btn-sm answer-vote-btn" data-answer-id="{{ $answer->answer_id }}" data-vote-type="0" style="background-color: white; color: green;font-size: 1.4rem; color: red;border-color: white;font-size: 2rem;background-color: #f9f9f9; border: none;">
                             <i class="fas fa-thumbs-down"></i>
                             <span id="downvotes-answer-{{ $answer->answer_id }}">{{ $answer->downvotesCount() }}</span>
                         </button>
@@ -149,7 +147,6 @@
                                 </button>
                             </form>
                         @endif
-
 
                         <!-- Botão de Deletar Resposta -->
                         @if((auth()->id() == $answer->author->user_id && !$answer->isVerified()) || (auth()->user()->isModerator() || auth()->user()->isAdmin()))
