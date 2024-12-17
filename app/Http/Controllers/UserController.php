@@ -31,6 +31,7 @@ class UserController extends Controller
         foreach ($users as $user) {
             if ($user->isAdmin() === true) {
                 $user->role = 'Admin';
+
             } elseif ($user->isModerator()) {
                 if ($user->isBlocked()) {
                     $user->role = 'Blocked Moderator';
@@ -38,13 +39,15 @@ class UserController extends Controller
                     $user->role = 'Moderator';
                 }
 
-
             } elseif ($user->isBlocked()) {
                 $user->role = 'Blocked User';
-            } elseif ($user->isDeleted()) {
-                $user->role = 'Deleted';
+
             } else {
                 $user->role = 'User';
+            }
+
+            if ($user->isDeleted()) {
+                $user->role = 'Deleted';
             }
         }
 
