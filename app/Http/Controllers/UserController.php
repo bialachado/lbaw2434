@@ -293,12 +293,7 @@ class UserController extends Controller
 
     public function block($id)
     {
-
         $user = User::findOrFail($id);
-
-        if ($user->is_blocked) {
-            return redirect()->back()->with('warning', 'User is already blocked.');
-        }
 
         BlockedUser::create([
             'blockeduser_id' => $user->user_id,
@@ -307,5 +302,16 @@ class UserController extends Controller
         $user->save();
 
         return redirect()->back()->with('success', 'User has been blocked successfully.');
+    }
+
+    public function unblock($id)
+    {
+        $user = User::findOrFail($id);
+
+        BlockedUser::where('blockeduser_id', $user->user_id)->delete();
+
+        $user->save();
+
+        return redirect()->back()->with('success', 'User has been unblocked successfully.');
     }
 }

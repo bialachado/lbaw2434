@@ -157,7 +157,7 @@
                                         @if($user->role != "Admin")
                                             @if($user->role == "Blocked User" || $user->role == "Blocked Moderator")
                                                 <button type="button" class="btn btn-danger" data-toggle="modal"
-                                                    data-target="#blockUserModal{{ $user->user_id }}">
+                                                    data-target="#unblockUserModal{{ $user->user_id }}">
                                                     Unblock
                                                 </button>
                                             @else
@@ -208,8 +208,6 @@
                                             </div>
                                         </div>
 
-
-
                                         <!-- BLOCK MODAL Structure -->
                                         <div class="modal fade" id="blockUserModal{{ $user->user_id }}" tabindex="-1" role="dialog"
                                             aria-labelledby="blockUserModalTitle{{ $user->user_id }}" aria-hidden="true">
@@ -239,6 +237,41 @@
                                                             @csrf
                                                             @method('PUT')
                                                             <button type="submit" class="btn btn-danger">Block User</button>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- UNBLOCK MODAL Structure -->
+                                        <div class="modal fade" id="unblockUserModal{{ $user->user_id }}" tabindex="-1" role="dialog"
+                                            aria-labelledby="unblockUserModalTitle{{ $user->user_id }}" aria-hidden="true">
+                                            <div class="modal-dialog modal-dialog-centered" role="document">
+                                                <div class="modal-content">
+
+                                                    <!-- Modal Header -->
+                                                    <div class="modal-header">
+                                                        <h5 class="modal-title" id="unblockUserModalTitle{{ $user->user_id }}">Unblock User
+                                                        </h5>
+                                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                            <span aria-hidden="true">&times;</span>
+                                                        </button>
+                                                    </div>
+
+                                                    <!-- Modal Body -->
+                                                    <div class="modal-body">
+                                                        Are you sure you want to unblock <strong>{{ $user->name }}</strong>?
+                                                    </div>
+
+                                                    <!-- Modal Footer -->
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+
+                                                        <!-- Form to Unblock User -->
+                                                        <form method="POST" action="{{ route('user.unblock', ['id' => $user->user_id]) }}">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                            <button type="submit" class="btn btn-danger">Unblock User</button>
                                                         </form>
                                                     </div>
                                                 </div>

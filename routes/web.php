@@ -131,3 +131,4 @@ Route::middleware('auth')->group(function () {
 
 
 Route::put('/user/{id}/block', [UserController::class, 'block'])->name('user.block');
+Route::delete('/users/{id}/unblock', [UserController::class, 'unblock'])->name('user.unblock');
