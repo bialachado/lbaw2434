@@ -32,7 +32,7 @@
                 <p>
                     <strong>Nome:</strong> {{ $user->first_name ?? 'N/A' }} {{ $user->last_name ?? 'N/A' }}
                     @if($user->isVerified())  <!-- Check if the user is verified -->
-                        <i class="fas fa-check-circle" style="color: green;"></i>
+                        <i class="fas fa-check-circle" style="color: 8C0000;"></i>
                     @endif
                 </p>
                 <p>

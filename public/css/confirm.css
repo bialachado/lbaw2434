@@ -10,6 +10,7 @@
     background: rgba(0, 0, 0, 0.5);
     justify-content: center;
     align-items: center;
+    
 }
 
 /* Modal content */
@@ -41,6 +42,9 @@
 .btn-danger {
     background-color: #f44336;
     color: white;
+    border-radius: 5px;
+    font-family: 'Epilogue', sans-serif;
+    font-weight: bold;
 }
 
 .btn-danger:hover, .btn-secondary:hover {
