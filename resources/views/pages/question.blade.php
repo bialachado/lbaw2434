@@ -354,13 +354,17 @@
         @auth
             @if ($question->author_id === auth()->user()->user_id || auth()->user()->isModerator() || auth()->user()->isAdmin())
                 <form action="{{ route('questions.edit', $question->question_id) }}" method="GET" style="display: inline;">
-                    <button type="submit" class="btn btn-warning">Edit Question</button>
+                    <button type="submit" id="lower-b" class="btn btn-warning">
+                        Edit Question
+                    </button>
                 </form>
-                <button class="btn btn-danger" type="button" onclick="event.preventDefault(); openModal()">Delete
-                    Question</button>
+
+                <button class="btn btn-danger" id="lower-b" type="button" onclick="event.preventDefault(); openModal()">
+                    Delete Question
+                </button>
 
                 <!-- Hidden Form for Deletion -->
-                <form action="{{ route('questions.delete', $question->question_id) }}" method="POST" style="display: none;"
+                <form action="{{ route('questions.delete', $question->question_id) }}" method="POST" id="lower-a" style="display: none;"
                     id="deleteForm">
                     @csrf
                     @method('DELETE')

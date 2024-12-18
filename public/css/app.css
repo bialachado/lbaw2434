@@ -8,6 +8,12 @@ body {
     font-family: 'Epilogue', sans-serif;
     margin: 0;
     padding: 0;
+    
+}
+
+html, body {
+    min-width: 800px; /* Set minimum width */
+    overflow-x: hidden; /* Disable horizontal scrolling */
 }
 
 header {
