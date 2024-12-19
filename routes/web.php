@@ -36,6 +36,7 @@ Route::controller(HomePageController::class)->group(function () {
     Route::get('/mainFeatures', 'showMainFeatures')->name('main_features');
     Route::get('/suggestions', 'showSuggestions')->name('suggestions');
     Route::get('/contacts', 'showContacts')->name('contacts');
+    Route::get('/userHasBeenBlocked', 'showUserHasBeenBlockedPage')->name('user.blockedPage');
 });
 
 //-- MyFeed Route --//

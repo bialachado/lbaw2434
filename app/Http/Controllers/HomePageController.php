@@ -12,13 +12,13 @@ class HomePageController extends Controller
     public function showHomePage()
     {
         $title = "Home Page";
-        
+
         $allTags = Tag::all();
 
-        $latestQuestions = Question::with('tags') 
-                                    ->orderBy('created_date', 'desc')
-                                    ->take(10)
-                                    ->get();
+        $latestQuestions = Question::with('tags')
+            ->orderBy('created_date', 'desc')
+            ->take(10)
+            ->get();
 
         return view('pages.homePage', compact('title', 'latestQuestions', 'allTags'));
     }
@@ -49,29 +49,40 @@ class HomePageController extends Controller
     public function showUserAdministrationPage()
     {
         $title = "Users";
-        return view('pages.admin.userAdministration')-> with('title', $title);
+        return view('pages.admin.userAdministration')->with('title', $title);
     }
 
-    public function showAbout(){
+    public function showAbout()
+    {
         $title = "About Us";
-        return view('pages.static.about') -> with('title', $title);
+        return view('pages.static.about')->with('title', $title);
     }
 
-    public function showContacts(){
+    public function showContacts()
+    {
         $data = array(
             'title' => "Contact Us",
-            'contacts' => ['eu', 'tu', 'ela', 'outra ela']   
+            'contacts' => ['eu', 'tu', 'ela', 'outra ela']
         );
-        return view('pages.static.contacts') -> with($data);
+        return view('pages.static.contacts')->with($data);
     }
 
-    public function showSuggestions(){
+    public function showSuggestions()
+    {
         $title = "Sugestions";
-        return view('pages.static.suggestions') -> with('title',$title);
+        return view('pages.static.suggestions')->with('title', $title);
     }
 
-    public function showMainFeatures(){
+    public function showMainFeatures()
+    {
         $title = "Main Features";
-        return view('pages.static.mainFeatures') -> with('title',$title);
+        return view('pages.static.mainFeatures')->with('title', $title);
     }
+
+    public function showUserHasBeenBlockedPage()
+    {
+        $title = "This account has been blocked. If you believe this decision to have been improperly made, please contact our support team for assistance.";
+        return view('pages.blockedUserPage')->with('title', $title);
+    }
+
 }
