@@ -179,3 +179,5 @@ Route::middleware('auth')->group(function () {
 });
 
 
+Route::delete('/answers/{answer_id}', [AnswerController::class, 'deleteAnswer'])->name('answers.delete');
+

@@ -7,6 +7,7 @@
 
 <!-- CSS do perfil -->
 <link rel="stylesheet" href="{{ asset('css/profile.css') }}">
+<script src="{{ asset('js/delete-answer.js') }}"></script>
 
 <div class="user-profile-container">
     <h1 class="profile-title">{{ $title }}</h1>
@@ -540,9 +541,13 @@
     @forelse ($user->answers->reverse() as $answer)
         <div class="answer-item">
             <p class="answer-content">
+            @if(is_null($answer->getQuestionId()))
+                <span class="error-message">Reply's answer deleted</span>
+            @else
                 <a href="{{ url('/questions/' . $answer->getQuestionId()) }}" class="answer-link">
                     {{ Str::limit($answer->content, 100) }}
                 </a>
+            @endif
             </p>
             <small class="answer-meta">
                 Posted by
@@ -550,12 +555,19 @@
                 on
                 {{ $answer->created_date ? \Carbon\Carbon::parse($answer->created_date)->format('M d, Y') : 'Date not available' }}
             </small>
+            @if((auth()->id() == $answer->author->user_id && !$answer->isVerified()) || (auth()->user()->isModerator() || auth()->user()->isAdmin()))
+                <button id="delete_button_id" data-answer-id="{{ $answer->answer_id }}" class="btn btn-danger delete-answer-btn">
+                    <i class="fas fa-trash"></i>
+                </button>
+            @endif
         </div>
         <hr>
     @empty
+        <p id="empty-message" style="display:none;">You haven't posted any answers yet.</p>
         <p>You haven't posted any answers yet.</p>
     @endforelse
 </div>
+
 
     <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#deleteAccoutModal">
         Delete Account

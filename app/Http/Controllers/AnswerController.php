@@ -252,7 +252,6 @@ public function fetchReplies($answerId)
         // Retrieve the answer model
         $answer = Answer::find($answer_id);
 
-        $question_idd = $answer->answerToQuestion->question_id;
 
         if (!$answer) {
             return response()->json(['message' => 'Answer not found'], 404);
@@ -274,13 +273,16 @@ public function fetchReplies($answerId)
         // Manually detach votes and users if applicable
         $answer->votes()->detach();  // Remove all associated votes
         $answer->users()->detach();  // Remove all associated users
+        $answer->answers()->detach();
 
         // Now delete the answer
         $answer->delete();
 
         // Redirect to the question page
-        return redirect()->route('question.show', ['id' => $question_idd])
-                        ->with('success', 'Answer deleted successfully');
+        return response()->json([
+            'success' => true,
+            'message' => 'Answer deleted successfully'
+        ], 200);
     }
 
     public function getQuestionIdForAnswer($answerId)
