@@ -162,7 +162,10 @@
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 </form>
+                                
                             @endif
+
+                            
                         @endauth
 
                         <button id="aaaa" class="btn btn-info toggle-replies" data-answer-id="{{ $answer->answer_id }}">

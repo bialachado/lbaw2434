@@ -86,3 +86,12 @@
     background-color: #ecf0f1;
     color: #34495e;
 }
+
+#content {
+    transition: opacity 0.5s ease-in-out;
+    opacity: 1;
+}
+
+#content.hidden {
+    opacity: 0;
+}
