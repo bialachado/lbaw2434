@@ -235,7 +235,11 @@ VALUES
 ('Os projetos têm de ser entregues na última semana do semestre. Não se esqueçam de verificar as datas específicas na plataforma Moodle!', '2024-10-10 11:15:00', NULL, TRUE),
 ('O espaço da FEUP é bastante agradável, especialmente a nova área de estudo. Vale a pena conhecer!', '2024-09-20 16:45:00', NULL, FALSE),
 ('A biblioteca está aberta até às 22h durante a semana e até às 18h aos fins de semana.', '2024-09-18 12:00:00', NULL, TRUE),
-('O novo espaço de coworking da FEUP é ótimo para fazer trabalho de grupo. Tem muitas tomadas e boa internet!', '2024-09-28 13:40:00', NULL, TRUE);
+('O novo espaço de coworking da FEUP é ótimo para fazer trabalho de grupo. Tem muitas tomadas e boa internet!', '2024-09-28 13:40:00', NULL, TRUE),
+('This is a reply to the first answer.','2024-09-28 13:40:00', NULL, TRUE),
+('Replying to the second answer.','2024-09-28 13:40:00', NULL, FALSE),
+('Another reply to the first answer.','2024-09-28 13:40:00', NULL, TRUE);
+
 
 INSERT INTO askLeic.report (motive, report_type, date, reporter_id)
 VALUES
@@ -251,13 +255,15 @@ INSERT INTO askLeic.vote (vote_type, user_id) VALUES
 (TRUE, 4);   -- Example: User with ID 4 liked a post
 
 
-INSERT INTO askLeic.notification (date)
+INSERT INTO askLeic.notification (user_id, question_id, responder_id, created_at, is_read)
 VALUES 
-(CURRENT_DATE - INTERVAL '1 day'),
-(CURRENT_DATE - INTERVAL '2 days'),
-(CURRENT_DATE - INTERVAL '3 days'),
-(CURRENT_DATE - INTERVAL '4 days'),
-(CURRENT_DATE - INTERVAL '5 days');
+(10, 1, 2, CURRENT_TIMESTAMP - INTERVAL '1 day', FALSE),
+(15, 2, 3, CURRENT_TIMESTAMP - INTERVAL '2 days', FALSE),
+(20, 3, 4, CURRENT_TIMESTAMP - INTERVAL '3 days', FALSE),
+(25, 4, 5, CURRENT_TIMESTAMP - INTERVAL '4 days', FALSE),
+(30, 5, 6, CURRENT_TIMESTAMP - INTERVAL '5 days', FALSE);
+
+
 
 -- LINK RELATIONS
 
@@ -298,7 +304,10 @@ VALUES
 
 INSERT INTO askLeic.answer_to_answer (answer_reply, answer)
 VALUES 
-(6, 4);
+(6, 4),
+(7, 2), -- "This is a reply to the first answer."
+(8, 2), -- "Replying to the second answer."
+(9, 2);
 
 INSERT INTO askLeic.user_verifies_answer (answer_id, user_id)
 VALUES 

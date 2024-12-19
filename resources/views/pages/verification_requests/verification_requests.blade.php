@@ -14,7 +14,7 @@
     }
 </style>
 
-@if (auth()->user() && (auth()->user()->isAdmin() || auth()->user()->isModerator()))
+@if(auth()->user() && (auth()->user()->isAdmin() || auth()->user()->isModerator()))
 
 <div id="verificationRequestsDiv">
     <h1>{{$title}}</h1>

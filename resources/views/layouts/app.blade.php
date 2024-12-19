@@ -10,6 +10,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ config('app.name', 'Laravel') }}</title>
+    <link rel="icon" type="image/x-icon" href="{{ asset('logo.ico') }}">
 
     <!--- BOOTSTRAP FRO MEDAL-->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css"
@@ -63,11 +64,72 @@
                             <a href="{{ url('/logout') }}" class="logout-link">Logout</a>
                         </div>
                     </div>
+
+                    <!-- Notifications -->
+                    <!-- Notifications Dropdown -->
+                    <div class="notifications-dropdown">
+                        <span class="notifications-icon" onclick="toggleDropdown('notificationsDropdown')">
+                            <i class="fas fa-bell"></i>
+                            @if(Auth::user()->notifications()->where('is_read', false)->count() > 0)
+                                <span class="badge badge-danger">
+                                    {{ Auth::user()->notifications()->where('is_read', false)->count() }}
+                                </span>
+                            @endif
+                        </span>
+
+                        <div id="notificationsDropdown" class="dropdown-content" style="display: none;">
+                            @php
+                                $notifications = Auth::user()->notifications()
+                                    ->with('responder', 'question')
+                                    ->orderBy('created_at', 'desc')
+                                    ->limit(10)
+                                    ->get();
+                            @endphp
+
+                            @if($notifications->isEmpty())
+                                <p>Sem notificações.</p>
+                            @else
+                                <ul class="list-group">
+                                    @foreach($notifications as $notification)
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            <!-- Link para a pergunta -->
+                                            <div>
+                                                <a href="{{ route('question.show', ['id' => $notification->question_id]) }}"
+                                                    class="notification-link" data-id="{{ $notification->notification_id }}">
+                                                    <strong>
+                                                        {{ $notification->responder->name ?? 'Unknown User' }} respondeu à pergunta
+                                                        "{{ $notification->question->title ?? 'question' }}"
+                                                    </strong>
+                                                    <small>{{ $notification->created_at->diffForHumans() }}</small>
+                                                </a>
+                                            </div>
+
+                                            <!-- Botão para marcar como lida -->
+                                            <button class="notification-mark-read btn btn-success btn-sm"
+                                                data-id="{{ $notification->notification_id }}">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                        </li>
+                                    @endforeach
+                                </ul>
+
+                                <!-- Botão para ver todas as notificações -->
+                                <div class="text-center mt-2">
+                                    <a href="{{ route('notifications.index') }}" class="btn btn-link btn-sm">
+                                        Ver todas as notificações
+                                    </a>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
                 @else
+                <div class="button-container">
                     <a class="button" href="{{ url('/login') }}">Login</a>
+                </div>
                 @endif
-            </div>
+
         </header>
+
         <section id="content">
             @yield('content')
         </section>
@@ -88,6 +150,31 @@
             </li>
         </ul>
     </footer>
+
+    <script>
+        function toggleDropdown(dropdownId) {
+            // Fecha todas as dropdowns
+            document.querySelectorAll('.dropdown-content').forEach(function (dropdown) {
+                dropdown.style.display = 'none';
+            });
+
+            // Abre a dropdown específica
+            const dropdown = document.getElementById(dropdownId);
+            if (dropdown) {
+                dropdown.style.display = (dropdown.style.display === 'block') ? 'none' : 'block';
+            }
+        }
+
+        // Fecha dropdowns ao clicar fora
+        window.onclick = function (event) {
+            if (!event.target.matches('.user-icon, .notifications-icon, .user-icon *, .notifications-icon *')) {
+                document.querySelectorAll('.dropdown-content').forEach(function (dropdown) {
+                    dropdown.style.display = 'none';
+                });
+            }
+        };
+    </script>
+
     <!-- for m0dal related stuff-->
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
         integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
@@ -98,6 +185,8 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/js/bootstrap.min.js"
         integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy"
         crossorigin="anonymous"></script>
+    <script src="{{ url('js/notifications.js') }}"></script>
+
 </body>
 
 </html>

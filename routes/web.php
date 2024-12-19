@@ -14,6 +14,10 @@ use App\Http\Controllers\AnswerController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\VerifiedUserController;
 
+use App\Http\Controllers\VoteController;
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\BadgeController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -36,6 +40,7 @@ Route::controller(HomePageController::class)->group(function () {
     Route::get('/mainFeatures', 'showMainFeatures')->name('main_features');
     Route::get('/suggestions', 'showSuggestions')->name('suggestions');
     Route::get('/contacts', 'showContacts')->name('contacts');
+    Route::get('/load-more-questions', 'loadMoreQuestions')->name('questions.loadMore');
     Route::get('/userHasBeenBlocked', 'showUserHasBeenBlockedPage')->name('user.blockedPage');
 });
 
@@ -119,6 +124,21 @@ Route::post('/verification-approve/{userId}', [UserController::class, 'approveVe
 Route::post('/answers/{id}/verify', [AnswerController::class, 'verify'])->name('answers.verify');
 
 
+// Route to create a reply
+Route::post('/answers/{answerId}/reply', [AnswerController::class, 'createAnswerToAnswer'])->name('answers.reply');
+// Route to fetch replies
+Route::get('/answers/{answerId}/replies', [AnswerController::class, 'fetchReplies'])->name('answers.replies');
+Route::get('/answers/{answerId}/reply-count', [AnswerController::class, 'getReplyCount']);
+Route::post('/answers/{answerId}/reply', [AnswerController::class, 'createAnswerToAnswer'])->name('answers.replies.create');
+Route::get('/get-reply-form/{answerId}', function ($answerId) {
+    return view('reply_form', ['answerId' => $answerId]);
+});
+
+
+Route::post('/answers/{answerId}/reply', [AnswerController::class, 'createAnswerToAnswer']);
+Route::post('/answers/{answerId}/reply', [AnswerController::class, 'createAnswerToAnswer'])->name('answers.reply');
+
+
 //-- Admin Routes --//
 Route::middleware('auth')->group(function () {
     Route::get('/admin/tags', [TagController::class, 'index'])->name('admin.tags.manage');
@@ -128,6 +148,47 @@ Route::middleware('auth')->group(function () {
     Route::put('/admin/tags/{id}', [TagController::class, 'update'])->name('admin.tags.update');
     Route::delete('/admin/tags/{id}', [TagController::class, 'destroy'])->name('admin.tags.destroy');
 });
+
+// Vote Routes
+Route::middleware('auth')->group(function () {
+    // Votos em Answers
+    Route::post('/answers/{id}/vote', [VoteController::class, 'voteOnAnswer'])->name('answers.vote');
+    
+    // Votos em Questions
+    Route::post('/questions/{id}/vote', [QuestionController::class, 'vote'])->name('questions.vote');
+});
+
+
+//-- Notifications Routes --//
+Route::middleware('auth')->group(function () {
+    Route::get('/notifications', [NotificationController::class, 'index'])
+        ->name('notifications.index');
+
+    Route::post('/notifications/read/{id}', [NotificationController::class, 'markAsRead'])
+        ->where('id', '[0-9]+')
+        ->name('notifications.read');
+
+    Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])
+        ->name('notifications.readAll');
+});
+
+
+//-- Badges Routes --//
+Route::middleware('auth')->group(function () {
+    Route::get('/admin/badges', [BadgeController::class, 'index'])->name('admin.badges.manage');
+    Route::post('/admin/badges', [BadgeController::class, 'store'])->name('admin.badges.store');
+    Route::get('/admin/badges/{id}/edit', [BadgeController::class, 'edit'])->name('admin.badges.edit');
+    Route::put('/admin/badges/{id}', [BadgeController::class, 'update'])->name('admin.badges.update');
+    Route::delete('/admin/badges/{id}', [BadgeController::class, 'destroy'])->name('admin.badges.destroy');
+});
+
+
+Route::delete('/answers/{answer_id}', [AnswerController::class, 'deleteAnswer'])->name('answers.delete');
+
+Route::delete('/answers/{answer_id}/delete', [AnswerController::class, 'deleteAnswer'])->name('answers.delete');
+
+
+
 
 
 

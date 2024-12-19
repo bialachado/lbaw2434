@@ -7,6 +7,7 @@ use Carbon\Carbon;
 use App\Models\UserPostsAnswers;
 use App\Models\Vote;
 use App\Models\VoteOnAnswer;
+use App\Models\AnswerToAnswer;
 
 class Answer extends Model
 {
@@ -90,16 +91,29 @@ class Answer extends Model
         );
     }
 
+    /*
     public function votes()
     {
         return $this->belongsToMany(
-            Vote::class, 
-            'askleic.vote_on_answer', 
-            'answer_id',  
-            'vote_id' 
-        )->using(VoteOnAnswer::class); 
+            Vote::class,
+            'askleic.vote_on_answer',
+            'answer_id',
+            'vote_id'
+        )->withPivot('vote_type');
     }
-
+        */
+        public function votes()
+{
+    return $this->belongsToMany(
+        Vote::class,
+        'askleic.vote_on_answer',
+        'answer_id',
+        'vote_id'
+    )->select(
+        'askleic.vote.*',
+        'askleic.vote_on_answer.answer_id as vote_answer_id'
+    );
+}
 
 
     public function isVerified()
@@ -112,14 +126,32 @@ class Answer extends Model
     return $this->hasOne(AnswerToQuestion::class, 'answer_id', 'answer_id');
     }
 
-    public function getQuestionId()
+    public function mother_answer()
     {
-        // Fetch the record from the AnswerToQuestion pivot table
-        $answerToQuestion = AnswerToQuestion::where('answer_id', $this->answer_id)->first();
-
-        // Return the question_id if found, otherwise return null
-        return $answerToQuestion ? $answerToQuestion->question_id : null;
+        return $this->belongsToMany(
+            Answer::class,          // The related model (Answer)
+            'askleic.answer_to_answer',  // The pivot table name
+            'answer_reply',         // The foreign key on the pivot table (the child answer)
+            'answer'                // The related key on the pivot table (the mother answer)
+        )->using(AnswerToAnswer::class);  // Use the pivot model if necessary
     }
+
+    public function getQuestionId()
+{
+    // First, try to find the answer's question directly
+    if ($this->question) {
+        return $this->question->question_id;
+    }
+
+    // If no direct question, check the mother answer (i.e., the related answer)
+    $motherAnswer = $this->mother_answer()->first();
+
+    if ($motherAnswer && $motherAnswer->question) {
+        return $motherAnswer->question->question_id;
+    }
+    return null;
+}
+
 
     public function answerToQuestion()
     {
@@ -142,4 +174,45 @@ class Answer extends Model
         // Return the updated instance
         return $this;
     }
+
+    public function answers()
+    {
+        return $this->belongsToMany(
+            Answer::class,         
+            'askleic.answer_to_answer', 
+            'answer',          
+            'answer_reply'             
+        )->using(AnswerToAnswer::class); 
+    }
+
+
+    public function getReplyCount()
+    {
+        return $this->answers()->count(); 
+    }
+
+    public function getUpvotesAttribute()
+{
+    return $this->votes()->where('vote_type', true)->count();
+}
+
+public function getDownvotesAttribute()
+{
+    return $this->votes()->where('vote_type', false)->count();
+}
+
+public function upvotesCount()
+{
+    return $this->votes()
+        ->where('askleic.vote.vote_type', true)
+        ->count();
+}
+
+public function downvotesCount()
+{
+    return $this->votes()
+        ->where('askleic.vote.vote_type', false)
+        ->count();
+}
+
 }

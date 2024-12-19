@@ -184,6 +184,43 @@ class User extends Authenticatable
         return $verifiedUser && !$verifiedUser->status;
     }
 
+    public function notifications()
+{
+    return $this->hasMany(Notification::class, 'user_id')->orderBy('created_at', 'desc');
+}
+
+    public function badges()
+    {
+        return $this->belongsToMany(
+            Badge::class,
+            'askleic.awarded_badges',
+            'user_id',
+            'badge_id'
+        );
+    }
+
+    public function questionsCount()
+    {
+        return $this->questions()->count();
+    }
+    
+
+    public function assignBadge($badgeName)
+{
+    $badge = Badge::where('name', $badgeName)->first();
+
+    // Verifica se o badge existe e se o usuário ainda não o possui
+    if ($badge && !$this->badges()
+        ->where('askleic.awarded_badges.badge_id', $badge->badge_id)
+        ->exists()) 
+    {
+        $this->badges()->attach($badge->badge_id);
+    }
+}
+
+
+
+
     public function isBlocked()
     {
         return DB::table('askleic.blocked_user')

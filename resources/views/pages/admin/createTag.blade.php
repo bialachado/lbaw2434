@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
+@if(auth()->user() && (auth()->user()->isAdmin() || auth()->user()->isModerator()))
 <div class="container">
     <h2>Create New Tag</h2>
 
@@ -41,4 +42,9 @@
         <button type="submit" class="btn btn-success">Create</button>
     </form>
 </div>
+@else
+<script>
+    window.location.href = "{{ route('home') }}"; // redirect to a route
+</script>
+@endif
 @endsection

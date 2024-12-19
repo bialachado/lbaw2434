@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
+@if(auth()->user() && (auth()->user()->isAdmin() || auth()->user()->isModerator()))
 <div class="container">
     <h2>Edit Tag</h2>
     <form method="POST" action="{{ route('admin.tags.update', $tag->tag_id) }}">
@@ -25,4 +26,9 @@
         <button type="submit" class="btn btn-success">Update</button>
     </form>
 </div>
+@else
+<script>
+    window.location.href = "{{ route('home') }}"; // redirect to a route
+</script>
+@endif
 @endsection

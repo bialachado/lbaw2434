@@ -8,6 +8,8 @@ use App\Models\UserPostsAnswer;
 use App\Models\Question;
 use Illuminate\Http\Request;
 use App\Controllers\QuestionController;
+use App\Models\Notification;
+use App\Models\AnswerToAnswer;
 
 class AnswerController extends Controller
 {
@@ -22,6 +24,9 @@ class AnswerController extends Controller
             'content' => 'required|max:1500',
             'question_id' => 'required|exists:question,question_id', // Ensure the question exists
         ]);
+    
+        $question = Question::findOrFail($request->question_id);
+
 
         // Create the answer
         $answer = Answer::create([
@@ -38,8 +43,55 @@ class AnswerController extends Controller
         // Link the answer to the question
         AnswerToQuestion::create([
             'answer_id' => $answer->answer_id,
-            'question_id' => $request->question_id, // Using the question_id from the form
+            'question_id' => $request->question_id, 
         ]);
+
+        // **Criar notificação para o autor da pergunta**
+        if ($question->author_id != $user->user_id) { 
+            Notification::create([
+                'user_id' => $question->author_id, // Autor da pergunta
+                'is_read' => false,
+                'created_at' => now(),
+                'responder_id' => $user->user_id, // Utilizador que respondeu
+                'question_id' => $question->question_id, 
+            ]);
+        }
+
+        // Lógica para atribuir badges
+        $totalQuestions = $user->questions()->count();
+        $totalAnswers = $user->answers()->count();
+        $totalInteractions = $user->questions()->count() + $totalAnswers;
+        
+        if ($totalAnswers == 5) {
+            $user->assignBadge('Respondo sempre');
+        }
+        if ($totalAnswers == 10) {
+            $user->assignBadge('Mentor');
+        }
+        if ($totalInteractions == 50) {
+            $user->assignBadge('Colaborador ativo');
+        }
+        // Badge "Guru" - 20 Perguntas Publicadas e 10 Respostas Publicadas
+        if ($totalQuestions >= 20 && $totalAnswers >= 10) {
+            $user->assignBadge('Guru');
+        }
+            
+       
+       
+
+        // **Notificar os seguidores da pergunta**
+        foreach ($question->followers as $follower) {
+            if ($follower->user_id != $user->user_id && $follower->user_id != $question->author_id) { 
+                // Evita notificar o autor da pergunta e o autor da resposta
+                Notification::create([
+                    'user_id' => $follower->user_id,
+                    'question_id' => $question->question_id,
+                    'responder_id' => $user->user_id,
+                    'created_at' => now(),
+                    'is_read' => false,
+                ]);
+            }
+        }
 
         // Redirect back to the question page using the question_id
         return redirect()->route('question.show', ['id' => $request->question_id])
@@ -64,6 +116,97 @@ class AnswerController extends Controller
         return redirect()->route('question.show', ['id' => $id])
                          ->with('success', 'Your answer has been posted!');
     }
+
+    public function index()
+    {
+        // Fetch answers and load the number of replies using the getReplyCount method
+        $answers = Answer::all();  // Retrieve all answers
+    
+        // Pass answers to the view
+        return view('your_view', compact('answers'));
+    }
+
+
+    public function createAnswerToAnswer(Request $request, $answerId)
+    {
+        $this->authorize('create', Answer::class);
+    
+        $user = auth()->user();
+    
+        $request->validate([
+            'content' => 'required|max:1500',
+            'answer_id' => 'exists:askleic.answer,answer_id', // Ensure the parent answer exists
+        ]);
+    
+        $parentAnswer = Answer::findOrFail($answerId);
+    
+        $newAnswer = Answer::create([
+            'content' => $request->content,
+            'created_date' => now(),
+        ]);
+    
+        UserPostsAnswer::create([
+            'user_id' => $user->user_id,
+            'answer_id' => $newAnswer->answer_id,
+        ]);
+    
+        AnswerToAnswer::create([
+            'answer_reply' => $newAnswer->answer_id,
+            'answer' => $parentAnswer->answer_id,
+        ]);
+    
+        return response()->json([
+            'success' => true,
+            'reply' => [
+                'content' => $newAnswer->content,
+                'created_date' => $newAnswer->created_date,
+                'author' => [
+                    'user_id' => $user->user_id,
+                    'first_name' => $user->first_name,
+                    'last_name' => $user->last_name,
+                ],
+            ],
+        ]);
+    }
+    
+
+    
+
+
+
+public function fetchReplies($answerId)
+{
+    // Retrieve the answer by its ID or throw a 404 error if not found
+    $answer = Answer::findOrFail($answerId);
+
+    // Get the replies, including the author information for each reply
+    $replies = $answer->answers()->with('author')->get();
+
+    // Return the replies along with their author information as JSON
+    return response()->json($replies);
+}
+
+
+    public function getReplyCount($answerId)
+    {
+        // Find the answer
+        $answer = Answer::findOrFail($answerId);
+
+        // Use the `answers()` relationship to get replies (this uses the 'answer_to_answer' pivot table)
+        $replies = $answer->answers; // Fetch all replies
+
+        // Return the count of replies
+        return response()->json([
+            'replies_count' => $replies->count() // Return the number of replies
+        ]);
+    }
+
+
+
+
+
+
+
 
 
     public function edit($id)
@@ -109,7 +252,6 @@ class AnswerController extends Controller
         // Retrieve the answer model
         $answer = Answer::find($answer_id);
 
-        $question_idd = $answer->answerToQuestion->question_id;
 
         if (!$answer) {
             return response()->json(['message' => 'Answer not found'], 404);
@@ -131,25 +273,34 @@ class AnswerController extends Controller
         // Manually detach votes and users if applicable
         $answer->votes()->detach();  // Remove all associated votes
         $answer->users()->detach();  // Remove all associated users
+        $answer->answers()->detach();
 
         // Now delete the answer
         $answer->delete();
 
         // Redirect to the question page
-        return redirect()->route('question.show', ['id' => $question_idd])
-                        ->with('success', 'Answer deleted successfully');
+        return response()->json([
+            'success' => true,
+            'message' => 'Answer deleted successfully'
+        ], 200);
     }
 
     public function getQuestionIdForAnswer($answerId)
-    {
-        $answer = Answer::find($answerId);  // Find the answer by ID
+{
+    $answer = Answer::find($answerId);
 
-        if ($answer && $answer->question) {
-            return $answer->question->question_id;  // Return the associated question_id
+    if ($answer) {
+        if ($answer->question) {
+            return $answer->question->question_id;
         }
 
-        return null;  // Return null if no question is associated
+        if ($answer->answer && $answer->answer->question) {
+            return $answer->answer->question->question_id;
+        }
     }
+    return null;
+}
+
 
     public function verify($id)
     {

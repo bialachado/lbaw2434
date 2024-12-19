@@ -2,18 +2,15 @@
     background-color: #8C0000; /* Cor vermelha (#8C0000) */
     color: white; /* Texto branco */
     border: 1px solid #8C0000; /* Borda vermelha */
-    padding: 10px 20px; /* Espaçamento interno */
+    padding: 10px 10px; /* Espaçamento interno */
     border-radius: 5px; /* Bordas arredondadas */
     text-decoration: none; /* Remove underline */
     display: inline-block;
     font-weight: bold;
+    font-family: 'Epilogue', sans-serif;
 }
 
-/* Botão Edit Answer: cor cinza escuro após hover */
-.btn.btn-warning:hover {
-    background-color: #555555; /* Cor de fundo cinza escuro */
-    border-color: #555555; /* Borda cinza escuro */
-}
+
 
 /* Tags: cor de fundo cinza */
 .tag {
@@ -91,3 +88,62 @@
     border-color: #a0a0a0;     /* Slightly darker border on hover */
 }
 
+button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;  /* Horizontally center the form content */
+    justify-content: center; /* Vertically center the form content */
+    text-align: center; /* Center the text */
+    
+}
+
+.badge-success {
+    background-color: #8C0000 !important;
+    transform: translateY(-7px);
+    padding: 10px;
+    border-radius: 5px;
+}
+
+#delete_button_id
+{
+    float: right; 
+    margin-left: 10px; 
+}
+#aaaa {
+    float: right; 
+    margin-left: 10px; 
+    background-color: #626262;
+    border-radius: 5px;
+}
+
+#aaaa:hover, #edit-answer:hover {
+    background-color: #8C0000; /* Change background color on hover */
+    transform: scale(1.05); /* Slightly increase size */
+}
+
+#aaaa:focus {
+    outline: none; /* Removes the default outline */
+    box-shadow: 0 0 0 2px #8C0000; /* Adds a custom red border when focused */
+}
+
+#edit-answer{
+    background-color: #626262;
+}
+
+#like-answers{
+    background-color: transparent; 
+    color: green;
+    font-size: 1.4rem; 
+    border-color: white;
+    font-size: 2rem;
+    border: none;
+}
+
+#dislike-answers{
+    background-color: transparent; 
+    color: red;
+    font-size: 1.4rem; 
+    border-color: white;
+    font-size: 2rem;
+    border: none;
+}

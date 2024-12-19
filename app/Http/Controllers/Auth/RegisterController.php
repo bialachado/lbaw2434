@@ -35,7 +35,7 @@ class RegisterController extends Controller
                 'string',
                 'min:3', 
                 'max:20', 
-                'regex:/^[\w\sáàãâäéèêëíìîïóòôöúùûüç\.\-_]+$/i',
+                'regex:/^(?!.*DELETED).*[\w\sáàãâäéèêëíìîïóòôöúùûüç\.\-_]+$/i',
                 'unique:user,name',
             ],
             'email' => [

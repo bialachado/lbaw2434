@@ -40,6 +40,21 @@ class QuestionController extends Controller
 
         $question->tags()->sync($request->tags);
 
+        $totalQuestions = $user->questionsCount();
+        $totalInteractions = $totalQuestions + $user->answers()->count();
+
+        if ($totalQuestions == 1) {
+            $user->assignBadge('Iniciante');
+        } elseif ($totalQuestions == 5) {
+            $user->assignBadge('Explorador');
+        } elseif ($totalQuestions == 10) {
+            $user->assignBadge('Contribuinte');
+        }
+
+        if ($totalInteractions == 50) {
+            $user->assignBadge('Colaborador ativo');
+        }
+        
         return redirect()->route('home')
                         ->with('success', 'Question created successfully');
     }
@@ -297,6 +312,31 @@ public function unfollow($id)
     return response()->json(['status' => 'error', 'message' => 'Not following'], 400);
 }
 
+
+    public function vote(Request $request, $id)
+    {
+        $request->validate(['vote_type' => 'required|boolean']);
+
+        $user = auth()->user();
+        $question = Question::findOrFail($id);
+        $voteType = $request->input('vote_type'); // 1 = Upvote, 0 = Downvote
+
+        // Criar ou atualizar o voto
+        $question->votes()->updateOrCreate(
+            ['user_id' => $user->user_id],
+            ['vote_type' => $voteType]
+        );
+
+        // Recalcular upvotes e downvotes
+        $upvotes = $question->upvotesCount();
+        $downvotes = $question->downvotesCount();
+
+        return response()->json([
+            'status' => 'success',
+            'upvotes' => $upvotes,
+            'downvotes' => $downvotes,
+        ]);
+    }
 
 
 

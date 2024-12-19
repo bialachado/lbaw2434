@@ -7,6 +7,7 @@
 
 <!-- CSS do perfil -->
 <link rel="stylesheet" href="{{ asset('css/profile.css') }}">
+<script src="{{ asset('js/delete-answer.js') }}"></script>
 
 <div class="user-profile-container">
     <h1 class="profile-title">{{ $title }}</h1>
@@ -32,7 +33,7 @@
                 <p>
                     <strong>Nome:</strong> {{ $user->first_name ?? 'N/A' }} {{ $user->last_name ?? 'N/A' }}
                     @if($user->isVerified())  <!-- Check if the user is verified -->
-                        <i class="fas fa-check-circle" style="color: green;"></i>
+                        <i class="fas fa-check-circle" style="color: 8C0000;"></i>
                     @endif
                 </p>
                 <p>
@@ -112,7 +113,12 @@
 
                                             <!-- First Name -->
                                             <div class="form-group">
-                                                <label for="first_name">First Name</label>
+                                            <label for="first_name">
+                                                First Name
+                                                <span class="contextual-help" data-toggle="tooltip" title="Your first name, e.g., John.">
+                                                    <i class="fas fa-info-circle"></i>
+                                                </span>
+                                            </label>
                                                 <input type="text" class="form-control @error('first_name') is-invalid @enderror"
                                                     id="first_name" name="first_name" value="{{ old('first_name', $user->first_name) }}"
                                                     required>
@@ -131,7 +137,12 @@
 
                                             <!-- Last Name -->
                                             <div class="form-group">
-                                                <label for="last_name">Last Name</label>
+                                            <label for="last_name">
+                                                Last Name
+                                                <span class="contextual-help" data-toggle="tooltip" title="Your last name, e.g., Doe.">
+                                                    <i class="fas fa-info-circle"></i>
+                                                </span>
+                                            </label>
                                                 <input type="text" class="form-control @error('last_name') is-invalid @enderror"
                                                     id="last_name" name="last_name" value="{{ old('last_name', $user->last_name) }}"
                                                     required>
@@ -150,7 +161,12 @@
 
                                             <!-- Username -->
                                             <div class="form-group">
-                                                <label for="name">Username</label>
+                                            <label for="name">
+                                                Username
+                                                <span class="contextual-help" data-toggle="tooltip" title="This will be your unique display name.">
+                                                    <i class="fas fa-info-circle"></i>
+                                                </span>
+                                            </label>
                                                 <input type="text" class="form-control @error('name') is-invalid @enderror" id="name"
                                                     name="name" value="{{ old('name', $user->name) }}" required>
                                                 @error('name')
@@ -168,7 +184,12 @@
 
                                             <!-- Email -->
                                             <div class="form-group">
-                                                <label for="email">Email</label>
+                                            <label for="email">
+                                                Email
+                                                <span class="contextual-help" data-toggle="tooltip" title="Your valid email address.">
+                                                    <i class="fas fa-info-circle"></i>
+                                                </span>
+                                            </label>
                                                 <input type="email" class="form-control @error('email') is-invalid @enderror" id="email"
                                                     name="email" value="{{ old('email', $user->email) }}" required>
                                                 @error('email')
@@ -186,8 +207,12 @@
 
                                             <!-- Description -->
                                             <div class="form-group">
-                                                <label for="description">Description</label>
-                                                <textarea class="form-control @error('description') is-invalid @enderror"
+                                            <label for="description">
+                                                Description
+                                                <span class="contextual-help" data-toggle="tooltip" title="Tell us a bit about yourself. Max 150 characters.">
+                                                    <i class="fas fa-info-circle"></i>
+                                                </span>
+                                            </label>                                                <textarea class="form-control @error('description') is-invalid @enderror"
                                                     id="description" name="description"
                                                     rows="4">{{ old('description', $user->description) }}</textarea>
                                                 @error('description')
@@ -335,6 +360,9 @@
 <div class="container-box">
     <h2>
             Followed Tags
+            <span class="contextual-help" data-toggle="tooltip" title="Here are the tags you're currently following. Click on the plus to add more tags or to edit your choices.">
+            <i class="fas fa-info-circle"></i>
+        </span>
     </h2>
 
     @forelse ($user->followedTags as $tag)
@@ -395,6 +423,9 @@
 <div class="container-box">
     <h2>
             Followed Questions
+            <span class="contextual-help" data-toggle="tooltip" title="Here are your following questions. To follow a question, open it and click 'Follow Question'. To unfollow, open it and click 'Unfollow'. You'll be notified when new answers are added.">
+            <i class="fas fa-info-circle"></i>
+        </span>
     </h2>
 
     @forelse ($user->followedQuestions as $question)
@@ -429,12 +460,47 @@
 </div>
 @endif
 
+<!-- My Badges Section -->
+<div class="container-box">
+    <h2>
+        @if(auth()->id() == $user->user_id)
+            My Badges
+            <span class="contextual-help" data-toggle="tooltip" title="This section shows your accomplishments. Keep interacting within the app, posting, and you will achieve new badges!">
+                <i class="fas fa-info-circle"></i>
+            </span>
+        @else
+            {{ $user->first_name }} {{ $user->last_name }}'s Badges
+        @endif
+    </h2>
+
+    @if($user->badges->isNotEmpty())
+        <ul class="badge-list">
+            @foreach($user->badges as $badge)
+                <li class="badge-item">
+                    <i class="fas fa-award" style="color: gold;"></i>
+                    <strong>{{ $badge->name }}</strong>: {{ $badge->description }}
+                </li>
+            @endforeach
+        </ul>
+    @else
+        <p>
+            @if(auth()->id() == $user->user_id)
+                You have not earned any badges yet.
+            @else
+                {{ $user->first_name }} {{ $user->last_name }} has not earned any badges yet.
+            @endif
+        </p>
+    @endif
+</div>
 
 <!-- My Questions Section -->
 <div class="container-box">
     <h2>
         @if(auth()->id() == $user->user_id)
             My Questions
+            <span class="contextual-help" data-toggle="tooltip" title="These are all your posted questions.">
+                <i class="fas fa-info-circle"></i>
+            </span>
         @else
             {{ $user->first_name }} {{ $user->last_name }}'s Questions
         @endif
@@ -458,10 +524,16 @@
     @endforelse
 </div>
 
+
+
+
 <div class="container-box">
     <h2>
         @if(auth()->id() == $user->user_id)
             My Answers
+            <span class="contextual-help" data-toggle="tooltip" title="These are all your answers.">
+                <i class="fas fa-info-circle"></i>
+            </span>
         @else
             {{ $user->first_name }} {{ $user->last_name }}'s Answers
         @endif
@@ -469,9 +541,13 @@
     @forelse ($user->answers->reverse() as $answer)
         <div class="answer-item">
             <p class="answer-content">
+            @if(is_null($answer->getQuestionId()))
+                <span class="error-message">Reply's answer deleted</span>
+            @else
                 <a href="{{ url('/questions/' . $answer->getQuestionId()) }}" class="answer-link">
                     {{ Str::limit($answer->content, 100) }}
                 </a>
+            @endif
             </p>
             <small class="answer-meta">
                 Posted by
@@ -479,18 +555,23 @@
                 on
                 {{ $answer->created_date ? \Carbon\Carbon::parse($answer->created_date)->format('M d, Y') : 'Date not available' }}
             </small>
+            @if((auth()->id() == $answer->author->user_id && !$answer->isVerified()) || (auth()->user()->isModerator() || auth()->user()->isAdmin()))
+                <button id="delete_button_id" data-answer-id="{{ $answer->answer_id }}" class="btn btn-danger delete-answer-btn">
+                    <i class="fas fa-trash"></i>
+                </button>
+            @endif
         </div>
         <hr>
     @empty
+        <p id="empty-message" style="display:none;">You haven't posted any answers yet.</p>
         <p>You haven't posted any answers yet.</p>
     @endforelse
 </div>
-<div class="container-delete_account button">
-    <!-- DELETE ACCOUNT Button trigger modal -->
+
+
     <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#deleteAccoutModal">
         Delete Account
     </button>
-</div>
 @if((auth()->check() && (!auth()->user()->isVerified())) && auth()->id() == $user->user_id )
     <button type="button" class="btn btn-primary {{ auth()->user()->isVerificationPending() ? 'pending' : '' }}"
         data-toggle="modal" data-target="#verificationModal" {{ auth()->user()->isVerificationPending() ? 'disabled' : '' }}>
@@ -518,19 +599,34 @@
                 <form action="{{ route('user.applyForVerification') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="form-group">
-                        <label for="degree">Degree:</label>
+                    <label for="degree">
+                        Degree:
+                        <span class="contextual-help" data-toggle="tooltip" title="Enter your degree, e.g., Bachelor of Science in Computer Science.">
+                            <i class="fas fa-info-circle"></i>
+                        </span>
+                    </label>
                         <input type="text" class="form-control" name="degree" id="degree"
                             placeholder="e.g., Bachelor of Science in Computer Science" required>
                     </div>
 
                     <div class="form-group">
-                        <label for="school">School:</label>
+                    <label for="school">
+                            School:
+                            <span class="contextual-help" data-toggle="tooltip" title="Enter the name of your school or institution, e.g., Porto University.">
+                                <i class="fas fa-info-circle"></i>
+                            </span>
+                    </label>
                         <input type="text" class="form-control" name="school" id="school"
-                            placeholder="e.g., Harvard University" required>
+                            placeholder="e.g., Porto University" required>
                     </div>
 
                     <div class="form-group">
-                        <label for="id_picture">Upload ID (proof of teaching):</label>
+                    <label for="id_picture">
+                            Upload ID (proof of teaching):
+                            <span class="contextual-help" data-toggle="tooltip" title="Upload a valid proof of teaching, such as a teaching card, university ID, or similar document.">
+                                <i class="fas fa-info-circle"></i>
+                            </span>
+                    </label>
                         <input type="file" class="form-control-file" name="id_picture" id="id_picture" required>
                     </div>
 
@@ -545,8 +641,15 @@
 
 </div>
 
-
-
+<!-- Scripts Necessários -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Ativar tooltips
+    document.addEventListener('DOMContentLoaded', function () {
+        $('[data-toggle="tooltip"]').tooltip();
+    });
+</script>
 
 
 @endsection
