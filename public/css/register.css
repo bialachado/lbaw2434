@@ -78,3 +78,13 @@ input:focus {
     font-size: 1em !important;
     font-family: Arial, sans-serif;
 }
+
+/* Add fade effect for transitions */
+#content {
+    transition: opacity 0.5s ease-in-out;
+    opacity: 1;
+}
+
+#content.hidden {
+    opacity: 0;
+}

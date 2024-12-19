@@ -66,14 +66,16 @@
     @auth
         <div class="vote-buttons mr-3">
             <!-- Upvote -->
-            <button class="btn btn-success btn-sm vote-btn" data-vote="1" data-question-id="{{ $question->question_id }}" style="background-color: white; color: green;border-color: white;font-size: 1.4rem;background-color: #f9f9f9; border: none;">
+            <button class="btn btn-success btn-sm vote-btn" data-vote="1" data-question-id="{{ $question->question_id }}"
+                style="background-color: white; color: green;border-color: white;font-size: 1.4rem;background-color: #f9f9f9; border: none;">
                 <i class="fas fa-thumbs-up"></i> <span
                     id="upvotes-{{ $question->question_id }}">{{ $question->upvotesCount() }}</span>
             </button>
 
 
             <!-- Downvote -->
-            <button class="btn btn-danger btn-sm vote-btn" data-vote="0" data-question-id="{{ $question->question_id }}" style="background-color: white; color: red;border-color: white;font-size: 1.4rem;background-color: #f9f9f9; border: none;">
+            <button class="btn btn-danger btn-sm vote-btn" data-vote="0" data-question-id="{{ $question->question_id }}"
+                style="background-color: white; color: red;border-color: white;font-size: 1.4rem;background-color: #f9f9f9; border: none;">
                 <i class="fas fa-thumbs-down"></i> <span
                     id="downvotes-{{ $question->question_id }}">{{ $question->downvotesCount() }}</span>
             </button>
@@ -94,237 +96,243 @@
         @else
             @foreach ($question->answers as $answer)
 
-                <div class="vote-buttons mr-3">
-                    @if($answer->isVerified())
-                        <span class="badge badge-success">Verified <i class="fa-solid fa-check"></i></span>
-                    @endif
-
-                    <p>{{ $answer->content }}</p>
-
-                    @if((auth()->check() && (auth()->user()->isVerified())) && !$answer->isVerified())
-                        <form action="{{ route('answers.verify', $answer->answer_id) }}" method="POST" style="display:inline;">
-                            @csrf
-                            <button type="submit" class="btn btn-success">
-                                <i class="fa-solid fa-check"></i>
+                <div id="container-answer-aa">
+                    <div id="likes-div">
+                    
+                            <!-- Upvote -->
+                            <button class="btn btn-success btn-sm answer-vote-btn" data-answer-id="{{ $answer->answer_id }}"
+                                data-vote-type="1" id="like-answers">
+                                <i class="fas fa-thumbs-up"></i>
+                                <span id="upvotes-answer-{{ $answer->answer_id }}">{{ $answer->upvotesCount() }}</span>
                             </button>
-                        </form>
-                    @endif
 
-
-                    @auth
+                            <!-- Downvote -->
+                            <button class="btn btn-danger btn-sm answer-vote-btn" data-answer-id="{{ $answer->answer_id }}"
+                                data-vote-type="0" id="dislike-answers">
+                                <i class="fas fa-thumbs-down"></i>
+                                <span id="downvotes-answer-{{ $answer->answer_id }}">{{ $answer->downvotesCount() }}</span>
+                            </button>
                         
-                        <!-- Upvote -->
-                        <button class="btn btn-success btn-sm answer-vote-btn" data-answer-id="{{ $answer->answer_id }}" data-vote-type="1" id="like-answers">
-                            <i class="fas fa-thumbs-up"></i>
-                            <span id="upvotes-answer-{{ $answer->answer_id }}">{{ $answer->upvotesCount() }}</span>
-                        </button>
+                    </div>
 
-                        <!-- Downvote -->
-                        <button class="btn btn-danger btn-sm answer-vote-btn" data-answer-id="{{ $answer->answer_id }}" data-vote-type="0" id="dislike-answers">
-                            <i class="fas fa-thumbs-down"></i>
-                            <span id="downvotes-answer-{{ $answer->answer_id }}">{{ $answer->downvotesCount() }}</span>
-                        </button>
+                    <div class="vote-buttons mr-3" id="restaaa">
+                        @if($answer->isVerified())
+                            <span class="badge badge-success">Verified <i class="fa-solid fa-check"></i></span>
+                        @endif
 
+                        <p>{{ $answer->content }}</p>
 
-
-                    @endauth
-
-                    <small>
-                        Posted by
-                        <a href="{{ route('userProfile', parameters: $answer->author->user_id) }}">
-                            {{ $answer->author->first_name }} {{ $answer->author->last_name }}
-                        </a>
-                        on
-                        {{ $answer->created_date ? \Carbon\Carbon::parse($answer->created_date)->format('M d, Y') : 'Date not available' }}
-                    </small>
-
-                    @auth
-                        <!-- Botão de Editar Resposta -->
-                        @if(auth()->id() == $answer->author->user_id && !$answer->isVerified())
-                            <form action="{{ route('answers.edit', $answer->answer_id) }}" method="GET" style="display:inline;">
+                        @if((auth()->check() && (auth()->user()->isVerified())) && !$answer->isVerified())
+                            <form action="{{ route('answers.verify', $answer->answer_id) }}" method="POST" style="display:inline;">
                                 @csrf
-                                <button type="submit" class="btn btn-warning" id="edit-answer">
-                                    <i class="fa-solid fa-pen-to-square"></i>
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fa-solid fa-check"></i>
                                 </button>
                             </form>
                         @endif
 
-                        <!-- Botão de Deletar Resposta -->
-                        @if((auth()->id() == $answer->author->user_id && !$answer->isVerified()) || (auth()->user()->isModerator() || auth()->user()->isAdmin()))
-                            <form action="{{ route('answers.delete', $answer->answer_id) }}" method="POST" style="display:inline;">
-                                @csrf
-                                @method('DELETE')
-                                <button id="delete_button_id" type="submit" class="btn btn-danger">
-                                    <i class="fas fa-trash"></i>
-                                </button>
-                            </form>
-                        @endif
-                    @endauth
-
-                    <button id="aaaa" class="btn btn-info toggle-replies" data-answer-id="{{ $answer->answer_id }}">
-                        <span class="toggle-icon"><i class="fa fa-chevron-down"></i></span>
-                        <span class="reply-count">{{ $answer->getReplyCount() }} replies</span>
-                    </button>
 
 
-                    <!-- Tem se esar aqui  se nao o htl que tem n da load corretamente -->
-                    <script>
-                        document.addEventListener('DOMContentLoaded', function () {
-                            // Toggle replies logic
-                            document.querySelectorAll('.toggle-replies').forEach(button => {
-                                // Avoid duplicate listeners
-                                if (button.dataset.initialized) return;
-                                button.dataset.initialized = true;
+                        <small>
+                            Posted by
+                            <a href="{{ route('userProfile', parameters: $answer->author->user_id) }}">
+                                {{ $answer->author->first_name }} {{ $answer->author->last_name }}
+                            </a>
+                            on
+                            {{ $answer->created_date ? \Carbon\Carbon::parse($answer->created_date)->format('M d, Y') : 'Date not available' }}
+                        </small>
 
-                                button.addEventListener('click', function () {
-                                    const answerId = this.getAttribute('data-answer-id');
-                                    const answerElement = this.closest('div');
-                                    const icon = this.querySelector('.toggle-icon i');
-                                    const replyCount = this.querySelector('.reply-count');
+                        @auth
+                            <!-- Botão de Editar Resposta -->
+                            @if(auth()->id() == $answer->author->user_id && !$answer->isVerified())
+                                <form action="{{ route('answers.edit', $answer->answer_id) }}" method="GET" style="display:inline;">
+                                    @csrf
+                                    <button type="submit" class="btn btn-warning" id="edit-answer">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                    </button>
+                                </form>
+                            @endif
 
-                                    // Check if replies are already loaded
-                                    if (!answerElement.classList.contains('loaded')) {
-                                        fetch(`/answers/${answerId}/replies`)
-                                            .then(response => response.json())
-                                            .then(replies => {
-                                                if (replies.length > 0) {
-                                                    replies.forEach(reply => {
-                                                        // Check if the reply is already appended
-                                                        if (!answerElement.querySelector(`[data-reply-id="${reply.answer_id}"]`)) {
-                                                            const replyHtml = `
-                                            <div class="reply" data-reply-id="${reply.answer_id}" style="margin-bottom: 10px;">
-                                                <p>${reply.content || 'No content available'}</p>
-                                                <small>
-                                                    Posted by 
-                                                    ${reply.author ? `
-                                                        <a href="/userProfile/${reply.author.user_id}">
-                                                            ${reply.author.first_name || 'Unknown'} ${reply.author.last_name || ''}
-                                                        </a>` : 'Unknown Author'}
-                                                    on ${reply.created_date ? new Date(reply.created_date.replace(' ', 'T')).toLocaleDateString('en-US', {
-                                                                month: 'short', day: 'numeric', year: 'numeric'
-                                                            }) : 'Date not available'}
-                                                </small>
-                                            </div>`;
-                                                            answerElement.insertAdjacentHTML('beforeend', replyHtml);
+                            <!-- Botão de Deletar Resposta -->
+                            @if((auth()->id() == $answer->author->user_id && !$answer->isVerified()) || (auth()->user()->isModerator() || auth()->user()->isAdmin()))
+                                <form action="{{ route('answers.delete', $answer->answer_id) }}" method="POST" style="display:inline;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button id="delete_button_id" type="submit" class="btn btn-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                                
+                            @endif
+
+                            
+                        @endauth
+
+                        <button id="aaaa" class="btn btn-info toggle-replies" data-answer-id="{{ $answer->answer_id }}">
+                            <span class="toggle-icon"><i class="fa fa-chevron-down"></i></span>
+                            <span class="reply-count">{{ $answer->getReplyCount() }} replies</span>
+                        </button>
+
+
+                        <!-- Tem se esar aqui  se nao o htl que tem n da load corretamente -->
+                        <script>
+                            document.addEventListener('DOMContentLoaded', function () {
+                                // Toggle replies logic
+                                document.querySelectorAll('.toggle-replies').forEach(button => {
+                                    // Avoid duplicate listeners
+                                    if (button.dataset.initialized) return;
+                                    button.dataset.initialized = true;
+
+                                    button.addEventListener('click', function () {
+                                        const answerId = this.getAttribute('data-answer-id');
+                                        const answerElement = this.closest('div');
+                                        const icon = this.querySelector('.toggle-icon i');
+                                        const replyCount = this.querySelector('.reply-count');
+
+                                        // Check if replies are already loaded
+                                        if (!answerElement.classList.contains('loaded')) {
+                                            fetch(`/answers/${answerId}/replies`)
+                                                .then(response => response.json())
+                                                .then(replies => {
+                                                    if (replies.length > 0) {
+                                                        replies.forEach(reply => {
+                                                            // Check if the reply is already appended
+                                                            if (!answerElement.querySelector(`[data-reply-id="${reply.answer_id}"]`)) {
+                                                                const replyHtml = `
+                                                    <div class="reply" data-reply-id="${reply.answer_id}" style="margin-bottom: 10px;">
+                                                        <p>${reply.content || 'No content available'}</p>
+                                                        <small>
+                                                            Posted by 
+                                                            ${reply.author ? `
+                                                                <a href="/userProfile/${reply.author.user_id}">
+                                                                    ${reply.author.first_name || 'Unknown'} ${reply.author.last_name || ''}
+                                                                </a>` : 'Unknown Author'}
+                                                            on ${reply.created_date ? new Date(reply.created_date.replace(' ', 'T')).toLocaleDateString('en-US', {
+                                                                    month: 'short', day: 'numeric', year: 'numeric'
+                                                                }) : 'Date not available'}
+                                                        </small>
+                                                    </div>`;
+                                                                answerElement.insertAdjacentHTML('beforeend', replyHtml);
+                                                            }
+                                                        });
+                                                    } else {
+                                                        // Display message if no replies exist
+                                                        if (!answerElement.querySelector('.no-replies-message')) {
+                                                            answerElement.insertAdjacentHTML('beforeend', '<p class="no-replies-message">No replies yet.</p>');
                                                         }
-                                                    });
-                                                } else {
-                                                    // Display message if no replies exist
-                                                    if (!answerElement.querySelector('.no-replies-message')) {
-                                                        answerElement.insertAdjacentHTML('beforeend', '<p class="no-replies-message">No replies yet.</p>');
                                                     }
-                                                }
 
-                                                // Add reply form only if it doesn't already exist
-                                                if (!answerElement.querySelector('.reply-form')) {
-                                                    const replyFormHtml = `
-                                    @auth
-                                        <form class="reply-form" data-answer-id="${answerId}" method="POST" action="{{ route('answers.reply', $answer->answer_id) }}">
-                                            @csrf
-                                            <textarea name="content" rows="4" placeholder="Write your reply..." required></textarea>
-                                            <button type="submit">Submit Reply</button>
-                                        </form>
-                                        <p class="success-message" style="color: green; display: none;">Your reply has been posted!</p>
-                                    @else
-                                        <p>Please <a href="{{ route('login') }}">login</a> to add a reply.</p>
-                                    @endauth`;
-                                                    answerElement.insertAdjacentHTML('beforeend', replyFormHtml);
-                                                }
+                                                    // Add reply form only if it doesn't already exist
+                                                    if (!answerElement.querySelector('.reply-form')) {
+                                                        const replyFormHtml = `
+                                            @auth
+                                                <form class="reply-form" data-answer-id="${answerId}" method="POST" action="{{ route('answers.reply', $answer->answer_id) }}">
+                                                    @csrf
+                                                    <textarea name="content" rows="4" placeholder="Write your reply..." required></textarea>
+                                                    <button type="submit">Submit Reply</button>
+                                                </form>
+                                                <p class="success-message" style="color: green; display: none;">Your reply has been posted!</p>
+                                            @else
+                                                <p>Please <a href="{{ route('login') }}">login</a> to add a reply.</p>
+                                            @endauth`;
+                                                        answerElement.insertAdjacentHTML('beforeend', replyFormHtml);
+                                                    }
 
-                                                // Mark the answer as having loaded replies
-                                                answerElement.classList.add('loaded');
+                                                    // Mark the answer as having loaded replies
+                                                    answerElement.classList.add('loaded');
 
-                                                // Update the toggle icon and text
-                                                icon.classList.remove('fa-chevron-down');
-                                                icon.classList.add('fa-chevron-up');
-                                                replyCount.textContent = `${replies.length} replies`;
+                                                    // Update the toggle icon and text
+                                                    icon.classList.remove('fa-chevron-down');
+                                                    icon.classList.add('fa-chevron-up');
+                                                    replyCount.textContent = `${replies.length} replies`;
 
-                                                // Attach event listener for the reply form
-                                                const replyForm = answerElement.querySelector('.reply-form');
-                                                if (replyForm) {
-                                                    replyForm.addEventListener('submit', function (e) {
-                                                        e.preventDefault(); // Prevent the page from reloading
-                                                        handleReplyFormSubmit(replyForm, replyCount);
-                                                    });
-                                                }
-                                            })
-                                            .catch(error => {
-                                                console.error('Error fetching replies:', error);
-                                                alert('Failed to load replies. Please try again.');
-                                            });
-                                    } else {
-                                        // Toggle visibility of replies and the form if they are already loaded
-                                        toggleRepliesVisibility(answerElement, icon);
-                                    }
-                                });
-                            });
-
-                            // Function to toggle visibility of replies
-                            function toggleRepliesVisibility(answerElement, icon) {
-                                answerElement.querySelectorAll('.reply, .reply-form, .no-replies-message').forEach(el => {
-                                    const currentDisplay = window.getComputedStyle(el).display;
-                                    el.style.display = currentDisplay === 'none' ? '' : 'none';
-                                });
-
-                                // Toggle the icon direction
-                                if (icon.classList.contains('fa-chevron-down')) {
-                                    icon.classList.remove('fa-chevron-down');
-                                    icon.classList.add('fa-chevron-up');
-                                } else {
-                                    icon.classList.remove('fa-chevron-up');
-                                    icon.classList.add('fa-chevron-down');
-                                }
-                            }
-
-                            // Function to handle reply form submission
-                            function handleReplyFormSubmit(form, replyCountElement) {
-                                const answerId = form.getAttribute('data-answer-id');
-                                const formData = new FormData(form);
-
-                                fetch(form.action, {
-                                    method: 'POST',
-                                    body: formData,
-                                    headers: {
-                                        'X-Requested-With': 'XMLHttpRequest'
-                                    }
-                                })
-                                    .then(response => response.json())
-                                    .then(data => {
-                                        if (data.success) {
-                                            const replyHtml = `
-                            <div class="reply" data-reply-id="${data.reply.answer_id}" style="margin-bottom: 10px;">
-                                <p>${data.reply.content || 'No content available'}</p>
-                                <small>
-                                    Posted by 
-                                    ${data.reply.author ? `
-                                        <a href="/userProfile/${data.reply.author.user_id}">
-                                            ${data.reply.author.first_name || 'Unknown'} ${data.reply.author.last_name || ''}
-                                        </a>` : 'Unknown Author'}
-                                    on ${data.reply.created_date ? new Date(data.reply.created_date.replace(' ', 'T')).toLocaleDateString('en-US', {
-                                                month: 'short', day: 'numeric', year: 'numeric'
-                                            }) : 'Date not available'}
-                                </small>
-                            </div>`;
-                                            form.insertAdjacentHTML('beforebegin', replyHtml);
-                                            form.reset(); // Clear the form
-                                            form.nextElementSibling.style.display = 'block'; // Show success message
-
-                                            // Update the reply count in the button
-                                            const currentCount = parseInt(replyCountElement.textContent) || 0;
-                                            replyCountElement.textContent = `${currentCount + 1} replies`;
+                                                    // Attach event listener for the reply form
+                                                    const replyForm = answerElement.querySelector('.reply-form');
+                                                    if (replyForm) {
+                                                        replyForm.addEventListener('submit', function (e) {
+                                                            e.preventDefault(); // Prevent the page from reloading
+                                                            handleReplyFormSubmit(replyForm, replyCount);
+                                                        });
+                                                    }
+                                                })
+                                                .catch(error => {
+                                                    console.error('Error fetching replies:', error);
+                                                    alert('Failed to load replies. Please try again.');
+                                                });
                                         } else {
-                                            alert('Failed to post reply. Please try again.');
+                                            // Toggle visibility of replies and the form if they are already loaded
+                                            toggleRepliesVisibility(answerElement, icon);
+                                        }
+                                    });
+                                });
+
+                                // Function to toggle visibility of replies
+                                function toggleRepliesVisibility(answerElement, icon) {
+                                    answerElement.querySelectorAll('.reply, .reply-form, .no-replies-message').forEach(el => {
+                                        const currentDisplay = window.getComputedStyle(el).display;
+                                        el.style.display = currentDisplay === 'none' ? '' : 'none';
+                                    });
+
+                                    // Toggle the icon direction
+                                    if (icon.classList.contains('fa-chevron-down')) {
+                                        icon.classList.remove('fa-chevron-down');
+                                        icon.classList.add('fa-chevron-up');
+                                    } else {
+                                        icon.classList.remove('fa-chevron-up');
+                                        icon.classList.add('fa-chevron-down');
+                                    }
+                                }
+
+                                // Function to handle reply form submission
+                                function handleReplyFormSubmit(form, replyCountElement) {
+                                    const answerId = form.getAttribute('data-answer-id');
+                                    const formData = new FormData(form);
+
+                                    fetch(form.action, {
+                                        method: 'POST',
+                                        body: formData,
+                                        headers: {
+                                            'X-Requested-With': 'XMLHttpRequest'
                                         }
                                     })
-                                    .catch(error => {
-                                        console.error('Error submitting reply:', error);
-                                        alert('Failed to post reply. Please try again.');
-                                    });
-                            }
-                        });
-                    </script>
+                                        .then(response => response.json())
+                                        .then(data => {
+                                            if (data.success) {
+                                                const replyHtml = `
+                                    <div class="reply" data-reply-id="${data.reply.answer_id}" style="margin-bottom: 10px;">
+                                        <p>${data.reply.content || 'No content available'}</p>
+                                        <small>
+                                            Posted by 
+                                            ${data.reply.author ? `
+                                                <a href="/userProfile/${data.reply.author.user_id}">
+                                                    ${data.reply.author.first_name || 'Unknown'} ${data.reply.author.last_name || ''}
+                                                </a>` : 'Unknown Author'}
+                                            on ${data.reply.created_date ? new Date(data.reply.created_date.replace(' ', 'T')).toLocaleDateString('en-US', {
+                                                    month: 'short', day: 'numeric', year: 'numeric'
+                                                }) : 'Date not available'}
+                                        </small>
+                                    </div>`;
+                                                form.insertAdjacentHTML('beforebegin', replyHtml);
+                                                form.reset(); // Clear the form
+                                                form.nextElementSibling.style.display = 'block'; // Show success message
+
+                                                // Update the reply count in the button
+                                                const currentCount = parseInt(replyCountElement.textContent) || 0;
+                                                replyCountElement.textContent = `${currentCount + 1} replies`;
+                                            } else {
+                                                alert('Failed to post reply. Please try again.');
+                                            }
+                                        })
+                                        .catch(error => {
+                                            console.error('Error submitting reply:', error);
+                                            alert('Failed to post reply. Please try again.');
+                                        });
+                                }
+                            });
+                        </script>
+                    </div>
+
                 </div>
-                <br>
             @endforeach
         @endif
 
@@ -349,13 +357,17 @@
         @auth
             @if ($question->author_id === auth()->user()->user_id || auth()->user()->isModerator() || auth()->user()->isAdmin())
                 <form action="{{ route('questions.edit', $question->question_id) }}" method="GET" style="display: inline;">
-                    <button type="submit" class="btn btn-warning">Edit Question</button>
+                    <button type="submit" id="lower-b" class="btn btn-warning">
+                        Edit Question
+                    </button>
                 </form>
-                <button class="btn btn-danger" type="button" onclick="event.preventDefault(); openModal()">Delete
-                    Question</button>
+
+                <button class="btn btn-danger" id="lower-b" type="button" onclick="event.preventDefault(); openModal()">
+                    Delete Question
+                </button>
 
                 <!-- Hidden Form for Deletion -->
-                <form action="{{ route('questions.delete', $question->question_id) }}" method="POST" style="display: none;"
+                <form action="{{ route('questions.delete', $question->question_id) }}" method="POST" id="lower-a" style="display: none;"
                     id="deleteForm">
                     @csrf
                     @method('DELETE')
