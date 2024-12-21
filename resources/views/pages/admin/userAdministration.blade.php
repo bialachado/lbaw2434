@@ -10,15 +10,13 @@
     #userAdministrationDiv {
         display: flex;
         justify-content: space-between;
-        /* This will space the items to the left and right */
         align-items: center;
-        /* Vertically align the title and button */
         margin: 10px 10%;
     }
 </style>
 
 @if (auth()->user() && auth()->user()->isAdmin())
-
+    <!-- New user Modal button -->
     <div id="userAdministrationDiv">
         <h1>{{$title}}</h1>
         <!-- Button trigger modal -->
@@ -27,7 +25,7 @@
         </button>
     </div>
 
-    <!-- Modal -->
+    <!-- New user Modal -->
     <div class="modal fade" id="addUserModalCenter" tabindex="-1" role="dialog" aria-labelledby="addUserModalCenterTitle"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
@@ -96,9 +94,9 @@
                         <div class="form-group">
                             <label for="role">Role</label>
                             <select class="form-control" id="role" name="role" required>
-                                <option value="user">User</option>
                                 <option value="admin">Admin</option>
                                 <option value="moderator">Moderator</option>
+                                <option value="user">User</option>
                             </select>
                         </div>
                     </div>
@@ -115,7 +113,7 @@
 
 
     <div class="container">
-        @if ($users->isEmpty())
+        @if ($sortedUsers->isEmpty())
             <p>No users available.</p>
         @else
             <table class="table">
@@ -128,7 +126,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($users as $user)
+                    @foreach ($sortedUsers as $user)
                         <tr>
                             <td>
                                 <a href="{{ route('userProfile', $user->user_id) }}">
@@ -139,14 +137,72 @@
                                 @endif
                             </td>
                             <td>{{ $user->email }}</td>
-                            <td>{{ $user->role }}</td>
+                            <td> @if($user->role == "Deleted")
+                                {{ "N/A"}}
+                            @else
+                                <!-- Role Link to Trigger Modal -->
+                                <a href="#" class="role-link" data-toggle="modal" data-target="#editRoleModal{{ $user->user_id }}">
+                                    {{ $user->role }}
+                                </a>
+                            @endif
+                                <!-- Edit Role Modal -->
+                                <div class="modal fade" id="editRoleModal{{ $user->user_id }}" tabindex="-1" role="dialog"
+                                    aria-labelledby="editRoleModalCenterTitle" aria-hidden="true">
+                                    <div class="modal-dialog modal-dialog-centered" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="editRoleModalCenterTitle">Edit user role</h5>
+                                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+
+                                            <!-- Form for changing role -->
+                                            <form action="{{ route('user.changeRole', ['id' => $user->user_id]) }}" method="POST">
+                                                @csrf
+                                                <div class="modal-body">
+
+                                                    <!-- Role Selection -->
+                                                    <div class="form-group">
+                                                        <label for="role">Role</label>
+                                                        <select class="form-control" id="role" name="role" required>
+                                                            <option value="admin" {{ $user->role == 'Admin' ? 'selected' : '' }}
+                                                                @if($user->isBlocked()) disabled @endif>Admin
+                                                            </option>
+                                                            <option value="moderator" {{ $user->role == 'Moderator' ? 'selected' : '' }}>Moderator</option>
+                                                            <option value="user" {{ $user->role == 'User' ? 'selected' : '' }}>User
+                                                            </option>
+                                                        </select>
+                                                    </div>
+
+                                                    <!-- Verification -->
+                                                    <div class="form-group mt-4">
+                                                        <label for="verification">Verification Status</label>
+                                                        <select class="form-control" id="verification" name="verification" required>
+                                                            <option value="verified" {{ $user->isVerified() ? 'selected' : '' }}>
+                                                                Verified</option>
+                                                            <option value="unverified" {{ !$user->isVerified() ? 'selected' : '' }}>
+                                                                Unverified</option>
+                                                        </select>
+                                                    </div>
+
+                                                    <!-- Submit Button -->
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-secondary"
+                                                            data-dismiss="modal">Close</button>
+                                                        <button type="submit" class="btn btn-primary">Change role</button>
+                                                    </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </td>
                             <td>
                                 @if($user->role == "Deleted")
 
                                     {{ "Nothing to be Done"}}
                                 @else
-
-
                                         <!-- Edit Profile Button to Trigger Modal -->
                                         <button type="button" class="btn btn-primary" data-toggle="modal"
                                             data-target="#editProfileModal{{ $user->user_id }}">

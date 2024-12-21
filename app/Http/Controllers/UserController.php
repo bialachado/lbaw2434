@@ -24,10 +24,9 @@ class UserController extends Controller
     {
         $title = "Users";
 
-        // Fetch all users
         $users = User::all();
 
-        // Determine roles
+        // Determine roles DYNAMICALLY
         foreach ($users as $user) {
             if ($user->isAdmin() === true) {
                 $user->role = 'Admin';
@@ -51,7 +50,23 @@ class UserController extends Controller
             }
         }
 
-        return view('pages.admin.userAdministration', compact('users', 'title'));
+        // order users (admins > moderators > users > deleted)
+
+        $admins = $users->where('role', 'Admin');
+        $moderators = $users->where('role', 'Moderator');
+        $blockedModerators = $users->where('role', 'Blocked Moderator');
+        $blockedUsers = $users->where('role', 'Blocked User');
+        $normalUsers = $users->where('role', 'User');
+        $deletedUsers = $users->where('role', 'Deleted');
+
+        $sortedUsers = $admins->merge($moderators)
+            ->merge($blockedModerators)
+            ->merge($normalUsers)
+            ->merge($blockedUsers)
+            ->merge($deletedUsers);
+
+        // Pass the sorted users to the view
+        return view('pages.admin.userAdministration', compact('sortedUsers', 'title'));
     }
 
     public function destroy($id)
@@ -67,7 +82,6 @@ class UserController extends Controller
         $user->description = "[THIS USER HAS BEEN DELETED]";
         $user->password = hash("md5", $user->password);
         //---TODO PROF PICTURE
-
 
         // Save changes
         $user->save();
@@ -295,9 +309,7 @@ class UserController extends Controller
     {
         $user = User::findOrFail($id);
 
-        BlockedUser::create([
-            'blockeduser_id' => $user->user_id,
-        ]);
+        BlockedUser::create(['blockeduser_id' => $user->user_id,]);
 
         $user->save();
 
@@ -305,6 +317,121 @@ class UserController extends Controller
     }
 
     public function unblock($id)
+    {
+        $user = User::findOrFail($id);
+
+        BlockedUser::where('blockeduser_id', $user->user_id)->delete();
+
+        $user->save();
+
+        return redirect()->back()->with('success', 'User has been unblocked successfully.');
+    }
+
+
+    public function changeRole(Request $request, $id)
+    {
+
+        $user = User::findOrFail($id);
+        $newRole = $request->input('role'); //WARNING: comes in lower case
+        $newVerificationStatus = $request->input("verification");
+
+        //dd($request->all());
+
+        // get the current role dynamically
+        if ($user->isAdmin()) {
+            $currentRole = 'Admin';
+        } elseif ($user->isModerator()) {
+            $currentRole = 'Moderator';
+        } else {
+            $currentRole = 'User';
+        }
+
+        // remove user from the current role, if necessary
+        if ($currentRole === 'Admin' && $newRole !== 'admin') {
+
+            AdminUser::where('admin_id', $user->user_id)->delete();
+
+            if ($newRole === 'moderator') {
+                ModeratorUser::create(['moderator_id' => $user->user_id]);
+            }
+            //else new role is a user
+        }
+
+        if ($currentRole === 'Moderator' && $newRole !== 'moderator') {
+
+            ModeratorUser::where('moderator_id', $user->user_id)->delete();
+
+            if ($newRole === 'admin') {
+                AdminUser::create(['admin_id' => $user->user_id]);
+            }
+            //else new role is a user
+
+        }
+
+
+        if ($currentRole === 'User' && $newRole !== 'user') {
+
+            if ($newRole === 'admin') {
+                AdminUser::create(['admin_id' => $user->user_id]);
+            } elseif ($newRole === 'moderator') {
+                ModeratorUser::create(['moderator_id' => $user->user_id]);
+            }
+
+        }
+
+
+        // Handle verification status update
+
+        if ($user->isVerified()) {
+            $currentVerificationStatus = 'verified';
+        } else {
+            $currentVerificationStatus = 'unverified';
+        }
+
+
+        if ($newVerificationStatus !== $currentVerificationStatus) {
+
+            if ($newVerificationStatus === 'unverified') {
+                VerifiedUser::where('user_id', $user->user_id)->delete();
+            }
+
+            if ($newVerificationStatus === 'verified') {
+                VerifiedUser::create([
+                    'user_id' => $user->user_id,
+                    'degree' => 'N/A', // Default value
+                    'school' => 'N/A', // Default value
+                    'id_picture' => 'N/A', // Default picture name
+                    'status' => true, // Default status
+                ]);
+
+            }
+
+        }
+
+
+        $user->save();
+
+
+        return redirect()->back()->with('success', 'User role and/or verification status updated successfully.');
+
+    }
+
+
+
+    public function add_adminRole($id)
+    {
+        $user = User::findOrFail($id);
+
+        BlockedUser::where('blockeduser_id', $user->user_id)->delete();
+
+        $user->save();
+
+        return redirect()->back()->with('success', 'User has been unblocked successfully.');
+    }
+
+
+
+    public function add_moderatorRole($id)
     {
         $user = User::findOrFail($id);
 
