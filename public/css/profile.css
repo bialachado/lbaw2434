@@ -228,8 +228,14 @@ body {
 {
     float: right; 
     margin-left: 10px; 
-    margin-top: -20px; 
+    margin-top: -20px;
+    background-color: #8C0000;
     
+}
+
+#delete_button_id:hover
+{
+   background-color: red;
 }
 
 .answer-item {

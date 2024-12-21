@@ -48,3 +48,5 @@ class SearchController extends Controller
         return view('search.results', compact('questions', 'users', 'search', 'filter'));
     }
 }
+
+
