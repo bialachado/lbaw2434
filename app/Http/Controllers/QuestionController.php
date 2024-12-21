@@ -338,14 +338,13 @@ public function unfollow($id)
         ]);
 
         // Criar notificação para o autor da pergunta, se o autor não for o próprio usuário
-    if ($question->author_id == $user->user_id) {
+    if ($question->author_id != $user->user_id) {
         $notification = Notification::create([
             'user_id' => $question->author_id, // Autor da pergunta
             'is_read' => false,
             'created_at' => now(),
             'responder_id' => $user->user_id, // Usuário que votou
             'question_id' => $question->question_id,
-            'message' => $user->name . ' votou na sua pergunta.', // Mensagem personalizada
         ]);
     }
     }  
