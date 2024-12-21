@@ -5,11 +5,9 @@ document.addEventListener('DOMContentLoaded', function () {
     // Add event listeners to each delete button
     deleteButtons.forEach(button => {
         button.addEventListener('click', function (e) {
-            e.preventDefault();
+            e.preventDefault(); // Prevent default form submission
 
             const answerId = button.getAttribute('data-answer-id');  // Get the answer ID
-
-            // Make sure the URL is correct for the delete request
             const deleteUrl = '/answers/' + answerId;  // Correct URL for deleting the answer
 
             // Create a new DELETE request using Fetch API
@@ -29,7 +27,14 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (data.success) {
                     const answerElement = button.closest('.answer-item');
                     if (answerElement) {
-                        answerElement.remove();  // Remove the parent element of the button if found
+                        // Apply fade-out effect
+                        answerElement.style.transition = 'opacity 0.5s ease-out'; // Set the transition for opacity
+                        answerElement.style.opacity = '0'; // Set opacity to 0
+
+                        // Remove the element after the fade-out completes
+                        setTimeout(() => {
+                            answerElement.remove(); 
+                        }, 500); // 500ms matches the transition duration
                     } else {
                         console.error('Answer container not found');
                     }
@@ -42,5 +47,3 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 });
-
-

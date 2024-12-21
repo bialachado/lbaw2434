@@ -12,6 +12,7 @@
     <script src="{{ asset('js/confirm.js') }}"></script>
     <script src="{{ asset('js/followQuestion.js') }}"></script>
     <script src="{{ asset('js/voteQuestion.js') }}"></script>
+    <script src="{{ asset('js/delete-answer-question.js') }}"></script>
 
     <link rel="stylesheet" href="{{ asset('css/confirm.css') }}">
     <link href="{{ url('css/question.css') }}" rel="stylesheet">
@@ -151,17 +152,18 @@
                                         <i class="fa-solid fa-pen-to-square"></i>
                                     </button>
                                 </form>
+
                             @endif
 
                             <!-- Botão de Deletar Resposta -->
                             @if((auth()->id() == $answer->author->user_id && !$answer->isVerified()) || (auth()->user()->isModerator() || auth()->user()->isAdmin()))
-                                <form action="{{ route('answers.delete', $answer->answer_id) }}" method="POST" style="display:inline;">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button id="delete_button_id" type="submit" class="btn btn-danger">
-                                        <i class="fas fa-trash"></i>
-                                    </button>
-                                </form>
+                            <form action="{{ route('answers.delete', $answer->answer_id) }}" method="POST" style="display:inline;" class="delete-answer-form">
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="btn btn-danger delete-answer-btn" data-answer-id="{{ $answer->answer_id }}">
+                <i class="fas fa-trash"></i>
+            </button>
+        </form>
                                 
                             @endif
 
