@@ -30,6 +30,17 @@ class SearchController extends Controller
             $users = User::search($search)->get();
         }
 
+        // Filtro para perguntas com verified answers
+        if ($filter === 'verified_answers') {
+            $questions = Question::whereHas('answers', function ($query) {
+                $query->where('verified', true);
+            })
+            ->whereRaw('LOWER(title) LIKE ?', ['%' . strtolower($search) . '%']) //case-insensitive
+            ->get();
+        }
+        
+
+
         return view('search.results', compact('questions', 'users', 'search', 'filter'));
     }
 }

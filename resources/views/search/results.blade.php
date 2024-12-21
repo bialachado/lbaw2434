@@ -9,11 +9,19 @@
         <a href="{{ route('search') }}?search={{ $search }}&filter=all" class="btn {{ $filter == 'all' ? 'active' : '' }}">All</a>
         <a href="{{ route('search') }}?search={{ $search }}&filter=questions" class="btn {{ $filter == 'questions' ? 'active' : '' }}">Questions</a>
         <a href="{{ route('search') }}?search={{ $search }}&filter=users" class="btn {{ $filter == 'users' ? 'active' : '' }}">Users</a>
+        <a href="{{ route('search') }}?search={{ $search }}&filter=verified_answers" class="btn {{ $filter == 'verified_answers' ? 'active' : '' }}">Questions with Verified Answers</a>
     </div>
 
+   
     <!-- Display Questions -->
-    @if($filter == 'all' || $filter == 'questions')
-        <h3>Questions</h3>
+    @if($filter == 'all' || $filter == 'questions' || $filter == 'verified_answers')
+        <h3>
+            @if($filter == 'verified_answers')
+                Questions with Verified Answers
+            @else
+                Questions
+            @endif
+        </h3>
         @if ($questions->isEmpty())
             <p>No questions found.</p>
         @else 
