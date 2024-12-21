@@ -35,7 +35,7 @@ class SearchController extends Controller
             $questions = Question::whereHas('answers', function ($query) {
                 $query->where('verified', true);
             })
-            ->whereRaw('LOWER(title) LIKE ?', ['%' . strtolower($search) . '%']) //case-insensitive
+            ->whereRaw('LOWER(title) LIKE ?', ['%' . strtolower($search) . '%'])    
             ->get();
         }
         
@@ -44,3 +44,5 @@ class SearchController extends Controller
         return view('search.results', compact('questions', 'users', 'search', 'filter'));
     }
 }
+
+
