@@ -16,7 +16,7 @@
 </style>
 
 @if (auth()->user() && auth()->user()->isAdmin())
-     <!-- New user Modal button -->
+    <!-- New user Modal button -->
     <div id="userAdministrationDiv">
         <h1>{{$title}}</h1>
         <!-- Button trigger modal -->
@@ -137,14 +137,14 @@
                                 @endif
                             </td>
                             <td>{{ $user->email }}</td>
-                            <td>
-                                {{ $user->role }}
-                                <!-- Edit Role Button to Trigger Modal -->
-                                <button type="button" class="btn btn-primary" data-toggle="modal"
-                                    data-target="#editRoleModal{{ $user->user_id }}">
-                                    E
-                                </button>
-
+                            <td> @if($user->role == "Deleted")
+                                {{ "N/A"}}
+                            @else
+                                <!-- Role Link to Trigger Modal -->
+                                <a href="#" class="role-link" data-toggle="modal" data-target="#editRoleModal{{ $user->user_id }}">
+                                    {{ $user->role }}
+                                </a>
+                            @endif
                                 <!-- Edit Role Modal -->
                                 <div class="modal fade" id="editRoleModal{{ $user->user_id }}" tabindex="-1" role="dialog"
                                     aria-labelledby="editRoleModalCenterTitle" aria-hidden="true">
@@ -158,7 +158,7 @@
                                             </div>
 
                                             <!-- Form for changing role -->
-                                            <form action="{{ route('users.create') }}" method="POST">
+                                            <form action="{{ route('user.changeRole', ['id' => $user->user_id]) }}" method="POST">
                                                 @csrf
                                                 <div class="modal-body">
 
@@ -166,32 +166,42 @@
                                                     <div class="form-group">
                                                         <label for="role">Role</label>
                                                         <select class="form-control" id="role" name="role" required>
-                                                            <option value="admin">Admin</option>
-                                                            <option value="moderator">Moderator</option>
-                                                            <option value="verified-user">Verified User</option>
-                                                            <option value="user">User</option>
+                                                            <option value="admin" {{ $user->role == 'Admin' ? 'selected' : '' }}>Admin
+                                                            </option>
+                                                            <option value="moderator" {{ $user->role == 'Moderator' ? 'selected' : '' }}>Moderator</option>
+                                                            <option value="user" {{ $user->role == 'User' ? 'selected' : '' }}>User
+                                                            </option>
                                                         </select>
                                                     </div>
-                                                </div>
 
-                                                <!-- Submit Button -->
-                                                <div class="modal-footer">
-                                                    <button type="button" class="btn btn-secondary"
-                                                        data-dismiss="modal">Close</button>
-                                                    <button type="submit" class="btn btn-primary">Change role</button>
-                                                </div>
+                                                    <!-- Verification -->
+                                                    <div class="form-group mt-4">
+                                                        <label for="verification">Verification Status</label>
+                                                        <select class="form-control" id="verification" name="verification" required>
+                                                            <option value="verified" {{ $user->isVerified() ? 'selected' : '' }}>
+                                                                Verified</option>
+                                                            <option value="unverified" {{ !$user->isVerified() ? 'selected' : '' }}>
+                                                                Unverified</option>
+                                                        </select>
+                                                    </div>
+
+                                                    <!-- Submit Button -->
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-secondary"
+                                                            data-dismiss="modal">Close</button>
+                                                        <button type="submit" class="btn btn-primary">Change role</button>
+                                                    </div>
                                             </form>
                                         </div>
                                     </div>
                                 </div>
+
                             </td>
                             <td>
                                 @if($user->role == "Deleted")
 
                                     {{ "Nothing to be Done"}}
                                 @else
-
-
                                         <!-- Edit Profile Button to Trigger Modal -->
                                         <button type="button" class="btn btn-primary" data-toggle="modal"
                                             data-target="#editProfileModal{{ $user->user_id }}">

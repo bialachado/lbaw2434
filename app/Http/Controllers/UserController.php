@@ -295,9 +295,7 @@ class UserController extends Controller
     {
         $user = User::findOrFail($id);
 
-        BlockedUser::create([
-            'blockeduser_id' => $user->user_id,
-        ]);
+        BlockedUser::create(['blockeduser_id' => $user->user_id,]);
 
         $user->save();
 
@@ -305,6 +303,97 @@ class UserController extends Controller
     }
 
     public function unblock($id)
+    {
+        $user = User::findOrFail($id);
+
+        BlockedUser::where('blockeduser_id', $user->user_id)->delete();
+
+        $user->save();
+
+        return redirect()->back()->with('success', 'User has been unblocked successfully.');
+    }
+
+
+    public function changeRole(Request $request, $id)
+    {
+
+        $user = User::findOrFail($id);
+        $newRole = $request->input('role'); //WARNING: comes in lower case
+
+        //dd($request->all());
+
+        // get the current role dynamically
+        if ($user->isAdmin()) {
+            $currentRole = 'Admin';
+        } elseif ($user->isModerator()) {
+            $currentRole = 'Moderator';
+        } else {
+            $currentRole = 'User';
+        }
+
+        // remove user from the current role, if necessary
+        if ($currentRole === 'Admin' && $newRole !== 'admin') {
+
+            AdminUser::where('admin_id', $user->user_id)->delete();
+
+            if ($newRole === 'moderator') {
+                ModeratorUser::create(['moderator_id' => $user->user_id]);
+            }
+            //else new role is a user
+        }
+
+        if ($currentRole === 'Moderator' && $newRole !== 'moderator') {
+
+            ModeratorUser::where('moderator_id', $user->user_id)->delete();
+
+            if ($newRole === 'admin') {
+                AdminUser::create(['admin_id' => $user->user_id]);
+            }
+            //else new role is a user
+
+        }
+
+        if ($currentRole === 'User' && $newRole !== 'user') {
+
+            if ($newRole === 'admin') {
+                AdminUser::create(['admin_id' => $user->user_id]);
+            } elseif ($newRole === 'moderator') {
+                ModeratorUser::create(['moderator_id' => $user->user_id]);
+            }
+
+        }
+
+
+        // Handle verification status update
+        //if ($request->has('verification')) {
+        //    $user->is_verified = $request->input('verification') === 'verified';
+        //}
+
+        //$user->is_verified = $request->input('verification') === 'verified';
+
+        $user->save();
+
+
+        return redirect()->back()->with('success', 'User role and/or verification status updated successfully.');
+
+    }
+
+
+
+    public function add_adminRole($id)
+    {
+        $user = User::findOrFail($id);
+
+        BlockedUser::where('blockeduser_id', $user->user_id)->delete();
+
+        $user->save();
+
+        return redirect()->back()->with('success', 'User has been unblocked successfully.');
+    }
+
+
+
+    public function add_moderatorRole($id)
     {
         $user = User::findOrFail($id);
 
