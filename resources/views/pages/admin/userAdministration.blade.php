@@ -94,9 +94,9 @@
                         <div class="form-group">
                             <label for="role">Role</label>
                             <select class="form-control" id="role" name="role" required>
-                                <option value="user">User</option>
                                 <option value="admin">Admin</option>
                                 <option value="moderator">Moderator</option>
+                                <option value="user">User</option>
                             </select>
                         </div>
                     </div>
@@ -113,7 +113,7 @@
 
 
     <div class="container">
-        @if ($users->isEmpty())
+        @if ($sortedUsers->isEmpty())
             <p>No users available.</p>
         @else
             <table class="table">
@@ -126,7 +126,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($users as $user)
+                    @foreach ($sortedUsers as $user)
                         <tr>
                             <td>
                                 <a href="{{ route('userProfile', $user->user_id) }}">
@@ -166,7 +166,8 @@
                                                     <div class="form-group">
                                                         <label for="role">Role</label>
                                                         <select class="form-control" id="role" name="role" required>
-                                                            <option value="admin" {{ $user->role == 'Admin' ? 'selected' : '' }}>Admin
+                                                            <option value="admin" {{ $user->role == 'Admin' ? 'selected' : '' }}
+                                                                @if($user->isBlocked()) disabled @endif>Admin
                                                             </option>
                                                             <option value="moderator" {{ $user->role == 'Moderator' ? 'selected' : '' }}>Moderator</option>
                                                             <option value="user" {{ $user->role == 'User' ? 'selected' : '' }}>User

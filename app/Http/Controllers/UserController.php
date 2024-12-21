@@ -50,7 +50,23 @@ class UserController extends Controller
             }
         }
 
-        return view('pages.admin.userAdministration', compact('users', 'title'));
+        // order users (admins > moderators > users > deleted)
+
+        $admins = $users->where('role', 'Admin');
+        $moderators = $users->where('role', 'Moderator');
+        $blockedModerators = $users->where('role', 'Blocked Moderator');
+        $blockedUsers = $users->where('role', 'Blocked User');
+        $normalUsers = $users->where('role', 'User');
+        $deletedUsers = $users->where('role', 'Deleted');
+
+        $sortedUsers = $admins->merge($moderators)
+            ->merge($blockedModerators)
+            ->merge($normalUsers)
+            ->merge($blockedUsers)
+            ->merge($deletedUsers);
+
+        // Pass the sorted users to the view
+        return view('pages.admin.userAdministration', compact('sortedUsers', 'title'));
     }
 
     public function destroy($id)
