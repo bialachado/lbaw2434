@@ -24,10 +24,9 @@ class UserController extends Controller
     {
         $title = "Users";
 
-        // Fetch all users
         $users = User::all();
 
-        // Determine roles
+        // Determine roles DYNAMICALLY
         foreach ($users as $user) {
             if ($user->isAdmin() === true) {
                 $user->role = 'Admin';
@@ -67,7 +66,6 @@ class UserController extends Controller
         $user->description = "[THIS USER HAS BEEN DELETED]";
         $user->password = hash("md5", $user->password);
         //---TODO PROF PICTURE
-
 
         // Save changes
         $user->save();
@@ -319,6 +317,7 @@ class UserController extends Controller
 
         $user = User::findOrFail($id);
         $newRole = $request->input('role'); //WARNING: comes in lower case
+        $newVerificationStatus = $request->input("verification");
 
         //dd($request->all());
 
@@ -353,6 +352,7 @@ class UserController extends Controller
 
         }
 
+
         if ($currentRole === 'User' && $newRole !== 'user') {
 
             if ($newRole === 'admin') {
@@ -365,11 +365,33 @@ class UserController extends Controller
 
 
         // Handle verification status update
-        //if ($request->has('verification')) {
-        //    $user->is_verified = $request->input('verification') === 'verified';
-        //}
 
-        //$user->is_verified = $request->input('verification') === 'verified';
+        if ($user->isVerified()) {
+            $currentVerificationStatus = 'verified';
+        } else {
+            $currentVerificationStatus = 'unverified';
+        }
+
+
+        if ($newVerificationStatus !== $currentVerificationStatus) {
+
+            if ($newVerificationStatus === 'unverified') {
+                VerifiedUser::where('user_id', $user->user_id)->delete();
+            }
+
+            if ($newVerificationStatus === 'verified') {
+                VerifiedUser::create([
+                    'user_id' => $user->user_id,
+                    'degree' => 'N/A', // Default value
+                    'school' => 'N/A', // Default value
+                    'id_picture' => 'N/A', // Default picture name
+                    'status' => true, // Default status
+                ]);
+
+            }
+
+        }
+
 
         $user->save();
 

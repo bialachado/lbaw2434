@@ -110,7 +110,7 @@ Route::middleware('auth')->group(function () {
 });
 
 //-- Admin Routes --//
-Route::get('/userAdministration', [UserController::class, 'index'])->name('user_administration');
+Route::get('/userAdministration', [UserController::class, 'index'])->name('user_administration');//also creates dynamic roles
 Route::post('/users/create', [UserController::class, 'create'])->name('users.create');
 Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
 Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');
