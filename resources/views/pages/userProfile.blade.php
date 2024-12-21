@@ -31,7 +31,7 @@
             </div>
             <div id="info-user">
                 <p>
-                    <strong>Nome:</strong> {{ $user->first_name ?? 'N/A' }} {{ $user->last_name ?? 'N/A' }}
+                    <strong>Name:</strong> {{ $user->first_name ?? 'N/A' }} {{ $user->last_name ?? 'N/A' }}
                     @if($user->isVerified())  <!-- Check if the user is verified -->
                         <i class="fas fa-check-circle" style="color: 8C0000;"></i>
                     @endif
@@ -50,7 +50,7 @@
                     <p><strong>Degree:</strong> {{ $verifiedUser->degree ?? 'N/A' }}</p>
                     <p><strong>School:</strong> {{ $verifiedUser->school ?? 'N/A' }}</p>
                 @endif
-                <p><strong>Descrição:</strong> {{ $user->description ?? 'Olá! Ainda não tenho descrição.' }}</p>
+                <p><strong>Description:</strong> {{ $user->description ?? 'Hi! No description yet.' }}</p>
             </div>  
         </div>
 
@@ -253,7 +253,7 @@
                         <div class="modal-dialog modal-dialog-centered" role="document">
                             <div class="modal-content">
                                 <div class="modal-header">
-                                    <h5 class="modal-title" id="changePasswordModalCenterTitle">Alterar Senha</h5>
+                                    <h5 class="modal-title" id="changePasswordModalCenterTitle">Change Password</h5>
                                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                         <span aria-hidden="true">&times;</span>
                                     </button>
@@ -291,18 +291,18 @@
                                         @method('PUT')
 
                                         <div class="form-group">
-                                            <label for="current_password">Senha Atual:</label>
+                                            <label for="current_password">Current Password:</label>
                                             <input type="password" name="current_password" id="current_password" class="form-control"
                                                 required>
                                         </div>
 
                                         <div class="form-group">
-                                            <label for="new_password">Nova Senha:</label>
+                                            <label for="new_password">New Password:</label>
                                             <input type="password" name="new_password" id="new_password" class="form-control" required>
                                         </div>
 
                                         <div class="form-group">
-                                            <label for="new_password_confirmation">Confirme a Nova Senha:</label>
+                                            <label for="new_password_confirmation">Confirm New Password:</label>
                                             <input type="password" name="new_password_confirmation" id="new_password_confirmation"
                                                 class="form-control" required>
                                         </div>
