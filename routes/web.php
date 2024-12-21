@@ -110,7 +110,7 @@ Route::middleware('auth')->group(function () {
 });
 
 //-- Admin Routes --//
-Route::get('/userAdministration', [UserController::class, 'index'])->name('user_administration');
+Route::get('/userAdministration', [UserController::class, 'index'])->name('user_administration');//also creates dynamic roles
 Route::post('/users/create', [UserController::class, 'create'])->name('users.create');
 Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
 Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');
@@ -153,7 +153,7 @@ Route::middleware('auth')->group(function () {
 Route::middleware('auth')->group(function () {
     // Votos em Answers
     Route::post('/answers/{id}/vote', [VoteController::class, 'voteOnAnswer'])->name('answers.vote');
-    
+
     // Votos em Questions
     Route::post('/questions/{id}/vote', [QuestionController::class, 'vote'])->name('questions.vote');
 });
@@ -188,11 +188,10 @@ Route::delete('/answers/{answer_id}', [AnswerController::class, 'deleteAnswer'])
 Route::delete('/answers/{answer_id}/delete', [AnswerController::class, 'deleteAnswer'])->name('answers.delete');
 
 
-
-
-
-
 Route::put('/user/{id}/block', [UserController::class, 'block'])->name('user.block');
 Route::delete('/users/{id}/unblock', [UserController::class, 'unblock'])->name('user.unblock');
+
+
+Route::post('/users/{id}/changeRole', [UserController::class, 'changeRole'])->name('user.changeRole');
 
 
