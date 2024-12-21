@@ -24,12 +24,17 @@
     <h1>{{ $question->title }}</h1>
     <p>{{ $question->content }}</p>
     <small>
-        Asked by
+        @if ($question->edited_date)
+            Edited by
+        @else
+            Asked by
+        @endif
         <a href="{{ route('userProfile', $question->author->user_id) }}">
             {{ $question->author->first_name }} {{ $question->author->last_name }}
         </a>
-        {{ $question->created_date ? \Carbon\Carbon::parse($question->created_date)->format('M d, Y') : 'Date not available' }}
+        {{ $question->edited_date ? \Carbon\Carbon::parse($question->edited_date)->format('M d, Y') : \Carbon\Carbon::parse($question->created_date)->format('M d, Y') }}
     </small>
+
 
     <!-- Exibir Tags -->
     @if ($question->tags->isNotEmpty())
