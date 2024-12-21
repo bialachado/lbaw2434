@@ -194,3 +194,5 @@ Route::delete('/answers/{answer_id}/delete', [AnswerController::class, 'deleteAn
 
 Route::put('/user/{id}/block', [UserController::class, 'block'])->name('user.block');
 Route::delete('/users/{id}/unblock', [UserController::class, 'unblock'])->name('user.unblock');
+
+
