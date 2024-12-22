@@ -3,19 +3,23 @@
 @section('content')
 
 <head>
-<link rel="stylesheet" href="{{ asset('css/manage-tags.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/manage-tags.css') }}">
 </head>
 
 @if(auth()->user() && (auth()->user()->isAdmin() || auth()->user()->isModerator()))
     <div class="container">
-        <h2>Manage Tags</h2>
+        <div id="manage-tags">
+            <h1>Manage Tags</h1>
 
-        <a href="{{ route('admin.tags.create') }}" class="btn btn-bordeaux mb-3">Create New Tag</a>
+            <form action="{{ route('admin.tags.create') }}" method="GET" style="display:inline;" id="new-tag">
+                <button type="submit" class="btn btn-bordeaux mb-3" >Create New Tag</button>
+            </form>
+        </div>
 
         @if ($tags->isEmpty())
             <p>No tags available.</p>
         @else
-            <table class="table table-striped">
+            <table class="table">
                 <thead>
                     <tr>
                         <th>ID</th>
@@ -31,12 +35,14 @@
                             <td>{{ $tag->acronym }}</td>
                             <td>{{ $tag->full_name }}</td>
                             <td>
-                                <a href="{{ route('admin.tags.edit', $tag->tag_id) }}" class="btn btn-sm btn-primary">Edit</a>
+                                <form action="{{ route('admin.tags.edit', $tag->tag_id) }}" method="GET" style="display:inline;">
+                                    <button type="submit" class="btn btn-sm btn-primary" id="edit">Edit</button>
+                                </form>
                                 <form method="POST" action="{{ route('admin.tags.destroy', $tag->tag_id) }}"
                                     style="display:inline;">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-danger">
+                                    <button type="submit" class="btn btn-sm btn-danger" id="delete">
                                         Delete
                                     </button>
                                 </form>

@@ -3,6 +3,8 @@
 <head>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ url('css/admin-page.css') }}" rel="stylesheet">
+
 </head>
 @section('content')
 
@@ -20,7 +22,7 @@
     <div id="userAdministrationDiv">
         <h1>{{$title}}</h1>
         <!-- Button trigger modal -->
-        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addUserModalCenter">
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addUserModalCenter" id="newUserButton">
             New
         </button>
     </div>
@@ -125,8 +127,8 @@
                 </thead>
                 <tbody>
                     @foreach ($sortedUsers as $user)
-                        <tr>
-                            <td>
+                        <tr id="userRow">
+                            <td >
                                 <a href="{{ route('userProfile', $user->user_id) }}">
                                     {{ $user->name }}
                                 </a>
@@ -193,11 +195,10 @@
                                     @if($user->role != "Admin")
                                         @if($user->role == "Blocked User" || $user->role == "Blocked Moderator")
                                             <!-- Unblock Form -->
-                                            <form method="POST" action="{{ route('user.unblock', ['id' => $user->user_id]) }}"
-                                                style="display:inline;">
+                                            <form method="POST" action="{{ route('user.unblock', ['id' => $user->user_id]) }}" style="display:inline;" >
                                                 @csrf
                                                 @method('DELETE') <!-- Correct HTTP method -->
-                                                <button type="submit" class="btn btn-success">Unblock</button>
+                                                <button type="submit" class="btn btn-success" id="unblockButton">Unblock</button>
                                             </form>
                                         @else
                                             <!-- Block Form -->
@@ -205,14 +206,13 @@
                                                 style="display:inline;">
                                                 @csrf
                                                 @method('PUT') <!-- Correct HTTP method -->
-                                                <button type="submit" class="btn btn-danger">Block</button>
+                                                <button type="submit" class="btn btn-danger" id="blockButton">Block</button>
                                             </form>
                                         @endif
                                     @endif
 
                                     <!-- Edit Profile Button -->
-                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal"
-                                        data-bs-target="#editProfileModal{{ $user->user_id }}">
+                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editProfileModal{{ $user->user_id }}" id="editProfileButton">
                                         Edit Profile
                                     </button>
 
@@ -220,7 +220,7 @@
                                     <form action="{{ route('users.destroy', $user->user_id) }}" method="POST" style="display:inline;">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-danger">
+                                        <button type="submit" class="btn btn-danger" id="deleteButton">
                                             <i class="fas fa-trash"></i> Delete
                                         </button>
                                     </form>
