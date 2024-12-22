@@ -69,41 +69,55 @@ class VoteController extends Controller
      * Criar um voto numa resposta.
      */
     public function createVoteAnswer(Request $request, $answerId)
-    {
-        $user = auth()->user();
+{
+    // You can replace this with the logged-in user or a test user for now
+    $user = \App\Models\User::find(11);
 
-        // Validação do tipo de voto
-        $request->validate([
-            'vote_type' => 'required|boolean', // true = upvote, false = downvote
-        ]);
+    // Validação do tipo de voto
+    $request->validate([
+        'vote_type' => 'required|boolean', // true = upvote, false = downvote
+    ]);
 
-        // Encontrar a resposta
-        $answer = Answer::findOrFail($answerId);
+    // Encontrar a resposta
+    $answer = Answer::findOrFail($answerId);
 
-        // Verificar se o usuário já votou nesta resposta
-        $existingVote = Vote::where('user_id', $user->user_id)
-                            ->whereHas('answers', function ($query) use ($answerId) {
-                                $query->where('answer_id', $answerId);
-                            })->first();
+    // Verificar se já votou nesta resposta
+    $existingVote = Vote::where('user_id', $user->user_id)
+                        ->whereHas('answers', function ($query) use ($answerId) {
+                            $query->where('vote_on_answer.answer_id', $answerId);
+                        })->exists();
 
-        if ($existingVote) {
-            return response()->json(['message' => 'You have already voted on this answer.'], 400);
-        }
-
-        // Criar o voto
-        $vote = Vote::create([
-            'vote_type' => $request->vote_type,
-            'user_id' => $user->user_id,
-        ]);
-
-        // Associar o voto à resposta
-        VoteOnAnswer::create([
-            'vote_id' => $vote->vote_id,
-            'answer_id' => $answerId,
-        ]);
-
-        return response()->json(['message' => 'Vote successfully created and linked to the answer.'], 201);
+    if ($existingVote) {
+        return response()->json(['message' => 'You have already voted on this answer.'], 400);
     }
+
+    // Criar o voto
+    $vote = Vote::create([
+        'vote_type' => $request->vote_type,
+        'user_id' => $user->user_id,
+    ]);
+
+    // Associar o voto à resposta
+    VoteOnAnswer::create([
+        'vote_id' => $vote->vote_id,
+        'answer_id' => $answer->answer_id,
+    ]);
+
+    // Se o autor da resposta não for o usuário atual, cria a notificação
+    if ($answer->author_id != $user->user_id) {
+        Notification::create([
+            'user_id' => $answer->author_id,  // Autor da resposta
+            'answer_id' => $answer->answer_id, // ID da resposta
+            'responder_id' => $user->user_id,  // Usuário que fez o voto
+            'created_at' => now(),
+            'is_read' => false,
+            'message' => "Someone has voted on your answer",  // Mensagem da notificação
+        ]);
+    }
+
+    return response()->json(['message' => 'Vote successfully created and linked to the answer.'], 201);
+}
+
 
     public function voteOnQuestion(Request $request, $questionId)
 {
