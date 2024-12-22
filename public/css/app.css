@@ -1,7 +1,5 @@
-/* Importação da fonte */
 @import url('https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&display=swap');
 
-/* Global Styles */
 body {
     background-color: #fafafa;
     color: #8C0000;
@@ -11,14 +9,14 @@ body {
 }
 
 html, body {
-    min-width: 320px; /* Set minimum width to allow mobile screens */
-    overflow-x: hidden; /* Disable horizontal scrolling */
+    min-width: 320px; 
+    overflow-x: hidden; 
 }
 
 header {
     display: flex;
-    align-items: center; /* Center content vertically */
-    justify-content: space-between; /* Space between logo and other elements */
+    align-items: center; 
+    justify-content: space-between; 
     position: fixed;
     width: 100%;
     background-color: #ffffff;
@@ -26,7 +24,7 @@ header {
     z-index: 1000;
     top: 0;
     box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
-    height: 70px; /* Ensure header height consistency */
+    height: 70px; 
 }
 
 a {
@@ -58,7 +56,7 @@ header h1 img.logo {
     position: relative;
 }
 
-/* User Dropdown */
+
 .user-dropdown {
     position: relative;
     display: flex;
@@ -122,11 +120,10 @@ header h1 img.logo {
     margin: 10px 0;
 }
 
-/* Notificações */
-/* Notifications Dropdown */
+
 .notifications-dropdown {
-    position: relative; /* Mantém a posição relativa ao ícone */
-    margin-left: 20px; /* Espaçamento entre o ícone e outros elementos */
+    position: relative; 
+    margin-left: 20px; 
     cursor: pointer;
 }
 
@@ -154,19 +151,19 @@ header h1 img.logo {
 }
 
 .notifications-dropdown .dropdown-content {
-    display: none; /* Escondido por padrão */
+    display: none; 
     position: absolute;
-    top: 40px; /* Ajusta a posição */
+    top: 40px; 
     right: 0;
     background-color: #fff;
     border: 1px solid #ccc;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    width: 300px; /* Largura da dropdown */
+    width: 300px; 
     z-index: 1000;
     padding: 10px;
-    max-height: 300px; /* Define altura máxima */
-    overflow-y: auto; /* Adiciona scroll quando necessário */
+    max-height: 300px; 
+    overflow-y: auto; 
 }
 
 .notifications-dropdown .dropdown-content ul {
@@ -208,7 +205,6 @@ main {
     padding-bottom: 50px;
 }
 
-/* Buttons */
 button, a.button {
     background-color: #8C0000;
     border-color: #8C0000;
@@ -236,7 +232,6 @@ a.button.button-outline:hover {
     color: #fff;
 }
 
-/* Footer */
 #everywhere_footer {
     position: fixed;
     bottom: 0;
@@ -268,15 +263,14 @@ a.button.button-outline:hover {
     font-size: 0.9em;
 }
 
-/* Cards Layout */
+
 #cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr); /* 3 cards per row by default */
+    grid-template-columns: repeat(3, 1fr); 
     gap: 20px;
     padding: 20px;
 }
 
-/* Ensure card styles stay intact */
 #cards article.card {
     background-color: #d3edc3;
     padding: 1em;
@@ -285,7 +279,6 @@ a.button.button-outline:hover {
     transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
 }
 
-/* Hover effects for cards */
 #cards article.card:hover {
     box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.2);
 }
@@ -301,28 +294,26 @@ a.button.button-outline:hover {
     margin: 0;
 }
 
-/* Adjust grid layout for tablets and smaller screens */
-@media (max-width: 70em) { /* For tablet size and below */
+@media (max-width: 70em) { 
     #cards {
-        grid-template-columns: repeat(2, 1fr); /* 2 cards per row */
+        grid-template-columns: repeat(2, 1fr); 
     }
 }
 
-/* Adjust grid layout for mobile screens */
-@media (max-width: 40em) { /* For mobile size and below */
+
+@media (max-width: 40em) { 
     #cards {
-        grid-template-columns: 1fr; /* 1 card per row */
+        grid-template-columns: 1fr; 
     }
 }
 
-/* Search Form Alignment */
 .search-form {
     display: flex;
-    align-items: center; /* Align items vertically */
-    gap: 8px; /* Space between input and button */
-    height: 40px; /* Set height for consistent alignment */
-    margin: 0; /* Remove any default margin */
-    margin-top: 10px; /* Lower the search bar slightly */
+    align-items: center; 
+    gap: 8px; 
+    height: 40px; 
+    margin: 0; 
+    margin-top: 10px; 
 }
 
 img{
@@ -331,40 +322,39 @@ img{
 
 /* Input Field */
 .search-input {
-    flex: 1; /* Make the input grow to fill space */
-    font-size: 1em; /* Font size for input text */
-    border: 1px solid #ccc; /* Add border */
-    border-radius: 4px; /* Rounded corners */
-    height: 100%; /* Match height of the container */
-    outline: none; /* Remove outline */
+    flex: 1; 
+    font-size: 1em; 
+    border: 1px solid #ccc; 
+    border-radius: 4px; 
+    height: 100%; 
+    outline: none; 
     transition: border-color 0.3s ease;
     margin-top: 5px;
 }
 
 .search-input:focus {
-    border-color: #8C0000; /* Highlight border on focus */
+    border-color: #8C0000; 
 }
 
-/* Search Button */
 .search-button {
-    background-color: transparent; /* Transparent background */
-    border: none; /* Remove border */
-    cursor: pointer; /* Pointer cursor */
-    padding: 0 10px; /* Add horizontal padding */
-    display: flex; /* Flexbox for centering */
-    align-items: center; /* Center icon vertically */
-    justify-content: center; /* Center icon horizontally */
-    height: 100%; /* Match height of the input */
+    background-color: transparent; 
+    border: none; 
+    cursor: pointer; 
+    padding: 0 10px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    height: 100%; 
 }
 
 .search-button i {
-    font-size: 1.2em; /* Adjust icon size */
-    color: #8C0000; /* Red color for the icon */
+    font-size: 1.2em; 
+    color: #8C0000; 
     transition: color 0.3s ease;
 }
 
 .search-button:hover i {
-    color: white; /* Darker red on hover */
+    color: white; 
 }
 
 .custom-tooltip {
@@ -377,7 +367,6 @@ img{
     z-index: 1000;
 }
 
-/* Modal Background */
 .modal {
     display: none;
     position: fixed;
@@ -390,7 +379,6 @@ img{
     z-index: 1050;
 }
 
-/* Modal Dialog */
 .modal-dialog {
     position: relative;
     margin: 5% auto; 
