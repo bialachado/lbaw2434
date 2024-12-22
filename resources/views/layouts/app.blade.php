@@ -12,7 +12,7 @@
     <title>{{ config('app.name', 'Laravel') }}</title>
     <link rel="icon" type="image/x-icon" href="{{ asset('logo.ico') }}">
 
-    
+
     <!--- BOOTSTRAP FRO MEDAL-->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css"
         integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
@@ -31,6 +31,8 @@
     </script>
     <script type="text/javascript" src={{ url('js/app.js') }} defer>
     </script>
+
+    <script src="{{ asset('js/notifications-delete.js') }}"></script>
 </head>
 
 <body>
@@ -53,90 +55,89 @@
 
             <div class="header-right">
                 @if (Auth::check())
-                    <!-- Dropdown menu -->
-                    <div class="user-dropdown">
-                        <span class="user-icon" onclick="toggleDropdown()">
-                            <i class="fas fa-user"></i>
-                        </span>
+                                <!-- Dropdown menu -->
+                                <div class="user-dropdown">
+                                    <span class="user-icon" onclick="toggleDropdown()">
+                                        <i class="fas fa-user"></i>
+                                    </span>
 
-                        <div id="dropdownContent" class="dropdown-content">
-                            <p><strong>{{ Auth::user()->first_name }} {{ Auth::user()->last_name }}</strong></p>
-                            <a href="{{ route('userProfile', ['id' => Auth::id()]) }}">O meu perfil</a>
-                            <hr>
-                            <a href="{{ url('/logout') }}" class="logout-link">Logout</a>
-                        </div>
-                    </div>
+                                    <div id="dropdownContent" class="dropdown-content">
+                                        <p><strong>{{ Auth::user()->first_name }} {{ Auth::user()->last_name }}</strong></p>
+                                        <a href="{{ route('userProfile', ['id' => Auth::id()]) }}">O meu perfil</a>
+                                        <hr>
+                                        <a href="{{ url('/logout') }}" class="logout-link">Logout</a>
+                                    </div>
+                                </div>
 
-                    <!-- Notifications -->
-                    <!-- Notifications Dropdown -->
-                    <div class="notifications-dropdown">
-                        <span class="notifications-icon" onclick="toggleDropdown('notificationsDropdown')">
-                            <i class="fas fa-bell"></i>
-                            @if(Auth::user()->notifications()->where('is_read', false)->count() > 0)
-                                <span class="badge badge-danger">
-                                    {{ Auth::user()->notifications()->where('is_read', false)->count() }}
-                                </span>
-                            @endif
-                        </span>
+                                <!-- Notifications -->
+                                <!-- Notifications Dropdown -->
+                                <div class="notifications-dropdown">
+                                    <span class="notifications-icon" onclick="toggleDropdown('notificationsDropdown')">
+                                        <i class="fas fa-bell"></i>
+                                        @if(Auth::user()->notifications()->where('is_read', false)->count() > 0)
+                                            <span class="badge badge-danger">
+                                                {{ Auth::user()->notifications()->where('is_read', false)->count() }}
+                                            </span>
+                                        @endif
+                                    </span>
 
-                        <div id="notificationsDropdown" class="dropdown-content" style="display: none;">
-                            @php
-                                $notifications = Auth::user()->notifications()
-                                    ->with('responder', 'question')
-                                    ->orderBy('created_at', 'desc')
-                                    ->limit(10)
-                                    ->get();
-                            @endphp
+                                    <div id="notificationsDropdown" class="dropdown-content" style="display: none;">
+                                        @php
+                                            $notifications = Auth::user()->notifications()
+                                                ->with('responder', 'question')
+                                                ->orderBy('created_at', 'desc')
+                                                ->limit(10)
+                                                ->get();
+                                        @endphp
 
-                            @if($notifications->isEmpty())
-                                <p>No notifications.</p>
-                            @else
-                                <ul class="list-group">
-                                    @foreach($notifications as $notification)
-                                    @if(!$notification->is_read)
-                                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                                            <!-- Link para a pergunta -->
-                                            <div>
-                                            <a href="{{ route('question.show', ['id' => $notification->question_id]) }}" 
-                                                class="notification-link" 
-                                                data-id="{{ $notification->notification_id }}" 
-                                                style="text-decoration: none; color: inherit;">
-                                                    <strong>
-                                                        @if(str_contains($notification->message, 'vote'))
-                                                            {{ $notification->responder->name ?? 'Unknown User' }}
-                                                            votou na sua pergunta "{{ $notification->question->title ?? 'question' }}"
-                                                        @else
-                                                            {{ $notification->responder->name ?? 'Unknown User' }}
-                                                            respondeu à pergunta "{{ $notification->question->title ?? 'question' }}"
-                                                        @endif
-                                                    </strong>
-                                                    <small>{{ $notification->created_at->diffForHumans() }}</small>
+                                        @if($notifications->isEmpty())
+                                            <p>No notifications.</p>
+                                        @else
+                                            <ul class="list-group">
+                                                @foreach($notifications as $notification)
+                                                    @if(!$notification->is_read)
+                                                        <li
+                                                            class="list-group-item notification-item d-flex justify-content-between align-items-center">
+                                                            <div>
+                                                                <a href="{{ route('question.show', ['id' => $notification->question_id]) }}"
+                                                                    class="notification-link" data-id="{{ $notification->notification_id }}"
+                                                                    style="text-decoration: none; color: inherit;">
+                                                                    <strong>
+                                                                        @if(str_contains($notification->message, 'vote'))
+                                                                            {{ $notification->responder->name ?? 'Unknown User' }} votou na sua pergunta
+                                                                            "{{ $notification->question->title ?? 'question' }}"
+                                                                        @else
+                                                                            {{ $notification->responder->name ?? 'Unknown User' }} respondeu à pergunta
+                                                                            "{{ $notification->question->title ?? 'question' }}"
+                                                                        @endif
+                                                                    </strong>
+                                                                    <small>{{ $notification->created_at->diffForHumans() }}</small>
+                                                                </a>
+                                                            </div>
+
+                                                            <button class="notification-mark-read btn btn-success btn-sm"
+                                                                data-id="{{ $notification->notification_id }}">
+                                                                <i class="fas fa-check"></i>
+                                                            </button>
+                                                        </li>
+
+                                                    @endif
+                                                @endforeach
+                                            </ul>
+
+                                            <!-- Botão para ver todas as notificações -->
+                                            <div class="text-center mt-2">
+                                                <a href="{{ route('notifications.index') }}" class="btn btn-link btn-sm">
+                                                    Ver todas as notificações
                                                 </a>
                                             </div>
-
-                                            <!-- Botão para marcar como lida -->
-                                            <button class="notification-mark-read btn btn-success btn-sm"
-                                                data-id="{{ $notification->notification_id }}">
-                                                <i class="fas fa-check"></i>
-                                            </button>
-                                        </li>
                                         @endif
-                                    @endforeach
-                                </ul>
-
-                                <!-- Botão para ver todas as notificações -->
-                                <div class="text-center mt-2">
-                                    <a href="{{ route('notifications.index') }}" class="btn btn-link btn-sm">
-                                        Ver todas as notificações
-                                    </a>
+                                    </div>
                                 </div>
-                            @endif
-                        </div>
-                    </div>
                 @else
-                <div class="button-container">
-                    <a class="button" href="{{ url('/login') }}">Login</a>
-                </div>
+                    <div class="button-container">
+                        <a class="button" href="{{ url('/login') }}">Login</a>
+                    </div>
                 @endif
 
         </header>

@@ -402,3 +402,15 @@ img{
     padding: 1rem;
     max-width: 500px;
 }
+
+
+.notification-item {
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.notification-item.fade-out {
+    opacity: 0;
+    transform: translateY(-20px);
+}
