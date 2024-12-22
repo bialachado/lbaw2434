@@ -11,7 +11,7 @@ class Notification extends Model
 
     protected $table = 'notification';
     public $timestamps = false; 
-    protected $primaryKey = 'notification_id'; // chave primária da tabela
+    protected $primaryKey = 'notification_id'; 
 
     protected $fillable = [
         'user_id',
@@ -23,25 +23,20 @@ class Notification extends Model
         'message',
     ];
 
-    // Garante que created_at será tratado como Carbon (por causa da logica na blade)
     protected $casts = [
         'created_at' => 'datetime',
     ];
 
-
-    // Relacionamento com o utilizador
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    // Relacionamento com a pergunta
     public function question()
     {
         return $this->belongsTo(Question::class, 'question_id');
     }
 
-    // Relacionamento com a resposta
     public function answer()
     {
         return $this->belongsTo(Answer::class, 'answer_id');

@@ -34,7 +34,6 @@ class Tag extends Model
         });
     }
 
-    // Relationship to Questions (many-to-many)
     public function questions()
     {
         return $this->belongsToMany(

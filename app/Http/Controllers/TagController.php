@@ -7,20 +7,19 @@ use Illuminate\Http\Request;
 
 class TagController extends Controller
 {
-    // Página principal de gestão de tags
     public function index()
     {
         $tags = Tag::all(); 
         return view('pages.admin.manageTags', compact('tags'));
     }
 
-    // Mostra o formulário para criar uma nova tag
+
     public function create()
     {
         return view('pages.admin.createTag');
     }
 
-    // Armazena uma nova tag
+
     public function store(Request $request)
 {
     $messages = [
@@ -40,14 +39,14 @@ class TagController extends Controller
 }
 
 
-    // Mostra o formulário para editar uma tag
+
     public function edit($id)
     {
         $tag = Tag::findOrFail($id);
         return view('pages.admin.editTag', compact('tag'));
     }
 
-    // Atualiza uma tag existente
+
     public function update(Request $request, $id)
 {
     $messages = [
@@ -69,9 +68,6 @@ class TagController extends Controller
     return redirect()->route('admin.tags.manage')->with('success', 'Tag updated successfully!');
 }
 
-
-
-    // Elimina uma tag existente
     public function destroy($id)
     {
         $tag = Tag::findOrFail($id);

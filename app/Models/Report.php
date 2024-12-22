@@ -24,17 +24,11 @@ class Report extends Model
 
     public $timestamps = false;
 
-    /**
-     * Relacionamento com o utilizador que criou o report
-     */
     public function reporter()
     {
         return $this->belongsTo(User::class, 'reporter_id', 'user_id');
     }
 
-    /**
-     * Relacionamento com a pergunta (se o report for de uma pergunta)
-     */
     public function question()
     {
         return $this->belongsToMany(
@@ -45,9 +39,6 @@ class Report extends Model
         );
     }
 
-    /**
-     * Relacionamento com a resposta (se o report for de uma resposta)
-     */
     public function answer()
     {
         return $this->belongsToMany(
@@ -58,17 +49,12 @@ class Report extends Model
         );
     }
 
-    /**
-     *  todos os reports pendentes
-     */
     public function scopePending($query)
     {
         return $query->whereDoesntHave('resolution');
     }
 
-    /**
-     * Marcar um report como resolvido
-     */
+
     public function markAsResolved()
     {
         return $this->update(['resolved' => true]);

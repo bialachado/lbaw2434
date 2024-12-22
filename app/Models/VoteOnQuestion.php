@@ -10,15 +10,12 @@ class VoteOnQuestion extends Pivot
 {
     use HasFactory;
 
-    // tabela associada
     protected $table = 'askleic.vote_on_question';
 
-    // Sem primary key individual (chave composta)
     protected $primaryKey = null;
 
     public $incrementing = false;
 
-    // Sem timestamps
     public $timestamps = false;
 
     protected $fillable = [

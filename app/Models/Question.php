@@ -20,7 +20,7 @@ class Question extends Model
 
     protected $primaryKey = 'question_id';
 
-    public $timestamps = false; // Disable default timestamps as they're manually handled
+    public $timestamps = false;
 
     protected $keyType = 'int';
 
@@ -36,38 +36,33 @@ class Question extends Model
 
     protected $dates = ['created_date', 'edited_date'];
 
-    // Boot method for automatic timestamps
     protected static function boot()
     {
         parent::boot();
 
-        // Handle the `created_date` before creating
         static::creating(function ($question) {
             if (!$question->created_date) {
                 $question->created_date = Carbon::now();
             }
         });
 
-        // Update the `edited_date` before updating
         static::updating(function ($question) {
             $question->edited_date = Carbon::now();
         });
     }
 
-    // Relationship to User
     public function author()
     {
         return $this->belongsTo(User::class, 'author_id', 'user_id');
     }
 
-    // Relationship to Votes
     public function votes()
 {
     return $this->belongsToMany(
         Vote::class, 
-        'askleic.vote_on_question', // Tabela intermediária
-        'question_id',              // Chave estrangeira na tabela intermediária
-        'vote_id'                   // Chave relacionada (vote_id)
+        'askleic.vote_on_question', 
+        'question_id',              
+        'vote_id'                   
     );
 }
     
@@ -81,7 +76,6 @@ class Question extends Model
         return $this->votes()->where('vote_type', false)->count();
     }
 
-    // Relationship to Answers
     public function answers()
     {
         return $this->belongsToMany(
@@ -92,7 +86,6 @@ class Question extends Model
         )->using(AnswerToQuestion::class); 
     }
 
-    // Relationship to Tags (many-to-many)
     public function tags()
     {
         return $this->belongsToMany(
@@ -103,11 +96,7 @@ class Question extends Model
         )->as('question_tags');         
     }
 
-
-    // Scope for full-text search
-    public function scopeSearch(Builder $query, $term)
-{
-    // Sanitize and process the search term
+    public function scopeSearch(Builder $query, $term){
     $term = preg_replace('/[^\w\sáàãâäéèêëíìîïóòôöúùûüç]/i', ' ', $term);
     $term = trim($term);
     $term = preg_replace('/(\&|\||:|!|-|\(|\))/', ' ', $term);

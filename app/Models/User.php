@@ -16,16 +16,15 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
-    // Define a tabela associada ao modelo
+
     protected $table = 'askleic.user';
 
-    // Define a chave primária
     protected $primaryKey = 'user_id';
 
-    // Desativa os timestamps automáticos do Laravel
+
     public $timestamps = false;
 
-    // Permite apenas estes campos serem atribuídos em massa
+
     protected $fillable = [
         'name',
         'first_name',
@@ -36,13 +35,13 @@ class User extends Authenticatable
         'profile_picture',
     ];
 
-    // Oculta estes campos na serialização
+
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    // Relacionamento com o modelo AdminUser
+
     public function admin()
     {
         return $this->hasOne(AdminUser::class, 'user_id', 'admin_id');
@@ -60,7 +59,6 @@ class User extends Authenticatable
         return str_starts_with($this->name, 'DELETED');
     }
 
-    // Relacionamento com o modelo ModeratorUser
     public function moderator()
     {
         return $this->hasOne(ModeratorUser::class, 'user_id', 'moderator_id');
@@ -70,11 +68,10 @@ class User extends Authenticatable
     {
         return DB::table('askleic.moderator')
             ->where('moderator_id', $this->user_id)
-            ->exists();  // ensures it returns a boolean (true or false)
+            ->exists();  
     }
 
 
-    // Relacionamento com o modelo VerifiedUser
     public function verifiedUser()
     {
         return $this->hasOne(VerifiedUser::class, 'user_id', 'user_id');
@@ -89,7 +86,6 @@ class User extends Authenticatable
     }
 
 
-    // Relacionamento com as respostas do usuário
     public function answers()
     {
         return $this->belongsToMany(
@@ -100,13 +96,11 @@ class User extends Authenticatable
         )->using(UserPostsAnswer::class);
     }
 
-    // Relacionamento com as perguntas feitas pelo usuário
     public function questions()
     {
         return $this->hasMany(Question::class, 'author_id', 'user_id');
     }
 
-    //FT SEARCH
     public function scopeSearch(Builder $query, $term)
     {
 
@@ -119,7 +113,6 @@ class User extends Authenticatable
             return $query->whereRaw('false');
         }
 
-        // Perform the search for users based on the username (name column)
         return $query->whereRaw(
             "to_tsvector('simple', replace(name, '.', ' ')) @@ to_tsquery('simple', ?)",
             [$term]
@@ -209,7 +202,6 @@ class User extends Authenticatable
 {
     $badge = Badge::where('name', $badgeName)->first();
 
-    // Verifica se o badge existe e se o usuário ainda não o possui
     if ($badge && !$this->badges()
         ->where('askleic.awarded_badges.badge_id', $badge->badge_id)
         ->exists()) 

@@ -15,7 +15,7 @@ class Answer extends Model
 
     protected $primaryKey = 'answer_id';
 
-    public $timestamps = false;  // Disable the default timestamps as we're manually handling them
+    public $timestamps = false;  
 
     protected $keyType = 'int';
 
@@ -35,7 +35,6 @@ class Answer extends Model
 
         static::creating(function($answer)
         {
-            // If created_date is not set, use current timestamp (though it's now handled by the database default)
             if(!$answer->created_date)
             {
                 $answer->created_date = Carbon::now();
@@ -51,19 +50,13 @@ class Answer extends Model
 
         static::updating(function($answer)
         {
-            $answer->edited_date = Carbon::now();  // Update the edited_date on update
+            $answer->edited_date = Carbon::now(); 
         });
 
         static::deleting(function($answer) {
-            // Manually delete associated records
 
-            // Delete related votes (if your Answer has a relationship with votes)
             $answer->votes()->delete();
-
-            // Delete related users (if you have a 'users' relationship, like for likes or comments)
             $answer->users()->delete();
-
-            // Delete the association between the answer and the question
             $answer->answerToQuestion()->delete();
         });
 
@@ -82,27 +75,16 @@ class Answer extends Model
     public function author()
     {
         return $this->hasOneThrough(
-            User::class,                    // Modelo de destino (User)
-            UserPostsAnswer::class,         // Modelo intermediário (UserPostsAnswer)
-            'answer_id',                    // Chave estrangeira na tabela intermediária (UserPostsAnswer)
-            'user_id',                       // Chave estrangeira no modelo de destino (User)
-            'answer_id',                    // Chave primária no modelo Answer
-            'user_id'                       // Chave primária no modelo UserPostsAnswer
+            User::class,                    
+            UserPostsAnswer::class,        
+            'answer_id',                   
+            'user_id',                      
+            'answer_id',                   
+            'user_id'                       
         );
     }
 
-    /*
     public function votes()
-    {
-        return $this->belongsToMany(
-            Vote::class,
-            'askleic.vote_on_answer',
-            'answer_id',
-            'vote_id'
-        )->withPivot('vote_type');
-    }
-        */
-        public function votes()
 {
     return $this->belongsToMany(
         Vote::class,
@@ -129,21 +111,19 @@ class Answer extends Model
     public function mother_answer()
     {
         return $this->belongsToMany(
-            Answer::class,          // The related model (Answer)
-            'askleic.answer_to_answer',  // The pivot table name
-            'answer_reply',         // The foreign key on the pivot table (the child answer)
-            'answer'                // The related key on the pivot table (the mother answer)
-        )->using(AnswerToAnswer::class);  // Use the pivot model if necessary
+            Answer::class,          
+            'askleic.answer_to_answer',  
+            'answer_reply',         
+            'answer'        
+        )->using(AnswerToAnswer::class); 
     }
 
     public function getQuestionId()
 {
-    // First, try to find the answer's question directly
     if ($this->question) {
         return $this->question->question_id;
     }
 
-    // If no direct question, check the mother answer (i.e., the related answer)
     $motherAnswer = $this->mother_answer()->first();
 
     if ($motherAnswer && $motherAnswer->question) {
@@ -155,23 +135,19 @@ class Answer extends Model
 
     public function answerToQuestion()
     {
-        return $this->hasOne(AnswerToQuestion::class, 'answer_id');  // Specify the correct foreign key
+        return $this->hasOne(AnswerToQuestion::class, 'answer_id'); 
     }
 
     public function verify()
     {
-        // Check if the answer is already verified
         if ($this->verified) {
             throw new \Exception('Answer is already verified.');
         }
 
-        // Update the verified field to true
         $this->verified = true;
 
-        // Save the changes
         $this->save();
 
-        // Return the updated instance
         return $this;
     }
 

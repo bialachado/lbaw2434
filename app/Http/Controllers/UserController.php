@@ -26,7 +26,7 @@ class UserController extends Controller
 
         $users = User::all();
 
-        // Determine roles DYNAMICALLY
+
         foreach ($users as $user) {
             if ($user->isAdmin() === true) {
                 $user->role = 'Admin';
@@ -50,7 +50,6 @@ class UserController extends Controller
             }
         }
 
-        // order users (admins > moderators > users > deleted)
 
         $admins = $users->where('role', 'Admin');
         $moderators = $users->where('role', 'Moderator');
@@ -65,7 +64,6 @@ class UserController extends Controller
             ->merge($blockedUsers)
             ->merge($deletedUsers);
 
-        // Pass the sorted users to the view
         return view('pages.admin.userAdministration', compact('sortedUsers', 'title'));
     }
 
@@ -73,7 +71,6 @@ class UserController extends Controller
     {
         $user = User::findOrFail($id);
 
-        // Anonymize user data instead of deleting, (truncated hash of id for easier randomness)
         $user->name = 'DELETED[' . substr(hash("md5", $id), 0, 10) . ']';
         $user->email = 'DELETED[' . substr(hash("md5", $id), 0, 10) . ']@example.com';
 
@@ -81,9 +78,7 @@ class UserController extends Controller
         $user->last_name = "USER]";
         $user->description = "[THIS USER HAS BEEN DELETED]";
         $user->password = hash("md5", $user->password);
-        //---TODO PROF PICTURE
 
-        // Save changes
         $user->save();
 
         return redirect()->route('user_administration')->with('success', 'User anonymized and logged out successfully!');
@@ -117,7 +112,6 @@ class UserController extends Controller
             'password.confirmed' => 'The password confirmation does not match.',
         ]);
 
-        // Create the new user
         $user = User::create([
             'first_name' => 'NEW',
             'last_name' => 'USER',
@@ -140,7 +134,6 @@ class UserController extends Controller
 
     public function update(Request $request, $id)
     {
-        // Custom error messages
         $messages = [
             'name.required' => 'The username is required.',
             'name.max' => 'The username must not exceed 20 characters.',
@@ -156,7 +149,6 @@ class UserController extends Controller
             'password_confirmation.required' => 'Password confirmation is required.',
         ];
 
-        // Validation rules
         $request->validate([
             'name' => [
                 'required',
@@ -170,13 +162,12 @@ class UserController extends Controller
             'first_name' => 'nullable|string|max:20',
             'last_name' => 'nullable|string|max:20',
             'description' => 'nullable|string|max:150',
-            'password' => 'nullable|string|min:6|confirmed', // Password validation (optional)
+            'password' => 'nullable|string|min:6|confirmed',
         ], $messages);
 
-        // Find the user by ID
+
         $user = User::findOrFail($id);
 
-        // Prepare data to update
         $updateData = [
             'name' => $request->name,
             'email' => $request->email,
@@ -185,12 +176,11 @@ class UserController extends Controller
             'description' => $request->description,
         ];
 
-        // If password is provided, hash and update it
+ 
         if ($request->filled('password')) {
             $updateData['password'] = Hash::make($request->password);
         }
 
-        // Update user details
         $user->update($updateData);
 
         return redirect()->route('user_administration')->with('success', 'User updated successfully!');
@@ -231,7 +221,6 @@ class UserController extends Controller
     {
         $title = "Verification Requests";
 
-        // Optionally, fetch any data you want to pass to the view
         $verificationRequests = VerifiedUser::where('status', false)->get();
 
         return view('pages.verification_requests.verification_requests', compact('title', 'verificationRequests'));
@@ -241,7 +230,6 @@ class UserController extends Controller
     {
         $title = "Verification Requests";
 
-        // Fetch verification requests along with associated user data
         $verifications = VerifiedUser::with('user')->where('status', false)->get();
 
         return view('pages.verification_requests.verification_requests', compact('verifications', 'title'));
@@ -249,27 +237,19 @@ class UserController extends Controller
 
     public function approveVerification($userId)
     {
-        // Check if the user is an admin or moderator
-
-        // Find the verification record by user_id
         $verification = VerifiedUser::where('user_id', $userId)->first();
 
         if ($verification) {
-            // Log the current status to check if it exists
             \Log::info("User ID {$userId} - Current status: {$verification->status}");
 
-            // Update the status to true (approve the verification)
             $verification->status = true;
             $verification->save();
 
-            // Log the updated status
             \Log::info("User ID {$userId} - Updated status: {$verification->status}");
 
-            // Redirect back to the verification requests page with a success message
             return redirect()->route('admin.verificationRequests')->with('success', 'Verification approved.');
         }
 
-        // If the verification record is not found, redirect with an error
         return redirect()->route('admin.verificationRequests')->withErrors(['general' => 'Verification record not found.']);
     }
 
@@ -282,7 +262,6 @@ class UserController extends Controller
         $user = auth()->user();
 
         if ($request->hasFile('profile_picture')) {
-            // Delete old profile picture if it exists
             if (
                 !empty($user->profile_picture)
                 && Storage::disk('public')->exists($user->profile_picture)
@@ -291,11 +270,8 @@ class UserController extends Controller
                 Storage::disk('public')->delete($user->profile_picture);
             }
 
-
-            // Store the new file and get the path
             $path = $request->file('profile_picture')->store('profile_pictures', 'public');
 
-            // Save the new path to the user's profile
             $user->profile_picture = $path;
             $user->save();
 
@@ -332,12 +308,9 @@ class UserController extends Controller
     {
 
         $user = User::findOrFail($id);
-        $newRole = $request->input('role'); //WARNING: comes in lower case
+        $newRole = $request->input('role'); 
         $newVerificationStatus = $request->input("verification");
 
-        //dd($request->all());
-
-        // get the current role dynamically
         if ($user->isAdmin()) {
             $currentRole = 'Admin';
         } elseif ($user->isModerator()) {
@@ -346,7 +319,6 @@ class UserController extends Controller
             $currentRole = 'User';
         }
 
-        // remove user from the current role, if necessary
         if ($currentRole === 'Admin' && $newRole !== 'admin') {
 
             AdminUser::where('admin_id', $user->user_id)->delete();
@@ -354,7 +326,6 @@ class UserController extends Controller
             if ($newRole === 'moderator') {
                 ModeratorUser::create(['moderator_id' => $user->user_id]);
             }
-            //else new role is a user
         }
 
         if ($currentRole === 'Moderator' && $newRole !== 'moderator') {
@@ -364,8 +335,6 @@ class UserController extends Controller
             if ($newRole === 'admin') {
                 AdminUser::create(['admin_id' => $user->user_id]);
             }
-            //else new role is a user
-
         }
 
 
@@ -379,8 +348,6 @@ class UserController extends Controller
 
         }
 
-
-        // Handle verification status update
 
         if ($user->isVerified()) {
             $currentVerificationStatus = 'verified';
@@ -398,10 +365,10 @@ class UserController extends Controller
             if ($newVerificationStatus === 'verified') {
                 VerifiedUser::create([
                     'user_id' => $user->user_id,
-                    'degree' => 'N/A', // Default value
-                    'school' => 'N/A', // Default value
-                    'id_picture' => 'N/A', // Default picture name
-                    'status' => true, // Default status
+                    'degree' => 'N/A', 
+                    'school' => 'N/A', 
+                    'id_picture' => 'N/A', 
+                    'status' => true, 
                 ]);
 
             }

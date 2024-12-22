@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\User;
-use App\Models\Tag; // Adiciona esta linha
+use App\Models\Tag; 
 
 class UserProfileController extends Controller
 {
@@ -19,29 +19,11 @@ class UserProfileController extends Controller
     return view('pages.changePassword', compact('user'));
 }
 
-
-    // Exibe o perfil do user
     public function showUserProfile($id)
 {
-    /*
-    $user = User::findOrFail($id);
-    
-    // Check if the profile being viewed is the logged-in user's own profile
-    if (auth()->id() == $id) {
-        $title = "My Profile";
-    } else {
-        $title = "{$user->first_name} {$user->last_name}'s Profile"; // Dynamic title for other users
-    }
-
-    return view('pages.userProfile')->with([
-        'title' => $title,
-        'user' => $user,
-    ]);
-    */
     $user = User::with(['followedTags', 'questions', 'answers', 'badges'])->findOrFail($id);
-    $tags = Tag::all(); // Todas as tags disponíveis
+    $tags = Tag::all(); 
 
-    // Define o título da página dinamicamente
     $title = auth()->id() == $id ? "My Profile" : "{$user->first_name} {$user->last_name}'s Profile";
 
     return view('pages.userProfile', [
@@ -50,8 +32,6 @@ class UserProfileController extends Controller
         'tags' => $tags,
     ]);
 }
-
-    // Exibe a página de edição de perfil
     public function edit($id)
     {
         if (auth()->id() != $id) {
@@ -66,15 +46,13 @@ class UserProfileController extends Controller
             'user' => $user,
         ]);
     }
-
-    // Atualiza o perfil 
+ 
     public function update(Request $request, $id)
     {
     if (auth()->id() != $id) {
         abort(403, 'Access denied');
     }
 
-    // Mensagens para validação
     $messages = [
         'name.required' => 'The username is required.',
         'name.max' => 'The username must not exceed 50 characters.',
@@ -121,7 +99,7 @@ public function updatePassword(Request $request, $id)
     }
 
     $request->validate([
-        'current_password' => ['required', 'current_password'], // Validação Laravel 8+ para a senha atual
+        'current_password' => ['required', 'current_password'], 
         'new_password' => ['required', 'string', 'min:8', 'confirmed'],
     ]);
 
@@ -150,9 +128,8 @@ public function showUserAnswers()
 
     $user = User::findOrFail($id);
 
-    // Atualizar as tags seguidas pelo utilizador
-    $tags = $request->input('tags', []); // Tags selecionadas
-    $user->followedTags()->sync($tags); // Sincroniza as tags no banco de dados
+    $tags = $request->input('tags', []); 
+    $user->followedTags()->sync($tags); 
 
     return redirect()->route('userProfile', ['id' => $id])
         ->with('success', 'Tags updated successfully!');

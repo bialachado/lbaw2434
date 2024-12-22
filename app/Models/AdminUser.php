@@ -8,11 +8,11 @@ use App\Models\User;
 
 class AdminUser extends Model
 {
-    protected $table = 'askleic.admin';  // Admin table
+    protected $table = 'askleic.admin'; 
 
-    protected $primaryKey = 'admin_id';  // Primary key
+    protected $primaryKey = 'admin_id';  
 
-    public $timestamps = false;  // Disable timestamps if needed
+    public $timestamps = false;  
 
     protected $fillable = [
         'admin_id',

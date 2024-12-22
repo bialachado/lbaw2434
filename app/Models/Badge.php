@@ -20,7 +20,6 @@ class Badge extends Model
         'description',
     ];
 
-    // Relação com as notificações
     public function notifications()
     {
         return $this->belongsToMany(Notification::class, 'askleic.badge_notification', 'badge_id', 'notification_id');
