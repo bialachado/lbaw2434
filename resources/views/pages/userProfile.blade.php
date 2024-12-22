@@ -84,239 +84,186 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- Button to Launch Edit Profile Modal -->
-                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#editProfileModal">
-                            Edit Profile
-                        </button>
+                        
 
-                        <!-- Modal Structure -->
-                        <!-- Modal -->
-                        <div class="modal fade" id="editProfileModal" tabindex="-1" role="dialog"
-                            aria-labelledby="editProfileModalTitle" aria-hidden="true">
-                            <div class="modal-dialog modal-dialog-centered" role="document">
-                                <div class="modal-content">
+                    <!-- Button to Launch Edit Profile and Change Password Modal -->
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#editProfileModal">
+                        Edit Profile / Change Password
+                    </button>
 
-                                    <!-- Modal Header -->
-                                    <div class="modal-header">
-                                        <h5 class="modal-title" id="editProfileModalTitle">Edit Profile</h5>
-                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                            <span aria-hidden="true">&times;</span>
-                                        </button>
-                                    </div>
+                    <!-- Modal Structure -->
+                    <div class="modal fade" id="editProfileModal" tabindex="-1" role="dialog" aria-labelledby="editProfileModalTitle" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered" role="document">
+                            <div class="modal-content">
+                                <!-- Modal Header -->
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="editProfileModalTitle">Edit Profile / Change Password</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
 
-                                    <!-- Modal Body (Form) -->
+                                <!-- Modal Body -->
+                                <div class="modal-body">
+                                    <!-- Edit Profile Form -->
                                     <form method="POST" action="{{ route('user.update', ['id' => $user->user_id]) }}">
-                                        <div class="modal-body">
-                                            @csrf
-                                            @method('PUT')
+                                        @csrf
+                                        @method('PUT')
 
-                                            <!-- First Name -->
-                                            <div class="form-group">
+                                        <div class="form-group">
                                             <label for="first_name">
                                                 First Name
                                                 <span class="contextual-help" data-toggle="tooltip" title="Your first name, e.g., John.">
                                                     <i class="fas fa-info-circle"></i>
                                                 </span>
                                             </label>
-                                                <input type="text" class="form-control @error('first_name') is-invalid @enderror"
-                                                    id="first_name" name="first_name" value="{{ old('first_name', $user->first_name) }}"
-                                                    required>
-                                                @error('name')
-                                                    <span class="error">{{ $message }}</span>
-                                                    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-                                                    <script>
-                                                        Swal.fire({
-                                                            icon: 'error',
-                                                            title: 'Invalid Username',
-                                                            text: "{{ $message }}",
-                                                        });
-                                                    </script>
-                                                @enderror
-                                            </div>
+                                            <input 
+                                                type="text" 
+                                                class="form-control @error('first_name') is-invalid @enderror" 
+                                                id="first_name" 
+                                                name="first_name" 
+                                                value="{{ old('first_name', $user->first_name) }}" 
+                                                required>
+                                            @error('first_name')
+                                                <span class="text-danger">{{ $message }}</span>
+                                            @enderror
+                                        </div>
 
-                                            <!-- Last Name -->
-                                            <div class="form-group">
+                                        <div class="form-group">
                                             <label for="last_name">
                                                 Last Name
                                                 <span class="contextual-help" data-toggle="tooltip" title="Your last name, e.g., Doe.">
                                                     <i class="fas fa-info-circle"></i>
                                                 </span>
                                             </label>
-                                                <input type="text" class="form-control @error('last_name') is-invalid @enderror"
-                                                    id="last_name" name="last_name" value="{{ old('last_name', $user->last_name) }}"
-                                                    required>
-                                                @error('last_name')
-                                                    <span class="error">{{ $message }}</span>
-                                                    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-                                                    <script>
-                                                        Swal.fire({
-                                                            icon: 'error',
-                                                            title: 'Invalid Last Name',
-                                                            text: "{{ $message }}",
-                                                        });
-                                                    </script>
-                                                @enderror
-                                            </div>
+                                            <input 
+                                                type="text" 
+                                                class="form-control @error('last_name') is-invalid @enderror" 
+                                                id="last_name" 
+                                                name="last_name" 
+                                                value="{{ old('last_name', $user->last_name) }}" 
+                                                required>
+                                            @error('last_name')
+                                                <span class="text-danger">{{ $message }}</span>
+                                            @enderror
+                                        </div>
 
-                                            <!-- Username -->
-                                            <div class="form-group">
+                                        <div class="form-group">
                                             <label for="name">
                                                 Username
                                                 <span class="contextual-help" data-toggle="tooltip" title="This will be your unique display name.">
                                                     <i class="fas fa-info-circle"></i>
                                                 </span>
                                             </label>
-                                                <input type="text" class="form-control @error('name') is-invalid @enderror" id="name"
-                                                    name="name" value="{{ old('name', $user->name) }}" required>
-                                                @error('name')
-                                                    <span class="error">{{ $message }}</span>
-                                                    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-                                                    <script>
-                                                        Swal.fire({
-                                                            icon: 'error',
-                                                            title: 'Invalid Name',
-                                                            text: "{{ $message }}",
-                                                        });
-                                                    </script>
-                                                @enderror
-                                            </div>
+                                            <input 
+                                                type="text" 
+                                                class="form-control @error('name') is-invalid @enderror" 
+                                                id="name" 
+                                                name="name" 
+                                                value="{{ old('name', $user->name) }}" 
+                                                required>
+                                            @error('name')
+                                                <span class="text-danger">{{ $message }}</span>
+                                            @enderror
+                                        </div>
 
-                                            <!-- Email -->
-                                            <div class="form-group">
+                                        <div class="form-group">
                                             <label for="email">
                                                 Email
                                                 <span class="contextual-help" data-toggle="tooltip" title="Your valid email address.">
                                                     <i class="fas fa-info-circle"></i>
                                                 </span>
                                             </label>
-                                                <input type="email" class="form-control @error('email') is-invalid @enderror" id="email"
-                                                    name="email" value="{{ old('email', $user->email) }}" required>
-                                                @error('email')
-                                                    <span class="error">{{ $message }}</span>
-                                                    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-                                                    <script>
-                                                        Swal.fire({
-                                                            icon: 'error',
-                                                            title: 'Invalid Email',
-                                                            text: "{{ $message }}",
-                                                        });
-                                                    </script>
-                                                @enderror
-                                            </div>
+                                            <input 
+                                                type="email" 
+                                                class="form-control @error('email') is-invalid @enderror" 
+                                                id="email" 
+                                                name="email" 
+                                                value="{{ old('email', $user->email) }}" 
+                                                required>
+                                            @error('email')
+                                                <span class="text-danger">{{ $message }}</span>
+                                            @enderror
+                                        </div>
 
-                                            <!-- Description -->
-                                            <div class="form-group">
+                                        <div class="form-group">
                                             <label for="description">
                                                 Description
                                                 <span class="contextual-help" data-toggle="tooltip" title="Tell us a bit about yourself. Max 150 characters.">
                                                     <i class="fas fa-info-circle"></i>
                                                 </span>
-                                            </label>                                                <textarea class="form-control @error('description') is-invalid @enderror"
-                                                    id="description" name="description"
-                                                    rows="4">{{ old('description', $user->description) }}</textarea>
-                                                @error('description')
-                                                    <span class="error">{{ $message }}</span>
-                                                    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-                                                    <script>
-                                                        Swal.fire({
-                                                            icon: 'error',
-                                                            title: 'Invalid Description',
-                                                            text: "{{ $message }}",
-                                                        });
-                                                    </script>
-                                                @enderror
-                                            </div>
-
+                                            </label>
+                                            <textarea 
+                                                class="form-control @error('description') is-invalid @enderror" 
+                                                id="description" 
+                                                name="description" 
+                                                rows="4">{{ old('description', $user->description) }}</textarea>
+                                            @error('description')
+                                                <span class="text-danger">{{ $message }}</span>
+                                            @enderror
                                         </div>
 
-                                        <!-- Modal Footer -->
-                                        <div class="modal-footer">
-                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                                            <button type="submit" class="btn btn-primary">Save changes</button>
+                                        <button type="submit" class="btn btn-success">Save Profile</button>
                                     </form>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
 
+                                    <hr>
 
-
-                    <!-- Button trigger for change password modal -->
-                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#changePasswordModalCenter">
-                        Change password
-                    </button>
-
-                    <!-- Modal -->
-                    <div class="modal fade" id="changePasswordModalCenter" tabindex="-1" role="dialog"
-                        aria-labelledby="changePasswordModalCenterTitle" aria-hidden="true">
-                        <div class="modal-dialog modal-dialog-centered" role="document">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h5 class="modal-title" id="changePasswordModalCenterTitle">Change Password</h5>
-                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                        <span aria-hidden="true">&times;</span>
-                                    </button>
-                                </div>
-
-                                <form method="POST" action="{{ route('password.update', ['id' => $user->user_id]) }}">
-                                    <div class="modal-body">
-                                        <!-- Success and Error Messages -->
-                                        @if(session('success'))
-                                            <div class="alert alert-success">
-                                                {{ session('success') }}
-                                            </div>
-                                        @endif
-
-                                        @if ($errors->any())
-                                            <div class="alert alert-danger">
-                                                <ul>
-                                                    @foreach ($errors->all() as $error)
-                                                        <li>{{ $error }}</li>
-                                                        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-                                                        <script>
-                                                            Swal.fire({
-                                                                icon: 'error',
-                                                                title: 'Error',
-                                                                text: "{{ $error }}",
-                                                            });
-                                                        </script>
-                                                    @endforeach
-                                                </ul>
-                                            </div>
-                                        @endif
-
-                                        <!-- Change Password Form -->
+                                    <!-- Change Password Form -->
+                                    <form method="POST" action="{{ route('password.update', ['id' => $user->user_id]) }}">
                                         @csrf
                                         @method('PUT')
 
                                         <div class="form-group">
-                                            <label for="current_password">Current Password:</label>
-                                            <input type="password" name="current_password" id="current_password" class="form-control"
+                                            <label for="current_password">Current Password</label>
+                                            <input 
+                                                type="password" 
+                                                class="form-control @error('current_password') is-invalid @enderror" 
+                                                id="current_password" 
+                                                name="current_password" 
+                                                required>
+                                            @error('current_password')
+                                                <span class="text-danger">{{ $message }}</span>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="new_password">New Password</label>
+                                            <input 
+                                                type="password" 
+                                                class="form-control @error('new_password') is-invalid @enderror" 
+                                                id="new_password" 
+                                                name="new_password" 
+                                                required>
+                                            @error('new_password')
+                                                <span class="text-danger">{{ $message }}</span>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="new_password_confirmation">Confirm New Password</label>
+                                            <input 
+                                                type="password" 
+                                                class="form-control" 
+                                                id="new_password_confirmation" 
+                                                name="new_password_confirmation" 
                                                 required>
                                         </div>
 
-                                        <div class="form-group">
-                                            <label for="new_password">New Password:</label>
-                                            <input type="password" name="new_password" id="new_password" class="form-control" required>
-                                        </div>
+                                        <button type="submit" class="btn btn-primary">Change Password</button>
+                                    </form>
+                                </div>
 
-                                        <div class="form-group">
-                                            <label for="new_password_confirmation">Confirm New Password:</label>
-                                            <input type="password" name="new_password_confirmation" id="new_password_confirmation"
-                                                class="form-control" required>
-                                        </div>
-
-                                    </div>
-
-                                    <div class="modal-footer">
-                                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                                        <button type="submit" class="btn btn-primary">Save changes</button>
-                                    </div>
-                                </form>
-
+                                <!-- Modal Footer -->
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                </div>
                             </div>
                         </div>
                     </div>
+
+
+
+
 
                     <!-- DELETE ACCOUNT Modal -->
                     <div class="modal fade" id="deleteAccoutModal" tabindex="-1" role="dialog" aria-labelledby="deleteAccoutModalLabel"
@@ -642,65 +589,91 @@
 
                 <!-- Scripts Necessários -->
                 <script>
-                    document.addEventListener('DOMContentLoaded', function () {
-                    const tooltips = document.querySelectorAll('[data-toggle="tooltip"]');
-                    tooltips.forEach(function (tooltip) {
-                        tooltip.addEventListener('mouseover', function () {
-                            const title = this.getAttribute('title');
-                            const tooltipElement = document.createElement('div');
-                            tooltipElement.className = 'custom-tooltip';
-                            tooltipElement.textContent = title;
-                            document.body.appendChild(tooltipElement);
+                    document.addEventListener('DOMContentLoaded', () => {
+                        // Inicializar Tooltips
+                        const tooltips = document.querySelectorAll('[data-toggle="tooltip"]');
+                        tooltips.forEach(tooltip => {
+                            tooltip.addEventListener('mouseover', function () {
+                                const title = this.getAttribute('title');
+                                if (title) {
+                                    const tooltipElement = document.createElement('div');
+                                    tooltipElement.className = 'custom-tooltip';
+                                    tooltipElement.textContent = title;
 
-                            const rect = this.getBoundingClientRect();
-                            tooltipElement.style.left = rect.left + window.scrollX + 'px';
-                            tooltipElement.style.top = rect.top + window.scrollY - tooltipElement.offsetHeight + 'px';
+                                    document.body.appendChild(tooltipElement);
+
+                                    // Posicionar o tooltip
+                                    const rect = this.getBoundingClientRect();
+                                    tooltipElement.style.left = rect.left + window.scrollX + 'px';
+                                    tooltipElement.style.top = rect.top + window.scrollY - tooltipElement.offsetHeight - 5 + 'px';
+                                }
+                            });
+
+                            tooltip.addEventListener('mouseout', function () {
+                                document.querySelectorAll('.custom-tooltip').forEach(tooltipEl => tooltipEl.remove());
+                            });
                         });
 
-                        tooltip.addEventListener('mouseout', function () {
-                            document.querySelectorAll('.custom-tooltip').forEach(function (tooltipEl) {
-                                tooltipEl.remove();
+                        // Inicializar Modais
+                        const openModalButtons = document.querySelectorAll('.open-modal, [data-toggle="modal"]');
+                        const closeModalButtons = document.querySelectorAll('[data-dismiss="modal"]');
+                        const modals = document.querySelectorAll('.modal');
+
+                        // Abrir Modal
+                        openModalButtons.forEach(button => {
+                            button.addEventListener('click', function () {
+                                const modalId = this.getAttribute('data-target') || this.getAttribute('data-modal-id');
+                                const modal = document.querySelector(modalId);
+                                if (modal) {
+                                    modal.style.display = 'block';
+                                    modal.setAttribute('aria-hidden', 'false'); 
+                                    modal.classList.add('show'); 
+                                    document.body.classList.add('modal-open'); // Remove scroll do fundo
+                                }
+                            });
+                        });
+
+                        // Fechar Modal
+                        closeModalButtons.forEach(button => {
+                            button.addEventListener('click', function () {
+                                const modal = this.closest('.modal');
+                                if (modal) {
+                                    modal.style.display = 'none';
+                                    modal.setAttribute('aria-hidden', 'true'); 
+                                    modal.classList.remove('show');
+                                    document.body.classList.remove('modal-open');
+                                }
+                            });
+                        });
+
+                        // Fechar Modal ao clicar fora
+                        window.addEventListener('click', event => {
+                            modals.forEach(modal => {
+                                if (event.target === modal) {
+                                    modal.style.display = 'none';
+                                    modal.setAttribute('aria-hidden', 'true');
+                                    modal.classList.remove('show');
+                                    document.body.classList.remove('modal-open');
+                                }
                             });
                         });
                     });
-                });
 
-
+//
                 document.addEventListener('DOMContentLoaded', function () {
-                    const openModalButtons = document.querySelectorAll('.open-modal');
-                    const closeModalButtons = document.querySelectorAll('.close');
-                    const modals = document.querySelectorAll('.modal');
-
-                    openModalButtons.forEach(button => {
-                        button.addEventListener('click', function () {
-                            const modalId = this.getAttribute('data-modal-id');
-                            const modal = document.getElementById(modalId);
+                        @if ($errors->any())
+                            const modalId = '#editProfileModal'; // ID do modal que você deseja reabrir
+                            const modal = document.querySelector(modalId);
                             if (modal) {
                                 modal.style.display = 'block';
+                                modal.setAttribute('aria-hidden', 'false');
+                                modal.classList.add('show');
+                                document.body.classList.add('modal-open');
                             }
-                        });
+                        @endif
                     });
+        </script>
 
-                    closeModalButtons.forEach(button => {
-                        button.addEventListener('click', function () {
-                            const modal = this.closest('.modal');
-                            if (modal) {
-                                modal.style.display = 'none';
-                            }
-                        });
-                    });
-
-                    window.addEventListener('click', function (event) {
-                        modals.forEach(modal => {
-                            if (event.target === modal) {
-                                modal.style.display = 'none';
-                            }
-                        });
-                    });
-                });
-
-
-    </script>
 
 
     @endsection
