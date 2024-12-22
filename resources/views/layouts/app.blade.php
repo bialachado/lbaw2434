@@ -89,18 +89,25 @@
                             @endphp
 
                             @if($notifications->isEmpty())
-                                <p>Sem notificações.</p>
+                                <p>No notifications.</p>
                             @else
                                 <ul class="list-group">
                                     @foreach($notifications as $notification)
                                         <li class="list-group-item d-flex justify-content-between align-items-center">
                                             <!-- Link para a pergunta -->
                                             <div>
-                                                <a href="{{ route('question.show', ['id' => $notification->question_id]) }}"
-                                                    class="notification-link" data-id="{{ $notification->notification_id }}">
+                                            <a href="{{ route('question.show', ['id' => $notification->question_id]) }}" 
+                                                class="notification-link" 
+                                                data-id="{{ $notification->notification_id }}" 
+                                                style="text-decoration: none; color: inherit;">
                                                     <strong>
-                                                        {{ $notification->responder->name ?? 'Unknown User' }} respondeu à pergunta
-                                                        "{{ $notification->question->title ?? 'question' }}"
+                                                        @if(str_contains($notification->message, 'votou'))
+                                                            {{ $notification->responder->name ?? 'Unknown User' }}
+                                                            votou na sua pergunta "{{ $notification->question->title ?? 'question' }}"
+                                                        @else
+                                                            {{ $notification->responder->name ?? 'Unknown User' }}
+                                                            respondeu à pergunta "{{ $notification->question->title ?? 'question' }}"
+                                                        @endif
                                                     </strong>
                                                     <small>{{ $notification->created_at->diffForHumans() }}</small>
                                                 </a>

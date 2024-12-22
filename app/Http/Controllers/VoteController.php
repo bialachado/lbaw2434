@@ -8,6 +8,7 @@ use App\Models\VoteOnQuestion;
 use App\Models\Question;
 use App\Models\Answer;
 use App\Models\VoteOnAnswer;
+use App\Models\Notification;
 
 
 class VoteController extends Controller
@@ -107,17 +108,18 @@ class VoteController extends Controller
         'vote_type' => ['required', 'boolean'], // 1 para upvote, 0 para downvote
     ]);
 
+    // Encontrar a pergunta
+    $question = Question::findOrFail($questionId);
+
     // Verificar se o usuário já votou nesta questão
     $existingVote = Vote::where('user_id', $user->user_id)
-                        ->whereHas('questions', function ($query) use ($questionId) {
-                            $query->where('askleic.vote_on_question.question_id', $questionId);
-                        })->first();
-
+        ->whereHas('questions', function ($query) use ($questionId) {
+            $query->where('vote_on_question.question_id', $questionId);
+        })->first();
     // Se o usuário já votou, atualizamos o voto
     if ($existingVote) {
         // Atualizar o tipo de voto (upvote ou downvote)
         $existingVote->update(['vote_type' => $request->vote_type]);
-
     } else {
         // Criar um novo voto para o usuário
         $vote = Vote::create([
@@ -129,7 +131,7 @@ class VoteController extends Controller
         $vote->questions()->attach($questionId);
     }
 
-    return back()->with('success', 'Your vote has been recorded!');
+    return back()->with('success', 'Seu voto foi registrado!');
 }
     
 
