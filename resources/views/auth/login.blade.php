@@ -25,10 +25,13 @@
                 </span>
             @endif
 
+            
             <label class="remember-me">
                 <input type="checkbox" name="remember" {{ old('remember') ? 'checked' : '' }}> Remember Me
             </label>
 
+            <a href="{{ route('password.request') }}" class="small-link">Forgot your password?</a>
+            
             <button type="submit" id="login-button" class="submit-button">
                 Login
             </button>
