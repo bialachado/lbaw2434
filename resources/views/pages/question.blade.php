@@ -122,7 +122,11 @@
                         @endif
 
                         <small>
+                        @if ($answer->edited_date)
+                            Edited by
+                        @else
                             Posted by
+                        @endif
                             <a href="{{ route('userProfile', parameters: $answer->author->user_id) }}">
                                 {{ $answer->author->first_name }} {{ $answer->author->last_name }}
                             </a>
