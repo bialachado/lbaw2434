@@ -11,55 +11,53 @@ class SearchController extends Controller
     public function search(Request $request)
     {
         $search = $request->input('search');
-        
         $filter = $request->input('filter', 'all');
 
+        // Ensure that the search term is not empty
         if (empty($search)) {
             return redirect()->back()->with('error', 'Search term cannot be empty.');
         }
 
-        //  search for questions and answers
+        // Initialize empty collections for questions and users
         $questions = collect();
+        $users = collect();
+
+        // Search for questions if 'all' or 'questions' filter is applied
         if ($filter === 'all' || $filter === 'questions') {
             $questions = Question::search($search)->get();
         }
 
-        // search for users
-        $users = collect();
+        // Search for users if 'all' or 'users' filter is applied
         if ($filter === 'all' || $filter === 'users') {
             $users = User::search($search)->get();
         }
 
-        // Filtro para perguntas com verified answers
+        // Handle filter for questions with verified answers
         if ($filter === 'verified_answers') {
-
-            // Separa as palavras procuradas
+            // Split search terms into individual terms
             $searchTerms = array_filter(explode(' ', $search));
 
-            // Monta a query
+            // Query questions that have at least one verified answer
             $questions = Question::query()
-                // Filtra perguntas que tenham pelo menos UMA resposta verificada
-                ->whereHas('answers', function ($q) {
-                    $q->where('verified', true);
+                ->whereHas('answers', function ($query) {
+                    // Filter answers that are verified
+                    $query->where('verified', true);
                 })
-                // Agora, para cada termo, buscamos (OR) em título, conteúdo da pergunta, 
-                // ou conteúdo de qualquer resposta dessa pergunta
                 ->where(function ($query) use ($searchTerms) {
                     foreach ($searchTerms as $term) {
-                        $term = strtolower($term); // deixa o termo em minúsculas
+                        $term = strtolower($term); // Normalize to lowercase
                         $query->orWhereRaw('LOWER(title) LIKE ?', ["%{$term}%"])
-                            ->orWhereRaw('LOWER(content) LIKE ?', ["%{$term}%"])
-                            ->orWhereHas('answers', function ($subQuery) use ($term) {
-                                $subQuery->whereRaw('LOWER(content) LIKE ?', ["%{$term}%"]);
-                            });
+                              ->orWhereRaw('LOWER(content) LIKE ?', ["%{$term}%"])
+                              ->orWhereHas('answers', function ($subQuery) use ($term) {
+                                  $subQuery->whereRaw('LOWER(content) LIKE ?', ["%{$term}%"]);
+                              });
                     }
                 })
-                ->distinct() // evita duplicados se a pergunta tiver vários matches
+                ->distinct() // Avoid duplicates if a question matches multiple terms
                 ->get();
         }
-        
 
-
+        // Return the view with the filtered data
         return view('search.results', compact('questions', 'users', 'search', 'filter'));
     }
 }
