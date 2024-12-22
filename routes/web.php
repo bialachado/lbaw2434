@@ -13,6 +13,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\AnswerController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\VerifiedUserController;
+use App\Http\Controllers\SuggestionController;
 
 use App\Http\Controllers\VoteController;
 use App\Http\Controllers\NotificationController;
@@ -209,3 +210,14 @@ Route::post('/notifications/create', [NotificationController::class, 'store']);
 
 
 Route::get('/questions/filter-by-tag', [QuestionController::class, 'filterByTags'])->name('questions.filterByTags');
+
+Route::get('/test-email', function () {
+    Mail::raw('This is a test email from AskLeic using Mailtrap.', function ($message) {
+        $message->to('test@example.com')->subject('Test Email');
+    });
+
+    return 'Test email sent!';
+});
+
+Route::get('/suggestions', [SuggestionController::class, 'create'])->name('suggestions.create');
+Route::post('/suggestions', [SuggestionController::class, 'store'])->name('suggestions.store');
