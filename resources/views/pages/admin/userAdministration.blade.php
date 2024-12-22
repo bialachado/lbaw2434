@@ -159,7 +159,8 @@
                                                     <div class="form-group">
                                                         <label for="role">Role</label>
                                                         <select class="form-control" id="role" name="role" required>
-                                                            <option value="admin" {{ $user->role == 'Admin' ? 'selected' : '' }}>Admin
+                                                            <option value="admin" {{ $user->role == 'Admin' ? 'selected' : '' }}
+                                                                @if($user->isBlocked()) disabled @endif>Admin
                                                             </option>
                                                             <option value="moderator" {{ $user->role == 'Moderator' ? 'selected' : '' }}>Moderator</option>
                                                             <option value="user" {{ $user->role == 'User' ? 'selected' : '' }}>User
