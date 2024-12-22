@@ -21,7 +21,7 @@
         @else
             <table class="table">
                 <thead>
-                    <tr>
+                    <tr id="table-header">
                         <th>ID</th>
                         <th>Acronym</th>
                         <th>Full Name</th>
