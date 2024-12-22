@@ -53,4 +53,34 @@ class NotificationController extends Controller
 
         return response()->json(['success' => true, 'message' => 'Todas as notificações foram marcadas como lidas.']);
     }
+
+    public function store(Request $request)
+    {
+        // Validate the incoming request data
+        $validated = $request->validate([
+            'user_id' => 'required|integer|exists:user,user_id',
+            'question_id' => 'nullable|integer|exists:question,question_id',
+            'answer_id' => 'nullable|integer|exists:answer,answer_id',
+            'responder_id' => 'required|integer|exists:user,user_id',
+            'message' => 'required|string|max:100',
+        ]);
+
+        // Create the notification
+        $notification = Notification::create([
+            'user_id' => $validated['user_id'],
+            'question_id' => $validated['question_id'] ?? null,
+            'answer_id' => $validated['answer_id'] ?? null,
+            'responder_id' => $validated['responder_id'],
+            'created_at' => now(),
+            'is_read' => false, // Default value
+            'message' => $validated['message'],
+        ]);
+
+        // Return a response
+        return response()->json([
+            'success' => true,
+            'message' => 'Notification created successfully.',
+            'data' => $notification,
+        ], 201);
+    }
 }

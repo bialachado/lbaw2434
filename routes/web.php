@@ -203,4 +203,6 @@ Route::get('/password/reset', [ForgotPasswordController::class, 'showLinkRequest
 Route::post('/password/email', [ForgotPasswordController::class, 'sendResetLinkEmail'])->name('password.email');
 
 
+Route::post('/notifications', [NotificationController::class, 'store']);
+Route::post('/notifications/create', [NotificationController::class, 'store']);
 

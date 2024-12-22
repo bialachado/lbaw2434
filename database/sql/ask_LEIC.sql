@@ -159,8 +159,9 @@ CREATE TABLE notification ( -- R12
     answer_id INT,                              
     responder_id INT NOT NULL,                  
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,      
-    is_read BOOLEAN DEFAULT FALSE,              
-    
+    is_read BOOLEAN DEFAULT FALSE,
+    message TEXT CHECK(LENGTH(message) <= 100),        
+
     -- Restrições e relações
     FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id),      
     FOREIGN KEY (question_id) REFERENCES askLeic.question(question_id), 

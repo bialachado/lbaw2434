@@ -18,7 +18,8 @@ class VoteController extends Controller
      */
     public function createVoteQuestion(Request $request, $questionId)
     {
-        $user = auth()->user();
+        //$user = auth()->user();
+        $user = \App\Models\User::find(11);
 
         // Validação do tipo de voto
         $request->validate([
@@ -31,8 +32,8 @@ class VoteController extends Controller
         // Verificar se já votou nesta questão
         $existingVote = Vote::where('user_id', $user->user_id)
                             ->whereHas('questions', function ($query) use ($questionId) {
-                                $query->where('question_id', $questionId);
-                            })->first();
+                                $query->where('vote_on_question.question_id', $questionId);
+                            })->exists();
 
         if ($existingVote) {
             return response()->json(['message' => 'You have already voted on this question.'], 400);
@@ -49,6 +50,17 @@ class VoteController extends Controller
             'vote_id' => $vote->vote_id,
             'question_id' => $question->question_id,
         ]);
+
+        if ($question->author_id != $user->user_id) { 
+            Notification::create([
+                'user_id' => $question->author_id,
+                'question_id' => $question->question_id,
+                'responder_id' => $user->user_id, 
+                'created_at' => now(),
+                'is_read' => false,
+                'message' => "Some one has voted on your question",
+            ]);
+        }
 
         return response()->json(['message' => 'Vote successfully created and linked to the question.'], 201);
     }

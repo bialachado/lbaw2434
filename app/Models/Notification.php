@@ -4,9 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\Pivot;
 
-class Notification extends Pivot
+class Notification extends Model
 {
     use HasFactory;
 
@@ -53,12 +52,5 @@ class Notification extends Pivot
     return $this->belongsTo(User::class, 'responder_id', 'user_id');
 }
 
-    public function getMessageAttribute()
-{
-    if (str_contains($this->message, 'votou')) {
-        return $this->responder->name . ' votou na sua pergunta "' . $this->question->title . '"';
-    } else {
-        return $this->responder->name . ' respondeu à sua pergunta "' . $this->question->title . '"';
-    }
-}
+    
 }
