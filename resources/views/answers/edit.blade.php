@@ -42,12 +42,12 @@ textarea.form-control {
 }
 
 textarea.form-control:focus {
-    border-color: #8C0000; /* Cor de foco */
+    border-color: #8C0000; 
     outline: none;
 }
 
 button.btn {
-    background-color: #8C0000; /* Cor do botão */
+    background-color: #8C0000;
     color: white;
     border: none;
     padding: 12px 20px;
@@ -55,15 +55,15 @@ button.btn {
     font-size: 1.1em;
     cursor: pointer;
     transition: background-color 0.3s ease;
-    width: 100%; /* Botão ocupa toda a largura do formulário */
+    width: 100%; 
 }
 
 button.btn:hover {
-    background-color: #A70000; /* Cor do botão no hover (tom mais claro de vermelho) */
+    background-color: #A70000; 
 }
 
 button.btn:focus {
-    outline: none; /* Remove o contorno ao clicar */
+    outline: none; 
 }
 
 </style>

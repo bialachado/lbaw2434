@@ -55,7 +55,7 @@
     </div>
 @else
     <script>
-        window.location.href = "{{ route('home') }}"; // redirect to a route
+        window.location.href = "{{ route('home') }}"; 
     </script>
 @endif
 @endsection

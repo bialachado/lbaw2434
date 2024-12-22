@@ -12,7 +12,7 @@
     }
 
     .contact-header h1 {
-        font-size: 3.5rem; /* Increased font size */
+        font-size: 3.5rem; 
         color: #8B0000;
         text-align: center;
         margin-bottom: 25px;
@@ -20,8 +20,8 @@
     }
 
     .contact-details {
-        font-size: 1.6rem; /* Increased font size */
-        line-height: 2.2; /* Adjusted line height */
+        font-size: 1.6rem; 
+        line-height: 2.2; 
         color: #555;
         text-align: center;
     }
@@ -30,7 +30,7 @@
         color: #8B0000;
         text-decoration: none;
         font-weight: bold;
-        font-size: 1.8rem; /* Increased font size for links */
+        font-size: 1.8rem; 
     }
 
     .contact-details a:hover {
@@ -45,7 +45,7 @@
     }
 
     .social-icons i {
-        font-size: 3rem; /* Increased icon size */
+        font-size: 3rem; 
         color: #8B0000;
         transition: color 0.3s ease-in-out;
     }

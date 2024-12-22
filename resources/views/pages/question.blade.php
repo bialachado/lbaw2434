@@ -5,7 +5,6 @@
 <head>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
 
-    <!-- Then load your custom script -->
     <script src="{{ asset('js/confirm.js') }}"></script>
     <script src="{{ asset('js/followQuestion.js') }}"></script>
     <script src="{{ asset('js/voteQuestion.js') }}"></script>
@@ -45,7 +44,6 @@
             </ul>
         </div>
     @endif
-    <!-- Follow/Unfollow Button -->
     @auth
         <div id="follow-question-container-{{ $question->question_id }}">
             @if (auth()->user()->followedQuestions->contains($question->question_id))
@@ -59,20 +57,15 @@
             @endif
         </div>
     @endauth
-
-    <!-- Votação -->
     @auth
         <div class="vote-buttons mr-3">
-            <!-- Upvote -->
             <button class="btn btn-success vote-btn" data-vote="1" data-question-id="{{ $question->question_id }}">
                 <i class="fas fa-thumbs-up"></i> <span
                     id="upvotes-{{ $question->question_id }}">{{ $question->upvotesCount() }}</span>
             </button>
 
-
-            <!-- Downvote -->
             <button class="btn btn-danger vote-btn" data-vote="0" data-question-id="{{ $question->question_id }}">
-            <i class="fas fa-thumbs-down"></i> <span
+                <i class="fas fa-thumbs-down"></i> <span
                     id="downvotes-{{ $question->question_id }}">{{ $question->downvotesCount() }}</span>
             </button>
         </div>
@@ -88,15 +81,12 @@
 
                 <div id="container-answer-aa">
                     <div id="likes-div">
-
-                        <!-- Upvote -->
                         <button class="btn btn-success btn-sm answer-vote-btn" data-answer-id="{{ $answer->answer_id }}"
                             data-vote-type="1" id="like-answers">
                             <i class="fas fa-thumbs-up"></i>
                             <span id="upvotes-answer-{{ $answer->answer_id }}">{{ $answer->upvotesCount() }}</span>
                         </button>
 
-                        <!-- Downvote -->
                         <button class="btn btn-danger btn-sm answer-vote-btn" data-answer-id="{{ $answer->answer_id }}"
                             data-vote-type="0" id="dislike-answers">
                             <i class="fas fa-thumbs-down"></i>
@@ -122,11 +112,11 @@
                         @endif
 
                         <small>
-                        @if ($answer->edited_date)
-                            Edited by
-                        @else
-                            Posted by
-                        @endif
+                            @if ($answer->edited_date)
+                                Edited by
+                            @else
+                                Posted by
+                            @endif
                             <a href="{{ route('userProfile', parameters: $answer->author->user_id) }}">
                                 {{ $answer->author->first_name }} {{ $answer->author->last_name }}
                             </a>
@@ -135,7 +125,6 @@
                         </small>
 
                         @auth
-                            <!-- Botão de Editar Resposta -->
                             @if(auth()->id() == $answer->author->user_id && !$answer->isVerified())
                                 <form action="{{ route('answers.edit', $answer->answer_id) }}" method="GET" style="display:inline;">
                                     @csrf
@@ -145,8 +134,6 @@
                                 </form>
 
                             @endif
-
-                            <!-- Botão de Deletar Resposta -->
                             @if((auth()->id() == $answer->author->user_id && !$answer->isVerified()) || (auth()->user()->isModerator() || auth()->user()->isAdmin()))
                                 <form action="{{ route('answers.delete', $answer->answer_id) }}" method="POST" style="display:inline;"
                                     class="delete-answer-form">
@@ -165,13 +152,9 @@
                             <span class="toggle-icon"><i class="fa fa-chevron-down"></i></span>
                             <span class="reply-count">{{ $answer->getReplyCount() }} replies</span>
                         </button>
-
-                        <!-- Tem se esar aqui  se nao o htl que tem n da load corretamente -->
                         <script>
                             document.addEventListener('DOMContentLoaded', function () {
-                                // Toggle replies logic
                                 document.querySelectorAll('.toggle-replies').forEach(button => {
-                                    // Avoid duplicate listeners
                                     if (button.dataset.initialized) return;
                                     button.dataset.initialized = true;
 
@@ -181,64 +164,54 @@
                                         const icon = this.querySelector('.toggle-icon i');
                                         const replyCount = this.querySelector('.reply-count');
 
-                                        // Check if replies are already loaded
                                         if (!answerElement.classList.contains('loaded')) {
                                             fetch(`/answers/${answerId}/replies`)
                                                 .then(response => response.json())
                                                 .then(replies => {
                                                     if (replies.length > 0) {
                                                         replies.forEach(reply => {
-                                                            // Check if the reply is already appended
                                                             if (!answerElement.querySelector(`[data-reply-id="${reply.answer_id}"]`)) {
                                                                 const replyHtml = `
-                                                            <div class="reply" data-reply-id="${reply.answer_id}" style="margin-bottom: 10px;">
-                                                                <p>${reply.content || 'No content available'}</p>
-                                                                <small>
-                                                                    Posted by 
-                                                                    ${reply.author ? `
-                                                                        <a href="/userProfile/${reply.author.user_id}">
-                                                                            ${reply.author.first_name || 'Unknown'} ${reply.author.last_name || ''}
-                                                                        </a>` : 'Unknown Author'}
-                                                                    on ${reply.created_date ? new Date(reply.created_date.replace(' ', 'T')).toLocaleDateString('en-US', {
+                                                                    <div class="reply" data-reply-id="${reply.answer_id}" style="margin-bottom: 10px;">
+                                                                        <p>${reply.content || 'No content available'}</p>
+                                                                        <small>
+                                                                            Posted by 
+                                                                            ${reply.author ? `
+                                                                                <a href="/userProfile/${reply.author.user_id}">
+                                                                                    ${reply.author.first_name || 'Unknown'} ${reply.author.last_name || ''}
+                                                                                </a>` : 'Unknown Author'}
+                                                                            on ${reply.created_date ? new Date(reply.created_date.replace(' ', 'T')).toLocaleDateString('en-US', {
                                                                     month: 'short', day: 'numeric', year: 'numeric'
                                                                 }) : 'Date not available'}
-                                                                </small>
-                                                            </div>`;
+                                                                        </small>
+                                                                    </div>`;
                                                                 answerElement.insertAdjacentHTML('beforeend', replyHtml);
                                                             }
                                                         });
                                                     } else {
-                                                        // Display message if no replies exist
                                                         if (!answerElement.querySelector('.no-replies-message')) {
                                                             answerElement.insertAdjacentHTML('beforeend', '<p class="no-replies-message">No replies yet.</p>');
                                                         }
                                                     }
-
-                                                    // Add reply form only if it doesn't already exist
                                                     if (!answerElement.querySelector('.reply-form')) {
                                                         const replyFormHtml = `
-                                                    @auth
-                                                        <form class="reply-form" data-answer-id="${answerId}" method="POST" action="{{ route('answers.reply', $answer->answer_id) }}">
-                                                            @csrf
-                                                            <textarea name="content" rows="4" placeholder="Write your reply..." required></textarea>
-                                                            <button type="submit">Submit Reply</button>
-                                                        </form>
-                                                        <p class="success-message" style="color: green; display: none;">Your reply has been posted!</p>
-                                                    @else
-                                                        <p>Please <a href="{{ route('login') }}">login</a> to add a reply.</p>
-                                                    @endauth`;
+                                                            @auth
+                                                                <form class="reply-form" data-answer-id="${answerId}" method="POST" action="{{ route('answers.reply', $answer->answer_id) }}">
+                                                                    @csrf
+                                                                    <textarea name="content" rows="4" placeholder="Write your reply..." required></textarea>
+                                                                    <button type="submit">Submit Reply</button>
+                                                                </form>
+                                                                <p class="success-message" style="color: green; display: none;">Your reply has been posted!</p>
+                                                            @else
+                                                                <p>Please <a href="{{ route('login') }}">login</a> to add a reply.</p>
+                                                            @endauth`;
                                                         answerElement.insertAdjacentHTML('beforeend', replyFormHtml);
                                                     }
 
-                                                    // Mark the answer as having loaded replies
                                                     answerElement.classList.add('loaded');
-
-                                                    // Update the toggle icon and text
                                                     icon.classList.remove('fa-chevron-down');
                                                     icon.classList.add('fa-chevron-up');
                                                     replyCount.textContent = `${replies.length} replies`;
-
-                                                    // Attach event listener for the reply form
                                                     const replyForm = answerElement.querySelector('.reply-form');
                                                     if (replyForm) {
                                                         replyForm.addEventListener('submit', function (e) {
@@ -287,22 +260,22 @@
                                         .then(data => {
                                             if (data.success) {
                                                 const replyHtml = `
-                                            <div class="reply" data-reply-id="${data.reply.answer_id}" style="margin-bottom: 10px;">
-                                                <p>${data.reply.content || 'No content available'}</p>
-                                                <small>
-                                                    Posted by 
-                                                    ${data.reply.author ? `
-                                                        <a href="/userProfile/${data.reply.author.user_id}">
-                                                            ${data.reply.author.first_name || 'Unknown'} ${data.reply.author.last_name || ''}
-                                                        </a>` : 'Unknown Author'}
-                                                    on ${data.reply.created_date ? new Date(data.reply.created_date.replace(' ', 'T')).toLocaleDateString('en-US', {
+                                                    <div class="reply" data-reply-id="${data.reply.answer_id}" style="margin-bottom: 10px;">
+                                                        <p>${data.reply.content || 'No content available'}</p>
+                                                        <small>
+                                                            Posted by 
+                                                            ${data.reply.author ? `
+                                                                <a href="/userProfile/${data.reply.author.user_id}">
+                                                                    ${data.reply.author.first_name || 'Unknown'} ${data.reply.author.last_name || ''}
+                                                                </a>` : 'Unknown Author'}
+                                                            on ${data.reply.created_date ? new Date(data.reply.created_date.replace(' ', 'T')).toLocaleDateString('en-US', {
                                                     month: 'short', day: 'numeric', year: 'numeric'
                                                 }) : 'Date not available'}
-                                                </small>
-                                            </div>`;
+                                                        </small>
+                                                    </div>`;
                                                 form.insertAdjacentHTML('beforebegin', replyHtml);
                                                 form.reset(); // Clear the form
-                                                form.nextElementSibling.style.display = 'block'; // Show success message
+                                                form.nextElementSibling.style.display = 'block';
 
                                                 const currentCount = parseInt(replyCountElement.textContent) || 0;
                                                 replyCountElement.textContent = `${currentCount + 1} replies`;
@@ -323,7 +296,6 @@
             @endforeach
         @endif
 
-        <!-- Add Answer Form -->
         <div class="add-answer">
             @auth
                 <form method="POST" action="{{ url('/questions/' . $question->question_id) }}">
@@ -339,7 +311,6 @@
             @endauth
         </div>
 
-        <!-- Edit and Delete Buttons -->
         @auth
             @if ($question->author_id === auth()->user()->user_id || auth()->user()->isModerator() || auth()->user()->isAdmin())
                 <form action="{{ route('questions.edit', $question->question_id) }}" method="GET" style="display: inline;">
@@ -351,8 +322,6 @@
                 <button class="btn btn-danger" id="lower-b" type="button" onclick="event.preventDefault(); openModal()">
                     Delete Question
                 </button>
-
-                <!-- Hidden Form for Deletion -->
                 <form action="{{ route('questions.delete', $question->question_id) }}" method="POST" id="lower-a"
                     style="display: none;" id="deleteForm">
                     @csrf
@@ -362,7 +331,6 @@
         @endauth
     </div>
 
-    <!-- Custom Modal -->
     <div id="deleteModal" class="modal">
         <div class="modal-content">
             <h2>Are you sure?</h2>

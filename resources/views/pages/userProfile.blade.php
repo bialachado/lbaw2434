@@ -5,16 +5,10 @@
 
 @section('content')
 
-<!-- CSS do perfil -->
 <link rel="stylesheet" href="{{ asset('css/profile.css') }}">
 <script src="{{ asset('js/delete-answer.js') }}"></script>
 <div class="user-profile-container">
     <h1 class="profile-title">{{ $title }}</h1>
-
-
-
-
-    <!-- My Info Section -->
     <div class="container-box">
         <h2>
             @if(auth()->id() == $user->user_id)
@@ -31,7 +25,7 @@
             <div id="info-user">
                 <p>
                     <strong>Name:</strong> {{ $user->first_name ?? 'N/A' }} {{ $user->last_name ?? 'N/A' }}
-                    @if($user->isVerified())  <!-- Check if the user is verified -->
+                    @if($user->isVerified())  
                         <i class="fas fa-check-circle" style="color: 8C0000;"></i>
                     @endif
                 </p>
@@ -40,9 +34,8 @@
                 </p>
                 <p><strong>Email:</strong> {{ $user->email ?? 'N/A' }}</p>
                 
-                <!-- Retrieve degree and school from the VerifiedUser table -->
                 @php
-                    $verifiedUser = $user->verifiedUser;  // Assuming the relationship is defined
+                    $verifiedUser = $user->verifiedUser; 
                 @endphp
 
                 @if($verifiedUser && $verifiedUser->status !== null && $verifiedUser->status == true)
@@ -53,9 +46,6 @@
             </div>  
         </div>
 
-
-
-                <!-- Show these buttons only if the logged-in user is viewing their own profile -->
                 @if(auth()->id() == $user->user_id)
 
                 <button type="button" class="btn btn-primary open-modal" data-modal-id="changeImageModal">
@@ -105,8 +95,6 @@
                             </div>
                         </div>
                         
-
-                    <!-- Button to Launch Edit Profile and Change Password Modal -->
                     <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#editProfileModal">
                         Edit Profile / Change Password
                     </button>
@@ -122,8 +110,6 @@
                                         <span aria-hidden="true">&times;</span>
                                     </button>
                                 </div>
-
-                                <!-- Modal Body -->
                                 <div class="modal-body">
                                     <!-- Edit Profile Form -->
                                     <form method="POST" action="{{ route('user.update', ['id' => $user->user_id]) }}">
@@ -230,7 +216,6 @@
 
                                     <hr>
 
-                                    <!-- Change Password Form -->
                                     <form method="POST" action="{{ route('password.update', ['id' => $user->user_id]) }}">
                                         @csrf
                                         @method('PUT')
@@ -274,20 +259,12 @@
                                         <button type="submit" class="btn btn-primary">Change Password</button>
                                     </form>
                                 </div>
-
-                                <!-- Modal Footer -->
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                                 </div>
                             </div>
                         </div>
                     </div>
-
-
-
-
-
-                    <!-- DELETE ACCOUNT Modal -->
                     <div class="modal fade" id="deleteAccoutModal" tabindex="-1" role="dialog" aria-labelledby="deleteAccoutModalLabel"
                         aria-hidden="true">
                         <div class="modal-dialog" role="document">
@@ -322,8 +299,6 @@
                         @endif
                 </div>
 
-
-                <!-- Followed Tags Section -->
                 @if(auth()->id() == $user->user_id)
                 <div class="container-box">
                     <h2>
@@ -342,7 +317,6 @@
                         <p>You're not currently following any tags!</p>
                     @endforelse
 
-                    <!-- Button to Add Tags -->
                     @if(auth()->id() == $user->user_id)
                         <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addTagModal">
                             +
@@ -350,8 +324,6 @@
                     @endif
                 </div>
                 @endif
-
-                <!-- Modal for Adding Tags -->
                 <div class="modal fade" id="addTagModal" tabindex="-1" role="dialog" aria-labelledby="addTagModalTitle"
                     aria-hidden="true">
                     <div class="modal-dialog modal-dialog-centered" role="document">
@@ -398,15 +370,12 @@
 
                     @forelse ($user->followedQuestions as $question)
                         <div class="question-item">
-                            <!-- Título da Pergunta -->
                             <a href="{{ url('/questions/' . $question->question_id) }}" class="question-link">
                                 <h3 class="question-title">{{ $question->title }}</h3>
                             </a>
-                            <!-- Trecho do conteúdo da pergunta -->
                             <p class="question-snippet">
                                 {{ Str::limit($question->content, 100) }}
                             </p>
-                            <!-- Metadados da pergunta -->
                             <small class="question-meta">
                                 Posted by 
                                 <a href="{{ route('userProfile', $question->author->user_id) }}">
@@ -428,7 +397,6 @@
                 </div>
                 @endif
 
-                <!-- My Badges Section -->
                 <div class="container-box">
                     <h2>
                         @if(auth()->id() == $user->user_id)
@@ -460,8 +428,6 @@
                         </p>
                     @endif
                 </div>
-
-                <!-- My Questions Section -->
                 <div class="container-box">
                     <h2>
                         @if(auth()->id() == $user->user_id)
@@ -491,10 +457,6 @@
                         <p>You haven't posted any questions yet.</p>
                     @endforelse
                 </div>
-
-
-
-
                 <div class="container-box">
                     <h2>
                         @if(auth()->id() == $user->user_id)
@@ -551,11 +513,7 @@
                         @endif
 
                     </button>
-                    <!-- User is verified, do not show the button -->
                 @endif
-
-
-                <!-- Modal for applying for verification -->
                 <div class="modal fade" id="verificationModal" tabindex="-1" role="dialog" aria-labelledby="verificationModalLabel"
                     aria-hidden="true">
                     <div class="modal-dialog" role="document">
@@ -604,15 +562,10 @@
                         </div>
                     </div>
                 </div>
-
-
-
                 </div>
 
-                <!-- Scripts Necessários -->
                 <script>
                     document.addEventListener('DOMContentLoaded', () => {
-                        // Inicializar Tooltips
                         const tooltips = document.querySelectorAll('[data-toggle="tooltip"]');
                         tooltips.forEach(tooltip => {
                             tooltip.addEventListener('mouseover', function () {
@@ -624,7 +577,6 @@
 
                                     document.body.appendChild(tooltipElement);
 
-                                    // Posicionar o tooltip
                                     const rect = this.getBoundingClientRect();
                                     tooltipElement.style.left = rect.left + window.scrollX + 'px';
                                     tooltipElement.style.top = rect.top + window.scrollY - tooltipElement.offsetHeight - 5 + 'px';
@@ -636,12 +588,10 @@
                             });
                         });
 
-                        // Inicializar Modais
                         const openModalButtons = document.querySelectorAll('.open-modal, [data-toggle="modal"]');
                         const closeModalButtons = document.querySelectorAll('[data-dismiss="modal"]');
                         const modals = document.querySelectorAll('.modal');
 
-                        // Abrir Modal
                         openModalButtons.forEach(button => {
                             button.addEventListener('click', function () {
                                 const modalId = this.getAttribute('data-target') || this.getAttribute('data-modal-id');
@@ -650,12 +600,11 @@
                                     modal.style.display = 'block';
                                     modal.setAttribute('aria-hidden', 'false'); 
                                     modal.classList.add('show'); 
-                                    document.body.classList.add('modal-open'); // Remove scroll do fundo
+                                    document.body.classList.add('modal-open');
                                 }
                             });
                         });
 
-                        // Fechar Modal
                         closeModalButtons.forEach(button => {
                             button.addEventListener('click', function () {
                                 const modal = this.closest('.modal');
@@ -668,7 +617,6 @@
                             });
                         });
 
-                        // Fechar Modal ao clicar fora
                         window.addEventListener('click', event => {
                             modals.forEach(modal => {
                                 if (event.target === modal) {
@@ -684,7 +632,7 @@
 //
                 document.addEventListener('DOMContentLoaded', function () {
                         @if ($errors->any())
-                            const modalId = '#editProfileModal'; // ID do modal que você deseja reabrir
+                            const modalId = '#editProfileModal';
                             const modal = document.querySelector(modalId);
                             if (modal) {
                                 modal.style.display = 'block';

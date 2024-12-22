@@ -26,8 +26,6 @@
 
 
     <script type="text/javascript">
-        // Fix for Firefox autofocus CSS bug
-        // See: http://stackoverflow.com/questions/18943276/html-5-autofocus-messes-up-css-loading/18945951#18945951
     </script>
     <script type="text/javascript" src={{ url('js/app.js') }} defer>
     </script>
@@ -55,7 +53,7 @@
 
             <div class="header-right">
                 @if (Auth::check())
-                                <!-- Dropdown menu -->
+                         
                                 <div class="user-dropdown">
                                     <span class="user-icon" onclick="toggleDropdown()">
                                         <i class="fas fa-user"></i>
@@ -69,8 +67,7 @@
                                     </div>
                                 </div>
 
-                                <!-- Notifications -->
-                                <!-- Notifications Dropdown -->
+
                                 <div class="notifications-dropdown">
                                     <span class="notifications-icon" onclick="toggleDropdown('notificationsDropdown')">
                                         <i class="fas fa-bell"></i>
@@ -124,8 +121,6 @@
                                                     @endif
                                                 @endforeach
                                             </ul>
-
-                                            <!-- Botão para ver todas as notificações -->
                                             <div class="text-center mt-2">
                                                 <a href="{{ route('notifications.index') }}" class="btn btn-link btn-sm">
                                                     All notifications
@@ -165,19 +160,17 @@
 
     <script>
         function toggleDropdown(dropdownId) {
-            // Fecha todas as dropdowns
+
             document.querySelectorAll('.dropdown-content').forEach(function (dropdown) {
                 dropdown.style.display = 'none';
             });
 
-            // Abre a dropdown específica
             const dropdown = document.getElementById(dropdownId);
             if (dropdown) {
                 dropdown.style.display = (dropdown.style.display === 'block') ? 'none' : 'block';
             }
         }
 
-        // Fecha dropdowns ao clicar fora
         window.onclick = function (event) {
             if (!event.target.matches('.user-icon, .notifications-icon, .user-icon *, .notifications-icon *')) {
                 document.querySelectorAll('.dropdown-content').forEach(function (dropdown) {

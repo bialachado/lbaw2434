@@ -8,7 +8,6 @@
 <div class="container">
     <h1>Search Results for "{{ $search }}"</h1>
 
-    <!-- Filter Buttons -->
     <div class="filter-buttons">
         <a href="{{ route('search') }}?search={{ $search }}&filter=all"
             class="btn {{ $filter == 'all' ? 'active' : '' }}">All</a>
@@ -23,7 +22,6 @@
 
     <div id="content">
         <div class="result-columns">
-            <!-- Questions Column -->
             <div class="column">
                 @if($filter == 'all' || $filter == 'questions' || $filter == 'verified_answers')
                     <h3>
@@ -45,14 +43,11 @@
                                             <span>{{ $tag->acronym }} ({{ $tag->full_name }})</span>
                                         @endforeach
                                     </div>
-
-                                    <!-- Display Question -->
                                     <a href="{{ route('question.show', $question) }}">
                                         <h3>{{ $question->title }}</h3>
                                     </a>
                                     <p>{{ Str::limit($question->content, 100) }}</p>
 
-                                    <!-- Display author and created date -->
                                     <small>Posted by
                                         {{ $question->author->name }}
                                         on
@@ -65,8 +60,6 @@
                     @endif
                 @endif
             </div>
-
-            <!-- Users Column -->
             <div class="column">
                 @if($filter == 'all' || $filter == 'users')
                     <h3>Users</h3>

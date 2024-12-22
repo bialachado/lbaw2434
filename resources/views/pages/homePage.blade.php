@@ -3,17 +3,13 @@
 @section('content')
 
 
-
-<!-- CSS  -->
 <head>
     
     <link href="{{ url('css/homePage.css') }}" rel="stylesheet">
     <script src="{{ asset('js/morequestions.js') }}"></script>
 </head>
 
-<!-- HTML -->
 <div class="container">
-    <!-- Tags Column -->
     <div class="tags-column">
         <h3>Explore Tags</h3>
         <ul>
@@ -22,22 +18,15 @@
             @endforeach
         </ul>
     </div>
-
-    <!-- Questions Column -->
     <div class="questions-column">
-        <!-- Navigation Tabs -->
         <div class="nav-tabs">
             <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home Page</a>
             @auth
             <a href="{{ route('myFeed') }}" class="{{ request()->routeIs('myFeed') ? 'active' : '' }}">My Feed</a>
             @endauth
         </div>
-
-        <!-- Buttons Section -->
         <div class="buttons-section">
-            <!-- Button to trigger the modal -->
             <a href="#" class="btn btn-bordeaux" data-toggle="modal" data-target="#exampleModalCenter">Filter By Tag</a>
-            <!-- Button to create a new question -->
             @auth
             <a href="{{ route('questions.create') }}"  class="btn btn-bordeaux floating-button">New Question</a>
             @if (auth()->user()->isAdmin())
@@ -58,8 +47,6 @@
             @endauth
         </div>
 
-
-        <!-- Sorting Section -->
         <div class="sorting-section">
             <form method="GET" action="{{ route('home') }}">
                 <label for="sort">Sort By:</label>
@@ -71,9 +58,6 @@
         </div>
 
 
-
-        <!-- Modal HTML -->
-       <!-- Modal HTML -->
             <div class="modal" id="exampleModalCenter" style="display: none;">
                 <div class="modal-dialog modal-dialog-centered">
                     <div class="modal-content">
@@ -110,8 +94,6 @@
                     </div>
                 </div>
             </div>
-
-        <!-- Questions -->
         <div class="questions">
     @if ($latestQuestions->isEmpty())
     <p>No questions available at the moment.</p>
@@ -119,13 +101,11 @@
     <ul id="question-list">
         @foreach ($latestQuestions as $question)
         <li>
-            <!-- Display Tags -->
             <div class="tags">
                 @foreach ($question->tags as $tag)
                 <span>{{ $tag->acronym }} ({{ $tag->full_name }})</span>
                 @endforeach
             </div>
-            <!-- Display Question -->
             <a href="{{ url('/questions/' . $question->question_id) }}">
                 <h3>{{ $question->title }}</h3>
             </a>
@@ -147,27 +127,22 @@
     </div>
 </div>
 <script>
-    // Selecionar elementos do modal
     const modal = document.getElementById('exampleModalCenter');
     const openModalButtons = document.querySelectorAll('[data-toggle="modal"]');
     const closeModalButtons = document.querySelectorAll('.close-modal');
 
-    // Abrir o modal
     openModalButtons.forEach(button => {
         button.addEventListener('click', (event) => {
             event.preventDefault();
             modal.style.display = 'block';
         });
     });
-
-    // Fechar o modal
     closeModalButtons.forEach(button => {
         button.addEventListener('click', () => {
             modal.style.display = 'none';
         });
     });
 
-    // Fechar o modal ao clicar fora
     window.addEventListener('click', (event) => {
         if (event.target === modal) {
             modal.style.display = 'none';

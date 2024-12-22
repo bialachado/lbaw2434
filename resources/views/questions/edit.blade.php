@@ -9,7 +9,6 @@
         @csrf
         @method('PUT')
 
-        <!-- Título -->
         <div class="form-group">
             <label for="title">Title</label>
             <input 
@@ -23,8 +22,6 @@
                 <div class="invalid-feedback">{{ $message }}</div>
             @enderror
         </div>
-
-        <!-- Conteúdo -->
         <div class="form-group">
             <label for="content">Content</label>
             <textarea 
@@ -38,7 +35,6 @@
             @enderror
         </div>
 
-        <!-- Tags -->
         <div class="form-group">
             <label for="tags">Tags</label>
             <div class="tags-checkboxes">
@@ -61,8 +57,6 @@
                 @enderror
             </div>
         </div>
-
-        <!-- Botões -->
         <button type="submit" class="btn btn-primary">Save Changes</button>
         <a href="{{ route('question.show', $question->question_id) }}" class="btn btn-secondary">Cancel</a>
     </form>

@@ -90,7 +90,7 @@ VALUES
 ('dani.g', 'Daniel', 'Gama', 'dani.gama@example.com', 'DaniG@2024', 'Entusiasta de UX/UI e design de interação.','profile_pictures/7q8OoIMKQPTfsmgx0ypnYXtPkgWtbiEy6AhbPoOZ.jpg'),
 ('eloisa.b', 'Eloisa', 'Barros', 'eloisa.barros@example.com', 'Eloisa$1234', 'Estudante de L.EIC apaixonada por inovação.','profile_pictures/7q8OoIMKQPTfsmgx0ypnYXtPkgWtbiEy6AhbPoOZ.jpg'),
 ('fiona.d', 'Fiona', 'Duarte', 'fiona.duarte@example.com', '$2y$10$dBFeAuWUibrrLrNxntMZreqA0z46cMpFMNeMH9EnQ5oDxG0ZTgPxa', 'Interesse em big data e análise de dados.','profile_pictures/7q8OoIMKQPTfsmgx0ypnYXtPkgWtbiEy6AhbPoOZ.jpg'),
-('gilda.m', 'Gilda', 'Melo', 'gilda.melo@example.com', '', 'Focada em tecnologias emergentes e engenharia de software.','profile_pictures/7q8OoIMKQPTfsmgx0ypnYXtPkgWtbiEy6AhbPoOZ.jpg'),
+('gilda.m', 'Gilda', 'Melo', 'gilda.melo@example.com','$2y$10$dBFeAuWUibrrLrNxntMZreqA0z46cMpFMNeMH9EnQ5oDxG0ZTgPxa', 'Focada em tecnologias emergentes e engenharia de software.','profile_pictures/7q8OoIMKQPTfsmgx0ypnYXtPkgWtbiEy6AhbPoOZ.jpg'),
 ('hilary.p', 'Hilary', 'Pinto', 'hilary.pinto@example.com', 'H!laryP@2024', 'Entusiasta do desenvolvimento de jogos e animação.','profile_pictures/7q8OoIMKQPTfsmgx0ypnYXtPkgWtbiEy6AhbPoOZ.jpg'),
 ('ivan.n', 'Ivan', 'Nunes', 'ivan.nunes@example.com', 'IvanN@2024', 'Estudante de L.EIC com foco em IA.','profile_pictures/7q8OoIMKQPTfsmgx0ypnYXtPkgWtbiEy6AhbPoOZ.jpg'),
 ('joaquim.r', 'Joaquim', 'Reis', 'joaquim.reis@example.com', 'Jo@quimR2024', 'Interesse em engenharia de software e IoT.','profile_pictures/7q8OoIMKQPTfsmgx0ypnYXtPkgWtbiEy6AhbPoOZ.jpg'),

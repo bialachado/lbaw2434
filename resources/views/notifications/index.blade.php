@@ -23,8 +23,6 @@
                     <br>
                     <small>{{ $notification->created_at->diffForHumans() }}</small>
                 </div>
-
-                <!-- Botão para marcar como lida -->
                 <div class="notification-item">
                     <button class="notification-mark-read btn btn-primary btn-sm {{ $notification->is_read ? 'd-none' : '' }}"
                         data-id="{{ $notification->notification_id }}">
@@ -56,13 +54,11 @@
                                     .then(response => response.json())
                                     .then(data => {
                                         if (data.success) {
-                                            // Ensure that the notification stays in the DOM
-                                            // Disable the button and change it to "Read"
+                                        
                                             button.classList.remove('btn-primary');
                                             button.classList.add('btn-success', 'disabled');
                                             button.textContent = 'Read';
 
-                                            // Show the checkmark icon
                                             icon.classList.remove('d-none');
                                             icon.classList.add('text-success');
                                         } else {
@@ -81,11 +77,10 @@
     </ul>
 @endif
 
-<!-- Botão para marcar todas como lidas -->
 <button id="mark-all-read" class="btn btn-secondary mt-3">Mark all as read</button>
 
 <script>
-    // Lógica para marcar uma notificação como lida
+
     document.querySelectorAll('.notification-mark-read').forEach(button => {
         button.addEventListener('click', () => {
             const notificationId = button.getAttribute('data-id');
@@ -102,7 +97,7 @@
         });
     });
 
-    // Lógica para marcar todas como lidas
+
     document.getElementById('mark-all-read').addEventListener('click', () => {
         fetch('/notifications/read-all', {
             method: 'POST',

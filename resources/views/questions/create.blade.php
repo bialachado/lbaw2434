@@ -8,7 +8,6 @@
     <form action="{{ route('questions.store') }}" method="POST">
         @csrf
 
-        <!-- Tags -->
         <div class="form-group mb-3">
             <label for="tags">Tags (Select between 1 and 5)</label>
             <div id="tags-container">
@@ -32,8 +31,6 @@
             @enderror
         </div>
 
-
-        <!-- Título -->
         <div class="form-group mb-3">
             <label for="title">Question Title</label>
             <input 
@@ -50,8 +47,6 @@
             </div>
             @enderror
         </div>
-
-        <!-- Conteúdo -->
         <div class="form-group mb-3">
             <label for="content">Question Content</label>
             <textarea 
@@ -67,7 +62,6 @@
             @enderror
         </div>
 
-        <!-- Botão de enviar -->
         <button type="submit" class="btn btn-primary">Criar Pergunta</button>
     </form>
 </div>
@@ -75,20 +69,16 @@
 @endsection
 
 @section('scripts')
-    <!-- Adicione aqui o script para o editor de texto -->
     <script src="https://cdn.ckeditor.com/4.20.0/standard/ckeditor.js"></script>
     <script>
-        // Inicializar o CKEditor no campo de texto
         CKEDITOR.replace('content');
-
-        // Limitar a seleção de tags entre 1 e 5
         const tagCheckboxes = document.querySelectorAll('.tag-checkbox');
         tagCheckboxes.forEach(checkbox => {
             checkbox.addEventListener('change', () => {
                 const selectedTags = Array.from(tagCheckboxes).filter(cb => cb.checked);
                 if (selectedTags.length > 5) {
                     alert('You can only select 5 tags per question!');
-                    checkbox.checked = false; // Desmarca a última tag
+                    checkbox.checked = false; 
                 } else if (selectedTags.length === 0) {
                     alert('You must select at least 1 tag for this question!');
                 }

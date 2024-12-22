@@ -18,16 +18,13 @@
 </style>
 
 @if (auth()->user() && auth()->user()->isAdmin())
-    <!-- New user Modal button -->
     <div id="userAdministrationDiv">
         <h1>{{$title}}</h1>
-        <!-- Button trigger modal -->
         <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addUserModalCenter" id="newUserButton">
             New
         </button>
     </div>
 
-    <!-- New user Modal -->
     <div class="modal" id="addUserModalCenter" style="display: {{ $errors->any() ? 'block' : 'none' }};">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -39,7 +36,6 @@
             <form action="{{ route('users.create') }}" method="POST">
                 @csrf
                 <div class="modal-body">
-                    <!-- Name Input -->
                     <div class="form-group">
                         <label for="name">Username</label>
                         <input type="text" class="form-control" id="name" name="name" 
@@ -48,8 +44,6 @@
                             <span class="error text-danger">{{ $message }}</span>
                         @enderror
                     </div>
-
-                    <!-- Email Input -->
                     <div class="form-group">
                         <label for="email">Email Address</label>
                         <input type="email" class="form-control" id="email" name="email" 
@@ -59,7 +53,6 @@
                         @enderror
                     </div>
 
-                    <!-- Password Input -->
                     <div class="form-group">
                         <label for="password">Password</label>
                         <input type="password" class="form-control" id="password" name="password"
@@ -69,7 +62,6 @@
                         @enderror
                     </div>
 
-                    <!-- Password Confirmation Input -->
                     <div class="form-group">
                         <label for="password_confirmation">Confirm Password</label>
                         <input type="password" class="form-control" id="password_confirmation"
@@ -78,8 +70,6 @@
                             <span class="error text-danger">{{ $message }}</span>
                         @enderror
                     </div>
-
-                    <!-- Role Selection -->
                     <div class="form-group">
                         <label for="role">Role</label>
                         <select class="form-control" id="role" name="role" required>
@@ -93,7 +83,6 @@
                     </div>
                 </div>
 
-                <!-- Submit Button -->
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" onclick="closeModal()">Close</button>
                     <button type="submit" class="btn btn-primary">Create User</button>
@@ -103,7 +92,6 @@
     </div>
 </div>
 
-    <!-- User Table -->
     <div class="container">
         @if ($sortedUsers->isEmpty())
             <p>No users available.</p>
@@ -183,32 +171,31 @@
                             </td>
                             <td>
                                 @if($user->role != "Deleted")
-                                    <!-- Block/Unblock Button -->
                                     @if($user->role != "Admin")
                                         @if($user->role == "Blocked User" || $user->role == "Blocked Moderator")
-                                            <!-- Unblock Form -->
+                         
                                             <form method="POST" action="{{ route('user.unblock', ['id' => $user->user_id]) }}" style="display:inline;" >
                                                 @csrf
                                                 @method('DELETE') <!-- Correct HTTP method -->
                                                 <button type="submit" class="btn btn-success" id="unblockButton">Unblock</button>
                                             </form>
                                         @else
-                                            <!-- Block Form -->
+                                 
                                             <form method="POST" action="{{ route('user.block', ['id' => $user->user_id]) }}"
                                                 style="display:inline;">
                                                 @csrf
-                                                @method('PUT') <!-- Correct HTTP method -->
+                                                @method('PUT') 
                                                 <button type="submit" class="btn btn-danger" id="blockButton">Block</button>
                                             </form>
                                         @endif
                                     @endif
 
-                                    <!-- Edit Profile Button -->
+                                  
                                     <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editProfileModal{{ $user->user_id }}" id="editProfileButton">
                                         Edit Profile
                                     </button>
 
-                                    <!-- Delete Button -->
+                                 
                                     <form action="{{ route('users.destroy', $user->user_id) }}" method="POST" style="display:inline;">
                                         @csrf
                                         @method('DELETE')
@@ -220,7 +207,7 @@
                             </td>
                         </tr>
 
-                        <!-- Edit Profile Modal -->
+                   
                         <div class="modal fade" id="editProfileModal{{ $user->user_id }}" tabindex="-1"
                             aria-labelledby="editProfileModalTitle{{ $user->user_id }}" aria-hidden="true">
                             <div class="modal-dialog modal-dialog-centered">
@@ -233,35 +220,30 @@
                                         @csrf
                                         @method('PUT')
                                         <div class="modal-body">
-                                            <!-- First Name -->
+                                      
                                             <div class="form-group">
                                                 <label for="first_name">First Name</label>
                                                 <input type="text" class="form-control" id="first_name" name="first_name"
                                                     value="{{ $user->first_name }}" required>
                                             </div>
-
-                                            <!-- Last Name -->
                                             <div class="form-group">
                                                 <label for="last_name">Last Name</label>
                                                 <input type="text" class="form-control" id="last_name" name="last_name"
                                                     value="{{ $user->last_name }}" required>
                                             </div>
 
-                                            <!-- Username -->
                                             <div class="form-group">
                                                 <label for="name">Username</label>
                                                 <input type="text" class="form-control" id="name" name="name"
                                                     value="{{ $user->name }}" required>
                                             </div>
 
-                                            <!-- Email -->
                                             <div class="form-group">
                                                 <label for="email">Email</label>
                                                 <input type="email" class="form-control" id="email" name="email"
                                                     value="{{ $user->email }}" required>
                                             </div>
 
-                                            <!-- Description -->
                                             <div class="form-group">
                                                 <label for="description">Description</label>
                                                 <textarea class="form-control" id="description" name="description"
@@ -283,7 +265,7 @@
     </div>
 @else
     <script>
-        window.location.href = "{{ route('home') }}"; // redirect to a route
+        window.location.href = "{{ route('home') }}";
     </script>
 @endif
 
@@ -291,12 +273,12 @@
 
 
 <script>
-    // Function to close the modal
+    
     function closeModal() {
         document.getElementById('addUserModalCenter').style.display = 'none';
     }
 
-    // Reopen the modal in case of validation errors
+
     document.addEventListener('DOMContentLoaded', function () {
         if ({{ $errors->any() ? 'true' : 'false' }}) {
             document.getElementById('addUserModalCenter').style.display = 'block';

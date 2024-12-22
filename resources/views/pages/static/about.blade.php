@@ -2,7 +2,6 @@
 
 @section('content')
 <style>
-    /* General Styling */
     body {
         background-color: #f4f7fb;
         margin: 0;
@@ -92,21 +91,18 @@
         text-decoration: underline;
     }
 
-    /* Icon Styling */
     .about-header i {
-        font-size: 6rem; /* Increase the size of the icon */
+        font-size: 6rem; 
         color: #9d1b1b;
         display: block;
         margin: 0 auto 20px auto;
     }
 
-    /* Red and Bold for Keywords */
     .highlight {
         font-weight: bold;
         color: #9d1b1b;
     }
 
-    /* Responsive Styles */
     @media (max-width: 768px) {
         .about-container {
             padding: 20px;
@@ -129,7 +125,7 @@
         }
 
         .about-header i {
-            font-size: 4rem; /* Adjust icon size for smaller screens */
+            font-size: 4rem;
         }
     }
 </style>

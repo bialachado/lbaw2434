@@ -2,13 +2,11 @@
 
 @section('content')
 <div class="container mt-5">
-    <!-- Título Principal -->
     <div class="text-center mb-5">
         <h1 class="display-4 font-weight-bold">Main Features</h1>
         <p class="lead text-muted">Explore all the tools that make AskLEIC the ultimate academic forum for LEIC students.</p>
     </div>
 
-    <!-- Secção Geral: User Features -->
     <h2 class="mb-4 font-weight-bold">For All Users</h2>
     <div class="row text-center">
         <!-- Feature: Academic Forum -->
@@ -22,7 +20,6 @@
             </div>
         </div>
 
-        <!-- Feature: Advanced Search -->
         <div class="col-md-4 mb-4">
             <div class="card h-100 shadow-sm">
                 <div class="card-body">
@@ -32,8 +29,6 @@
                 </div>
             </div>
         </div>
-
-        <!-- Feature: Browse & Filter Tags -->
         <div class="col-md-4 mb-4">
             <div class="card h-100 shadow-sm">
                 <div class="card-body">
@@ -44,8 +39,6 @@
             </div>
         </div>
     </div>
-
-    <!-- Secção: Authenticated Users -->
     <h2 class="mt-5 mb-4 font-weight-bold">For Authenticated Users</h2>
     <div class="row text-center">
         <!-- Feature: Post Questions -->
@@ -59,7 +52,6 @@
             </div>
         </div>
 
-        <!-- Feature: Follow Tags & Questions -->
         <div class="col-md-4 mb-4">
             <div class="card h-100 shadow-sm">
                 <div class="card-body">
@@ -70,7 +62,6 @@
             </div>
         </div>
 
-        <!-- Feature: Personalized Feed -->
         <div class="col-md-4 mb-4">
             <div class="card h-100 shadow-sm">
                 <div class="card-body">
@@ -81,7 +72,6 @@
             </div>
         </div>
 
-        <!-- Feature: Receive Badges -->
         <div class="col-md-6 mb-4">
             <div class="card h-100 shadow-sm">
                 <div class="card-body">
@@ -92,7 +82,6 @@
             </div>
         </div>
 
-        <!-- Feature: Notifications -->
         <div class="col-md-6 mb-4">
             <div class="card h-100 shadow-sm">
                 <div class="card-body">
@@ -103,11 +92,8 @@
             </div>
         </div>
     </div>
-
-    <!-- Secção: Admin Features -->
     <h2 class="mt-5 mb-4 font-weight-bold">For Administrators</h2>
     <div class="row text-center">
-        <!-- Feature: Manage Users -->
         <div class="col-md-6 mb-4">
             <div class="card h-100 shadow-sm">
                 <div class="card-body">
@@ -117,8 +103,6 @@
                 </div>
             </div>
         </div>
-
-        <!-- Feature: Manage Tags -->
         <div class="col-md-6 mb-4">
             <div class="card h-100 shadow-sm">
                 <div class="card-body">
@@ -128,8 +112,6 @@
                 </div>
             </div>
         </div>
-
-        <!-- Feature: Manage Badges -->
         <div class="col-md-6 mb-4">
             <div class="card h-100 shadow-sm">
                 <div class="card-body">
@@ -141,7 +123,6 @@
         </div>
     </div>
 
-    <!-- Secção: Moderators -->
     <h2 class="mt-5 mb-4 font-weight-bold">For Moderators</h2>
     <div class="row text-center">
         <!-- Feature: Delete Posts -->
@@ -155,7 +136,6 @@
             </div>
         </div>
 
-        <!-- Feature: Edit Question Tags -->
         <div class="col-md-6 mb-4">
             <div class="card h-100 shadow-sm">
                 <div class="card-body">
@@ -166,8 +146,6 @@
             </div>
         </div>
     </div>
-
-    <!-- Call to Action -->
     <div class="text-center mt-5">
         <h2>Join AskLEIC Today!</h2>
         <p class="lead">Collaborate, ask questions, and contribute to a better academic experience for everyone.</p>

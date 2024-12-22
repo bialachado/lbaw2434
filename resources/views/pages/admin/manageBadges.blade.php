@@ -5,7 +5,7 @@
 <div class="container">
     <h1>Manage Badges</h1>
 
-    <!-- Formulário para criar ou editar badge -->
+
     <div class="card mb-4">
         <div class="card-header">
             {{ isset($editBadge) ? 'Edit Badge' : 'Add New Badge' }}
@@ -38,7 +38,7 @@
         </div>
     </div>
 
-    <!-- Listar badges -->
+
     @if ($badges->isEmpty())
         <p>No badges available.</p>
     @else
@@ -56,10 +56,9 @@
                         <td>{{ $badge->name }}</td>
                         <td>{{ $badge->description }}</td>
                         <td>
-                            <!-- Editar Badge -->
+             
                             <a href="{{ route('admin.badges.edit', $badge->badge_id) }}" class="btn btn-warning btn-sm">Edit</a>
 
-                            <!-- Apagar Badge -->
                             <form action="{{ route('admin.badges.destroy', $badge->badge_id) }}" method="POST" style="display:inline;">
                                 @csrf
                                 @method('DELETE')
@@ -76,7 +75,7 @@
 </div>
 @else
 <script>
-    window.location.href = "{{ route('home') }}"; // redirect to a route
+    window.location.href = "{{ route('home') }}"; 
 </script>
 @endif
 @endsection

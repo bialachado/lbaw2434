@@ -1,13 +1,9 @@
 @extends('layouts.app')
 
 @section('content')
-
-<!-- CSS  -->
 <link href="{{ url('css/homePage.css') }}" rel="stylesheet">
 
-<!-- HTML -->
 <div class="container">
-    <!-- Tags Column -->
     <div class="tags-column">
         <h3>My Tags</h3>
         <ul>
@@ -21,23 +17,17 @@
         </ul>
     </div>
 
-    <!-- Questions Column -->
     <div class="questions-column">
         <!-- Navigation Tabs -->
         <div class="nav-tabs">
             <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home Page</a>
             <a href="{{ route('myFeed') }}" class="{{ request()->routeIs('myFeed') ? 'active' : '' }}">My Feed</a>
         </div>
-
-        <!-- Buttons Section -->
         <div class="buttons-section">
-            <!-- Botão do Modal -->
             <button type="button" class="btn btn-bordeaux" id="openModalButton">
                 Filter By Tag
             </button>
         </div>
-
-        <!-- Modal HTML -->
         <div class="modal" id="exampleModalCenter" style="display: none;">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
@@ -75,7 +65,6 @@
             </div>
         </div>
 
-        <!-- Personalised Feed -->
         <div class="questions">
             @if ($feedQuestions->isEmpty())
                 <p>No questions available for the tags you follow.</p>
@@ -83,13 +72,11 @@
                 <ul>
                     @foreach ($feedQuestions as $question)
                         <li>
-                            <!-- Display Tags -->
                             <div class="tags">
                                 @foreach ($question->tags as $tag)
                                     <span>{{ $tag->acronym }} ({{ $tag->full_name }})</span>
                                 @endforeach
                             </div>
-                            <!-- Display Question -->
                             <a href="{{ url('/questions/' . $question->question_id) }}">
                                 <h3>{{ $question->title }}</h3>
                             </a>
@@ -108,24 +95,20 @@
 </div>
 
 <script>
-    // JavaScript puro para controlar o modal
     const modal = document.getElementById('exampleModalCenter');
     const openModalButton = document.getElementById('openModalButton');
     const closeModalButtons = document.querySelectorAll('.close-modal');
 
-    // Abrir o modal
     openModalButton.addEventListener('click', () => {
         modal.style.display = 'block';
     });
 
-    // Fechar o modal ao clicar nos botões de fechar
     closeModalButtons.forEach(button => {
         button.addEventListener('click', () => {
             modal.style.display = 'none';
         });
     });
 
-    // Fechar o modal ao clicar fora dele
     window.addEventListener('click', (event) => {
         if (event.target === modal) {
             modal.style.display = 'none';
