@@ -8,7 +8,6 @@
 <!-- CSS do perfil -->
 <link rel="stylesheet" href="{{ asset('css/profile.css') }}">
 <script src="{{ asset('js/delete-answer.js') }}"></script>
-
 <div class="user-profile-container">
     <h1 class="profile-title">{{ $title }}</h1>
 
@@ -62,6 +61,27 @@
                 <button type="button" class="btn btn-primary open-modal" data-modal-id="changeImageModal">
                     Change Image
                 </button>
+                <div class="modal" id="changeImageModal" tabindex="-1" aria-labelledby="changeImageModalLabel" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="changeImageModalLabel">Change Profile Picture</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <form action="{{ route('user.updateProfilePicture') }}" method="POST" enctype="multipart/form-data">
+                                    @csrf
+                                    <label for="profile_picture">Select a new profile picture:</label>
+                                    <input type="file" name="profile_picture" id="profile_picture" required>
+                                    <button type="submit" class="btn btn-success mt-3" style="background-color:8C0000 ;">Update</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <script src="{{ asset('js/change-img.js') }}"></script>
 
                 <div class="modal" id="changeImageModal" tabindex="-1" role="dialog" aria-labelledby="changeImageModalLabel" aria-hidden="true">
                     <div class="modal-dialog" role="document">
@@ -124,9 +144,18 @@
                                                 name="first_name" 
                                                 value="{{ old('first_name', $user->first_name) }}" 
                                                 required>
-                                            @error('first_name')
-                                                <span class="text-danger">{{ $message }}</span>
-                                            @enderror
+                                                @error('name')
+                                                    <span class="error">{{ $message }}</span>
+                                                    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+                                                    <script>
+                                                        Swal.fire({
+                                                            icon: 'error',
+                                                            title: 'Invalid Username',
+                                                            text: "{{ $message }}",
+                                                        });
+                                                    </script>
+                                                @enderror
+
                                         </div>
 
                                         <div class="form-group">
@@ -181,9 +210,18 @@
                                                 name="email" 
                                                 value="{{ old('email', $user->email) }}" 
                                                 required>
-                                            @error('email')
-                                                <span class="text-danger">{{ $message }}</span>
-                                            @enderror
+                                                @error('email')
+                                                    <span class="error">{{ $message }}</span>
+                                                    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+                                                    <script>
+                                                        Swal.fire({
+                                                            icon: 'error',
+                                                            title: 'Invalid Email',
+                                                            text: "{{ $message }}",
+                                                        });
+                                                    </script>
+                                                @enderror
+
                                         </div>
 
                                         <div class="form-group">
@@ -198,9 +236,18 @@
                                                 id="description" 
                                                 name="description" 
                                                 rows="4">{{ old('description', $user->description) }}</textarea>
-                                            @error('description')
-                                                <span class="text-danger">{{ $message }}</span>
-                                            @enderror
+                                                @error('description')
+                                                    <span class="error">{{ $message }}</span>
+                                                    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+                                                    <script>
+                                                        Swal.fire({
+                                                            icon: 'error',
+                                                            title: 'Invalid Description',
+                                                            text: "{{ $message }}",
+                                                        });
+                                                    </script>
+                                                @enderror
+
                                         </div>
 
                                         <button type="submit" class="btn btn-success">Save Profile</button>
