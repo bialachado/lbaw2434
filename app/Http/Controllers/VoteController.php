@@ -18,8 +18,8 @@ class VoteController extends Controller
      */
     public function createVoteQuestion(Request $request, $questionId)
     {
-        //$user = auth()->user();
-        $user = \App\Models\User::find(11);
+        $user = auth()->user();
+        
 
         // Validação do tipo de voto
         $request->validate([
