@@ -10,19 +10,23 @@ document.addEventListener('DOMContentLoaded', function () {
             usersColumn.classList.add('hidden');
             questionsColumn.querySelector('h3').textContent = 'Questions with Verified Answers';
             element.style.display = 'block';
+            console.log('Filter applied: verified_answers');
         } else if (filter === 'questions') {
             questionsColumn.classList.remove('hidden');
             usersColumn.classList.add('hidden');
             questionsColumn.querySelector('h3').textContent = 'Questions';
             element.style.display = 'block';
+            console.log('Filter applied: questions');
         } else if (filter === 'users') {
             questionsColumn.classList.add('hidden');
             usersColumn.classList.remove('hidden');
             element.style.display = 'block';
+            console.log('Filter applied: users');
         } else { // 'all'
             questionsColumn.classList.remove('hidden');
             usersColumn.classList.remove('hidden');
             element.style.display = 'flex';
+            console.log('Filter applied: all');
         }
 
         // Update the active button

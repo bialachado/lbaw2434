@@ -226,3 +226,6 @@ Route::post('/suggestions', [SuggestionController::class, 'store'])->name('sugge
 Route::post('/notifications/read/{id}', [NotificationController::class, 'markAsRead'])
     ->where('id', '[0-9]+')
     ->name('notifications.read');
+
+
+    

@@ -22,66 +22,68 @@
 
 
     <div id="content">
-    <div class="result-columns">
-        <!-- Questions Column -->
-        <div class="column">
-            @if($filter == 'all' || $filter == 'questions' || $filter == 'verified_answers')
-                <h3>
-                    @if($filter == 'verified_answers')
-                        Questions with Verified Answers
+        <div class="result-columns">
+            <!-- Questions Column -->
+            <div class="column">
+                @if($filter == 'all' || $filter == 'questions' || $filter == 'verified_answers')
+                    <h3>
+                        @if($filter == 'verified_answers')
+                            Questions with Verified Answers
+                        @else
+                            Questions
+                        @endif
+                    </h3>
+                    @if ($questions->isEmpty())
+                        <p>No questions found.</p>
                     @else
-                        Questions
+                        <ul id="questions">
+                            @foreach ($questions as $question)
+                                <li
+                                    data-has-verified-answer="{{ $question->answers()->where('verified', true)->exists() ? 'true' : 'false' }}">
+                                    <div class="tags">
+                                        @foreach ($question->tags as $tag)
+                                            <span>{{ $tag->acronym }} ({{ $tag->full_name }})</span>
+                                        @endforeach
+                                    </div>
+
+                                    <!-- Display Question -->
+                                    <a href="{{ route('question.show', $question) }}">
+                                        <h3>{{ $question->title }}</h3>
+                                    </a>
+                                    <p>{{ Str::limit($question->content, 100) }}</p>
+
+                                    <!-- Display author and created date -->
+                                    <small>Posted by
+                                        {{ $question->author->name }}
+                                        on
+                                        {{ $question->created_date ? \Carbon\Carbon::parse($question->created_date)->format('M d, Y') : 'Date not available' }}
+                                    </small>
+                                </li>
+                            @endforeach
+
+                        </ul>
                     @endif
-                </h3>
-                @if ($questions->isEmpty())
-                    <p>No questions found.</p>
-                @else
-                    <ul id="questions">
-                        @foreach ($questions as $question)
-                            <li>
-                                <div class="tags">
-                                    @foreach ($question->tags as $tag)
-                                        <span>{{ $tag->acronym }} ({{ $tag->full_name }})</span>
-                                    @endforeach
-                                </div>
-
-                                <!-- Display Question -->
-                                <a href="{{ url('/questions/' . $question->question_id) }}">
-                                    <h3>{{ $question->title }}</h3>
-                                </a>
-                                <p>{{ Str::limit($question->content, 100) }}</p>
-
-                                <!-- Display author and created date -->
-                                <small>Posted by
-                                    {{ $question->author->name }}
-                                    on
-                                    {{ $question->created_date ? \Carbon\Carbon::parse($question->created_date)->format('M d, Y') : 'Date not available' }}
-                                </small>
-                            </li>
-                        @endforeach
-                    </ul>
                 @endif
-            @endif
-        </div>
+            </div>
 
-        <!-- Users Column -->
-        <div class="column">
-            @if($filter == 'all' || $filter == 'users')
-                <h3>Users</h3>
-                @if ($users->isEmpty())
-                    <p>No users found.</p>
-                @else
-                    <ul id="users">
-                        @foreach ($users as $user)
-                            <li>
-                                <a href="{{ route('userProfile', $user->user_id) }}">{{ $user->name }}</a>
-                            </li>
-                        @endforeach
-                    </ul>
+            <!-- Users Column -->
+            <div class="column">
+                @if($filter == 'all' || $filter == 'users')
+                    <h3>Users</h3>
+                    @if ($users->isEmpty())
+                        <p>No users found.</p>
+                    @else
+                        <ul id="users">
+                            @foreach ($users as $user)
+                                <li>
+                                    <a href="{{ route('userProfile', $user->user_id) }}">{{ $user->name }}</a>
+                                </li>
+                            @endforeach
+                        </ul>
+                    @endif
                 @endif
-            @endif
+            </div>
         </div>
     </div>
-</div>
 
-@endsection
+    @endsection
