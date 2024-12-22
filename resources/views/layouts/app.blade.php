@@ -63,7 +63,7 @@
 
                                     <div id="dropdownContent" class="dropdown-content">
                                         <p><strong>{{ Auth::user()->first_name }} {{ Auth::user()->last_name }}</strong></p>
-                                        <a href="{{ route('userProfile', ['id' => Auth::id()]) }}">O meu perfil</a>
+                                        <a href="{{ route('userProfile', ['id' => Auth::id()]) }}">My profile</a>
                                         <hr>
                                         <a href="{{ url('/logout') }}" class="logout-link">Logout</a>
                                     </div>
@@ -128,7 +128,7 @@
                                             <!-- Botão para ver todas as notificações -->
                                             <div class="text-center mt-2">
                                                 <a href="{{ route('notifications.index') }}" class="btn btn-link btn-sm">
-                                                    Ver todas as notificações
+                                                    All notifications
                                                 </a>
                                             </div>
                                         @endif
