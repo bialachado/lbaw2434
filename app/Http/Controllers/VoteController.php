@@ -70,7 +70,8 @@ class VoteController extends Controller
      */
     public function createVoteAnswer(Request $request, $answerId)
 {
-    $user = auth()->user();
+    //$user = auth()->user();
+    $user = \App\Models\User::find(1);
 
 
     // Validação do tipo de voto
@@ -111,6 +112,7 @@ class VoteController extends Controller
         Notification::create([
             'user_id' => $author->user_id,  // Autor da resposta
             'answer_id' => $answer->answer_id, // ID da resposta
+            'question_id' => $answer->getQuestionId(),  // ID da pergunta
             'responder_id' => $user->user_id,  // Usuário que fez o voto
             'created_at' => now(),
             'is_read' => false,

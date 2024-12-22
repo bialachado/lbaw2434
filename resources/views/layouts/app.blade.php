@@ -93,6 +93,7 @@
                             @else
                                 <ul class="list-group">
                                     @foreach($notifications as $notification)
+                                    @if(!$notification->is_read)
                                         <li class="list-group-item d-flex justify-content-between align-items-center">
                                             <!-- Link para a pergunta -->
                                             <div>
@@ -101,7 +102,7 @@
                                                 data-id="{{ $notification->notification_id }}" 
                                                 style="text-decoration: none; color: inherit;">
                                                     <strong>
-                                                        @if(str_contains($notification->message, 'votou'))
+                                                        @if(str_contains($notification->message, 'vote'))
                                                             {{ $notification->responder->name ?? 'Unknown User' }}
                                                             votou na sua pergunta "{{ $notification->question->title ?? 'question' }}"
                                                         @else
@@ -119,6 +120,7 @@
                                                 <i class="fas fa-check"></i>
                                             </button>
                                         </li>
+                                        @endif
                                     @endforeach
                                 </ul>
 

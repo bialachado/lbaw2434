@@ -221,3 +221,8 @@ Route::get('/test-email', function () {
 
 Route::get('/suggestions', [SuggestionController::class, 'create'])->name('suggestions.create');
 Route::post('/suggestions', [SuggestionController::class, 'store'])->name('suggestions.store');
+
+
+Route::post('/notifications/read/{id}', [NotificationController::class, 'markAsRead'])
+    ->where('id', '[0-9]+')
+    ->name('notifications.read');
