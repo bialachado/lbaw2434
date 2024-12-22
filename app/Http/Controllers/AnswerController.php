@@ -53,7 +53,8 @@ class AnswerController extends Controller
                 'is_read' => false,
                 'created_at' => now(),
                 'responder_id' => $user->user_id, // Utilizador que respondeu
-                'question_id' => $question->question_id, 
+                'question_id' => $question->question_id,
+                'message' => "O utilizador {$user->name} respondeu à sua pergunta: {$question->title}.",
             ]);
         }
 
@@ -81,14 +82,14 @@ class AnswerController extends Controller
 
         // **Notificar os seguidores da pergunta**
         foreach ($question->followers as $follower) {
-            if ($follower->user_id != $user->user_id && $follower->user_id != $question->author_id) { 
-                // Evita notificar o autor da pergunta e o autor da resposta
+            if ($follower->user_id != $user->user_id && $follower->user_id != $question->author_id) {
                 Notification::create([
                     'user_id' => $follower->user_id,
                     'question_id' => $question->question_id,
                     'responder_id' => $user->user_id,
                     'created_at' => now(),
                     'is_read' => false,
+                    'message' => "Uma nova resposta foi publicada na pergunta que você segue: {$question->title}.",
                 ]);
             }
         }

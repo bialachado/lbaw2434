@@ -70,8 +70,8 @@ class VoteController extends Controller
      */
     public function createVoteAnswer(Request $request, $answerId)
 {
-    // You can replace this with the logged-in user or a test user for now
-    $user = \App\Models\User::find(7);
+    $user = auth()->user();
+
 
     // Validação do tipo de voto
     $request->validate([

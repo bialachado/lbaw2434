@@ -11,23 +11,13 @@ class NotificationController extends Controller
     // Lista todas as notificações do utilizador autenticado
     public function index()
 {
-    $notifications = Auth::user()
-        ->notifications()
-        ->with('responder', 'question') 
+    $notifications = Notification::where('user_id', auth()->id())
         ->orderBy('created_at', 'desc')
         ->get();
 
-    foreach ($notifications as $notification) {
-        // Caso precise processar dinamicamente o texto
-        if (str_contains($notification->message, 'votou')) {
-            $notification->type = 'vote';
-        } else {
-            $notification->type = 'reply';
-        }
-    }
-
-    return view('notifications.index', ['notifications' => $notifications]);
+    return view('notifications.index', compact('notifications'));
 }
+
 
     // Marcar uma notificação como lida
     public function markAsRead($id)
