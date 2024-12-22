@@ -28,18 +28,10 @@
                 @endforeach
             </div>
             @error('tags')
-                <span class="error text-danger">
-                    {{ $message }}
-                </span>
-                <script>
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Tag Selection Error',
-                        text: "{{ $message }}",
-                    });
-                </script>
+                <span class="error text-danger">{{ $message }}</span>
             @enderror
         </div>
+
 
         <!-- Título -->
         <div class="form-group mb-3">

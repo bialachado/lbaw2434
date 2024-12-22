@@ -81,50 +81,24 @@
             </div>
         </div>
 
-        <!-- Feature: Manage Profile -->
+        <!-- Feature: Receive Badges -->
         <div class="col-md-6 mb-4">
             <div class="card h-100 shadow-sm">
                 <div class="card-body">
-                    <i class="fas fa-user-edit fa-3x text-secondary mb-3"></i>
-                    <h4 class="card-title">Manage Profile</h4>
-                    <p class="card-text">Edit your profile, view your posted questions, answers, and followed tags and questions.</p>
+                    <i class="fas fa-medal fa-3x text-success mb-3"></i>
+                    <h4 class="card-title">Receive Badges</h4>
+                    <p class="card-text">Earn badges based on your contributions to the community.</p>
                 </div>
             </div>
         </div>
 
-        <!-- Feature: Activity Summary -->
+        <!-- Feature: Notifications -->
         <div class="col-md-6 mb-4">
             <div class="card h-100 shadow-sm">
                 <div class="card-body">
-                    <i class="fas fa-list fa-3x text-primary mb-3"></i>
-                    <h4 class="card-title">Activity Summary</h4>
-                    <p class="card-text">Easily view your activity, including posted questions, answers, and followed content.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Secção: Verified Users -->
-    <h2 class="mt-5 mb-4 font-weight-bold">For Verified Users</h2>
-    <div class="row text-center">
-        <!-- Feature: Apply for Verified Status -->
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <i class="fas fa-user-check fa-3x text-info mb-3"></i>
-                    <h4 class="card-title">Apply for Verified Status</h4>
-                    <p class="card-text">Send proof of your teacher credentials to become a verified user.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Feature: Verify Correct Answers -->
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
-                    <h4 class="card-title">Verify Correct Answers</h4>
-                    <p class="card-text">Help students by marking answers as correct, ensuring reliable solutions.</p>
+                    <i class="fas fa-bell fa-3x text-primary mb-3"></i>
+                    <h4 class="card-title">Notifications</h4>
+                    <p class="card-text">Get notified about updates on followed or posted questions and answers.</p>
                 </div>
             </div>
         </div>
@@ -139,7 +113,7 @@
                 <div class="card-body">
                     <i class="fas fa-users-cog fa-3x text-primary mb-3"></i>
                     <h4 class="card-title">User Management</h4>
-                    <p class="card-text">Create, edit, block, or delete user accounts to maintain platform order.</p>
+                    <p class="card-text">Create, edit, block, unblock, or delete user accounts to maintain platform order.</p>
                 </div>
             </div>
         </div>
@@ -154,13 +128,49 @@
                 </div>
             </div>
         </div>
+
+        <!-- Feature: Manage Badges -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <i class="fas fa-award fa-3x text-warning mb-3"></i>
+                    <h4 class="card-title">Manage Badges</h4>
+                    <p class="card-text">Create, edit, or remove badges to recognize user contributions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Secção: Moderators -->
+    <h2 class="mt-5 mb-4 font-weight-bold">For Moderators</h2>
+    <div class="row text-center">
+        <!-- Feature: Delete Posts -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <i class="fas fa-trash fa-3x text-danger mb-3"></i>
+                    <h4 class="card-title">Delete Posts</h4>
+                    <p class="card-text">Remove inappropriate or irrelevant posts to maintain a healthy community.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature: Edit Question Tags -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <i class="fas fa-edit fa-3x text-info mb-3"></i>
+                    <h4 class="card-title">Edit Question Tags</h4>
+                    <p class="card-text">Ensure questions are correctly tagged for better searchability and organization.</p>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Call to Action -->
     <div class="text-center mt-5">
         <h2>Join AskLEIC Today!</h2>
         <p class="lead">Collaborate, ask questions, and contribute to a better academic experience for everyone.</p>
-        
     </div>
 </div>
 @endsection
