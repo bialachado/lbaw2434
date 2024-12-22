@@ -74,6 +74,7 @@ CREATE TABLE "user" ( -- R01 -- as aspas significa que e case sensitive
     email TEXT UNIQUE NOT NULL,
     password TEXT NOT NULL CHECK (LENGTH(password) >= 6),
     description TEXT CHECK (LENGTH(description) <= 150),
+    remember_token VARCHAR(100) DEFAULT NULL,
     profile_picture TEXT
 );
 
@@ -302,6 +303,7 @@ CREATE TABLE user_follows_question (
     FOREIGN KEY (user_id) REFERENCES askLeic."user"(user_id) ON DELETE CASCADE,
     FOREIGN KEY (question_id) REFERENCES askLeic.question(question_id) ON DELETE CASCADE
 );
+
 
 
 ----------------------------------

@@ -3,14 +3,14 @@
 @section('content')
 
 <div class="container">
-    <h1 class="mb-4">Criar Nova Pergunta</h1>
+    <h1 class="mb-4">Create A New Question</h1>
 
     <form action="{{ route('questions.store') }}" method="POST">
         @csrf
 
         <!-- Tags -->
         <div class="form-group mb-3">
-            <label for="tags">Tags (Selecione entre 1 e 5)</label>
+            <label for="tags">Tags (Select between 1 and 5)</label>
             <div id="tags-container">
                 @foreach ($tags as $tag)
                     <div class="form-check">
@@ -44,7 +44,7 @@
 
         <!-- Título -->
         <div class="form-group mb-3">
-            <label for="title">Título da Pergunta</label>
+            <label for="title">Question Title</label>
             <input 
                 type="text" 
                 class="form-control @error('title') is-invalid @enderror" 
@@ -52,7 +52,7 @@
                 name="title" 
                 value="{{ old('title') }}" 
                 required 
-                placeholder="Digite o título da pergunta">
+                placeholder="Type the question title">
             @error('title')
             <div class="invalid-feedback">
                 {{ $message }}
@@ -62,7 +62,7 @@
 
         <!-- Conteúdo -->
         <div class="form-group mb-3">
-            <label for="content">Conteúdo da Pergunta</label>
+            <label for="content">Question Content</label>
             <textarea 
                 class="form-control rich-text-editor @error('content') is-invalid @enderror" 
                 id="content" 

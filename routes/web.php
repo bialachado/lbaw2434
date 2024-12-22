@@ -17,6 +17,8 @@ use App\Http\Controllers\VerifiedUserController;
 use App\Http\Controllers\VoteController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\BadgeController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
+
 
 
 /*
@@ -110,7 +112,7 @@ Route::middleware('auth')->group(function () {
 });
 
 //-- Admin Routes --//
-Route::get('/userAdministration', [UserController::class, 'index'])->name('user_administration');
+Route::get('/userAdministration', [UserController::class, 'index'])->name('user_administration');//also creates dynamic roles
 Route::post('/users/create', [UserController::class, 'create'])->name('users.create');
 Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
 Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');
@@ -153,7 +155,7 @@ Route::middleware('auth')->group(function () {
 Route::middleware('auth')->group(function () {
     // Votos em Answers
     Route::post('/answers/{id}/vote', [VoteController::class, 'voteOnAnswer'])->name('answers.vote');
-    
+
     // Votos em Questions
     Route::post('/questions/{id}/vote', [QuestionController::class, 'vote'])->name('questions.vote');
 });
@@ -188,9 +190,23 @@ Route::delete('/answers/{answer_id}', [AnswerController::class, 'deleteAnswer'])
 Route::delete('/answers/{answer_id}/delete', [AnswerController::class, 'deleteAnswer'])->name('answers.delete');
 
 
-
-
-
-
 Route::put('/user/{id}/block', [UserController::class, 'block'])->name('user.block');
 Route::delete('/users/{id}/unblock', [UserController::class, 'unblock'])->name('user.unblock');
+
+
+Route::post('/users/{id}/changeRole', [UserController::class, 'changeRole'])->name('user.changeRole');
+
+
+
+Route::get('/password/reset', [ForgotPasswordController::class, 'showLinkRequestForm'])->name('password.request');
+
+Route::post('/password/email', [ForgotPasswordController::class, 'sendResetLinkEmail'])->name('password.email');
+
+Route::get('/test-email', function () {
+    Mail::raw('This is a test email from AskLeic using Mailtrap.', function ($message) {
+        $message->to('test@example.com')->subject('Test Email');
+    });
+
+    return 'Test email sent!';
+});
+
