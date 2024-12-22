@@ -71,7 +71,7 @@ class VoteController extends Controller
     public function createVoteAnswer(Request $request, $answerId)
 {
     // You can replace this with the logged-in user or a test user for now
-    $user = \App\Models\User::find(11);
+    $user = \App\Models\User::find(7);
 
     // Validação do tipo de voto
     $request->validate([
@@ -103,10 +103,13 @@ class VoteController extends Controller
         'answer_id' => $answer->answer_id,
     ]);
 
+    $author = $answer->author;
+
+
     // Se o autor da resposta não for o usuário atual, cria a notificação
     if ($answer->author_id != $user->user_id) {
         Notification::create([
-            'user_id' => $answer->author_id,  // Autor da resposta
+            'user_id' => $author->user_id,  // Autor da resposta
             'answer_id' => $answer->answer_id, // ID da resposta
             'responder_id' => $user->user_id,  // Usuário que fez o voto
             'created_at' => now(),
