@@ -1,4 +1,4 @@
-/* General Page Style */
+
 body {
     margin: 0;
     padding: 0;
@@ -7,7 +7,6 @@ body {
     line-height: 1.6;
 }
 
-/* Container Style */
 .container {
     padding: 20px;
     max-width: 1200px;
@@ -37,12 +36,12 @@ body {
 .column.hidden {
     opacity: 0;
     transform: translateY(-20px);
-    pointer-events: none; /* Prevent interaction with hidden elements */
-    position: absolute; /* Prevent layout shifts */
+    pointer-events: none; 
+    position: absolute; 
 }
 
 .result-columns {
-    position: relative; /* Keeps layout intact during animation */
+    position: relative;
 }
 
 .filter-buttons .btn {
@@ -68,7 +67,7 @@ body {
     color: white;
 }
 
-/* Questions Section */
+
  #questions, #users {
     
     padding: 0;
@@ -128,8 +127,8 @@ body {
     color: #aaa;
     font-size: 0.85em;
 }
-/* Style for active filter button */
+
 .filter-buttons .btn.active {
     background-color: #8C0000;
-    color: #fff; /* Change text color if needed */
+    color: #fff; 
 }

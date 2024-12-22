@@ -1,27 +1,27 @@
  table{
-    width: 100%; /* Make the table take up the full width of its container */
-    border-collapse: collapse; /* Merge borders for a cleaner look */
-    margin: 20px 0; /* Add some margin above and below the table */
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Add subtle shadow */
+    width: 100%; 
+    border-collapse: collapse; 
+    margin: 20px 0; 
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .table table th {
-    background-color: #f4f4f4; /* Light gray background for headers */
-    border-bottom: 2px solid #ddd; /* Bottom border for headers */
-    font-weight: bold; /* Bold text for headers */
-    padding: 10px 15px; /* Padding for headers */
-    text-align: left; /* Left align text */
+    background-color: #f4f4f4; 
+    border-bottom: 2px solid #ddd; 
+    font-weight: bold; 
+    padding: 10px 15px; 
+    text-align: left; 
 }
 
 table tr:hover {
-    background-color: #f1f1f1; /* Hover effect on rows */
-    transform: scale(1.05); /* Slightly increase size */
+    background-color: #f1f1f1; 
+    transform: scale(1.05); 
 }
 
-/* Table Cells */
+
 table td {
-    border-bottom: 1px solid #ddd; /* Subtle borders between rows */
-    padding: 10px 15px; /* Padding for table cells */
+    border-bottom: 1px solid #ddd; 
+    padding: 10px 15px;
 }
 
 #tag td{

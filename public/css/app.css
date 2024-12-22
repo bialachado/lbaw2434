@@ -393,22 +393,20 @@ img{
 /* Modal Dialog */
 .modal-dialog {
     position: relative;
-    margin: 5% auto; /* Add some top margin for better positioning on mobile */
+    margin: 5% auto; 
     padding: 1rem;
-    max-width: 90%; /* Set maximum width as a percentage for better responsiveness */
-    width: 500px; /* Default width for larger screens */
-    box-sizing: border-box; /* Ensure padding is included in the width */
+    max-width: 90%; 
+    width: 500px; 
+    box-sizing: border-box; 
     background-color: white;
     border-radius: 8px;
 }
 
-/* Responsive Adjustments for Mobile */
-@media (max-width: 40em) { /* For mobile size and below */
+@media (max-width: 40em) { 
     .modal-dialog {
-        max-width: 90%; /* Ensure modal takes up 90% of the screen width */
-        padding: 0.8rem; /* Reduce padding for mobile */
+        max-width: 90%; 
+        padding: 0.8rem; 
     }
-<<<<<<< Updated upstream
 }
 
 
@@ -421,6 +419,4 @@ img{
 .notification-item.fade-out {
     opacity: 0;
     transform: translateY(-20px);
-=======
->>>>>>> Stashed changes
 }

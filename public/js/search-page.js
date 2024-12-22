@@ -4,7 +4,6 @@ document.addEventListener('DOMContentLoaded', function () {
         const usersColumn = document.querySelector('.result-columns .column:nth-child(2)');
         const element = document.querySelector('.result-columns');
 
-        // Toggle visibility based on filter
         if (filter === 'verified_answers') {
             questionsColumn.classList.remove('hidden');
             usersColumn.classList.add('hidden');
@@ -29,11 +28,11 @@ document.addEventListener('DOMContentLoaded', function () {
             console.log('Filter applied: all');
         }
 
-        // Update the active button
+        
         updateActiveButton(filter);
     }
 
-    // Update the active button state
+   
     function updateActiveButton(filter) {
         document.querySelectorAll('.filter-buttons .btn').forEach(button => {
             button.classList.remove('active');
@@ -45,7 +44,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Add event listeners to filter buttons
     document.querySelectorAll('.filter-buttons .btn').forEach((button) => {
         button.addEventListener('click', function (event) {
             event.preventDefault();
@@ -55,7 +53,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // Apply the initial filter based on URL
     const urlParams = new URLSearchParams(window.location.search);
     const filter = urlParams.get('filter') || 'all';
     toggleColumns(filter);

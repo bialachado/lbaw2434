@@ -1,12 +1,12 @@
 document.addEventListener('DOMContentLoaded', () => {
     const content = document.getElementById('content');
 
-    // Transition to Register
+   
     document.getElementById('to-register')?.addEventListener('click', () => {
         loadPage('/register');
     });
 
-    // Transition to Login (from Register)
+  
     document.getElementById('to-login')?.addEventListener('click', () => {
         loadPage('/login');
     });

@@ -1,9 +1,9 @@
 document.addEventListener('DOMContentLoaded', function () {
-    let offset = 10; // Start after the first 10 questions
-    const limit = 10; // Number of questions to fetch per request
+    let offset = 10; 
+    const limit = 10; 
     let isLoading = false;
 
-    // Function to load more questions
+    
     const loadMoreQuestions = async () => {
         if (isLoading) return;
         isLoading = true;
@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 questions.forEach(question => {
                     const tags = question.tags.map(tag => `<span>${tag.acronym} (${tag.full_name})</span>`).join(' ');
                     
-                    // Safely access the author's name, with fallback to 'Unknown' if not available
+                   
                     const authorName = question.author && question.author.name ? question.author.name : 'Unknown';
                 
                     const questionHTML = `
@@ -35,10 +35,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 });
                 
 
-                // Update offset for next batch
+             
                 offset += limit;
 
-                // Hide loader if no more questions
                 if (questions.length < limit) {
                     window.removeEventListener('scroll', handleScroll);
                 }
@@ -51,7 +50,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     };
 
-    // Infinite scroll handler
     const handleScroll = () => {
         const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
         if (scrollTop + clientHeight >= scrollHeight - 50) {
@@ -59,7 +57,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     };
 
-    // Attach scroll event listener
     window.addEventListener('scroll', handleScroll);
 });
 

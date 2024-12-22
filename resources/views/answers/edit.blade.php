@@ -3,7 +3,6 @@
 @section('content')
 
 <style>
-/* Melhorias de estilo para a página de edição de resposta */
 .container {
     max-width: 800px;
     margin: 0 auto;
@@ -15,7 +14,7 @@
 
 h1 {
     text-align: center;
-    color: #8C0000; /* Cor do título */
+    color: #8C0000; 
     font-size: 2em;
     margin-bottom: 20px;
 }

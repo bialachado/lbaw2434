@@ -1,7 +1,7 @@
 #mark-read{
     background-color: #8c0000;
-    border: none; /* Optional: Removes border if you don't want any */
-    outline: none; /* Prevents the outline */
+    border: none; 
+    outline: none; 
     box-shadow: none;
 }
 
@@ -12,6 +12,6 @@
 
 
 #mark-read:focus {
-    outline: none; /* Ensure no outline on focus */
-    box-shadow: none; /* Remove any box-shadow that appears when focused */
+    outline: none; 
+    box-shadow: none; 
 }

@@ -1,5 +1,4 @@
 
-/* Modal background */
 .modal {
     display: none;
     position: fixed;
@@ -13,7 +12,7 @@
     
 }
 
-/* Modal content */
+
 .modal-content {
     background: white;
     padding: 20px;
