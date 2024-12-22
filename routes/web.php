@@ -206,3 +206,6 @@ Route::post('/password/email', [ForgotPasswordController::class, 'sendResetLinkE
 Route::post('/notifications', [NotificationController::class, 'store']);
 Route::post('/notifications/create', [NotificationController::class, 'store']);
 
+
+
+Route::get('/questions/filter-by-tag', [QuestionController::class, 'filterByTags'])->name('questions.filterByTags');

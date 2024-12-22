@@ -9,21 +9,30 @@ use App\Models\User;
 
 class HomePageController extends Controller
 {
-    public function showHomePage()
-    {
-        $title = "Home Page";
+    public function showHomePage(Request $request)
+{
+    $title = "Home Page";
 
-        $allTags = Tag::all();
+    $allTags = Tag::all();
 
-        $latestQuestions = Question::with('tags')
-            ->orderBy('created_date', 'desc')
-            ->take(10)
-            ->get();
+    // Verificar o parâmetro de ordenação
+    $sort = $request->input('sort', 'latest'); // Padrão: 'latest'
 
-        return view('pages.homePage', compact('title', 'latestQuestions', 'allTags'));
-    }
+    // Ordenar perguntas com base no parâmetro
+    $latestQuestions = Question::with('tags')
+        ->when($sort === 'popularity', function ($query) {
+            $query->withCount('votes') // Assumindo que existe uma relação 'votes'
+                ->orderBy('votes_count', 'desc'); // Ordenar pela contagem de votos
+        }, function ($query) {
+            $query->orderBy('created_date', 'desc'); // Ordenar por data mais recente
+        })
+        ->take(10)
+        ->get();
 
-// In your QuestionController.php
+    return view('pages.homePage', compact('title', 'latestQuestions', 'allTags'));
+}
+
+
 public function loadMoreQuestions(Request $request)
 {
     $offset = $request->input('offset', 0); // Get the offset value from the request
@@ -100,5 +109,18 @@ public function loadMoreQuestions(Request $request)
         $title = "This account has been blocked. If you believe this decision to have been improperly made, please contact our support team for assistance.";
         return view('pages.blockedUserPage')->with('title', $title);
     }
+
+
+    public function filterByTags(Request $request)
+{
+    $tags = $request->input('tags', []);
+    $questions = Question::whereHas('tags', function ($query) use ($tags) {
+        $query->whereIn('tag_id', $tags);
+    })->with('tags')->get();
+
+    $allTags = Tag::all();
+    return view('pages.homePage', compact('questions', 'allTags'));
+}
+
 
 }
