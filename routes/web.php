@@ -202,11 +202,5 @@ Route::get('/password/reset', [ForgotPasswordController::class, 'showLinkRequest
 
 Route::post('/password/email', [ForgotPasswordController::class, 'sendResetLinkEmail'])->name('password.email');
 
-Route::get('/test-email', function () {
-    Mail::raw('This is a test email from AskLeic using Mailtrap.', function ($message) {
-        $message->to('test@example.com')->subject('Test Email');
-    });
 
-    return 'Test email sent!';
-});
 

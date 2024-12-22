@@ -5,9 +5,6 @@
 <head>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
 
-    <!-- Load jQuery (if you need it for other parts) -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
     <!-- Then load your custom script -->
     <script src="{{ asset('js/confirm.js') }}"></script>
     <script src="{{ asset('js/followQuestion.js') }}"></script>
