@@ -144,17 +144,9 @@
                                                 name="first_name" 
                                                 value="{{ old('first_name', $user->first_name) }}" 
                                                 required>
-                                                @error('name')
-                                                    <span class="error">{{ $message }}</span>
-                                                    <script>
-                                                        Swal.fire({
-                                                            icon: 'error',
-                                                            title: 'Invalid Username',
-                                                            text: "{{ $message }}",
-                                                        });
-                                                    </script>
-                                                @enderror
-
+                                            @error('first_name')
+                                                <span class="error">{{ $message }}</span>
+                                            @enderror
                                         </div>
 
                                         <div class="form-group">
@@ -211,13 +203,6 @@
                                                 required>
                                                 @error('email')
                                                     <span class="error">{{ $message }}</span>
-                                                    <script>
-                                                        Swal.fire({
-                                                            icon: 'error',
-                                                            title: 'Invalid Email',
-                                                            text: "{{ $message }}",
-                                                        });
-                                                    </script>
                                                 @enderror
 
                                         </div>
@@ -236,13 +221,6 @@
                                                 rows="4">{{ old('description', $user->description) }}</textarea>
                                                 @error('description')
                                                     <span class="error">{{ $message }}</span>
-                                                    <script>
-                                                        Swal.fire({
-                                                            icon: 'error',
-                                                            title: 'Invalid Description',
-                                                            text: "{{ $message }}",
-                                                        });
-                                                    </script>
                                                 @enderror
 
                                         </div>
