@@ -28,88 +28,80 @@
     </div>
 
     <!-- New user Modal -->
-    <div class="modal fade" id="addUserModalCenter" tabindex="-1" aria-labelledby="addUserModalCenterTitle"
-        aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="addUserModalCenterTitle">Create new user</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    <div class="modal" id="addUserModalCenter" style="display: {{ $errors->any() ? 'block' : 'none' }};">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addUserModalCenterTitle">Create New User</h5>
+                <button type="button" class="btn-close" aria-label="Close" onclick="closeModal()"></button>
+            </div>
+
+            <form action="{{ route('users.create') }}" method="POST">
+                @csrf
+                <div class="modal-body">
+                    <!-- Name Input -->
+                    <div class="form-group">
+                        <label for="name">Username</label>
+                        <input type="text" class="form-control" id="name" name="name" 
+                               placeholder="Enter username" value="{{ old('name') }}" required>
+                        @error('name')
+                            <span class="error text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    <!-- Email Input -->
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" class="form-control" id="email" name="email" 
+                               placeholder="name@example.com" value="{{ old('email') }}" required>
+                        @error('email')
+                            <span class="error text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    <!-- Password Input -->
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" class="form-control" id="password" name="password"
+                               placeholder="Enter password" required>
+                        @error('password')
+                            <span class="error text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    <!-- Password Confirmation Input -->
+                    <div class="form-group">
+                        <label for="password_confirmation">Confirm Password</label>
+                        <input type="password" class="form-control" id="password_confirmation"
+                               name="password_confirmation" placeholder="Confirm password" required>
+                        @error('password_confirmation')
+                            <span class="error text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    <!-- Role Selection -->
+                    <div class="form-group">
+                        <label for="role">Role</label>
+                        <select class="form-control" id="role" name="role" required>
+                            <option value="admin" {{ old('role') == 'admin' ? 'selected' : '' }}>Admin</option>
+                            <option value="moderator" {{ old('role') == 'moderator' ? 'selected' : '' }}>Moderator</option>
+                            <option value="user" {{ old('role') == 'user' ? 'selected' : '' }}>User</option>
+                        </select>
+                        @error('role')
+                            <span class="error text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
                 </div>
 
-                <form action="{{ route('users.create') }}" method="POST">
-                    @csrf
-                    <div class="modal-body">
-                        <!-- Name Input -->
-                        <div class="form-group">
-                            <label for="name">Username</label>
-                            <input type="text" class="form-control" id="name" name="name" placeholder="Enter username"
-                                required>
-                            @error('name')
-                                <span class="error">{{ $message }}</span>
-                                <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-                                <script>
-                                    Swal.fire({
-                                        icon: 'error',
-                                        title: 'Invalid Username',
-                                        text: "{{ $message }}",
-                                    });
-                                </script>
-                            @enderror
-                        </div>
-
-                        <!-- Email Input -->
-                        <div class="form-group">
-                            <label for="email">Email address</label>
-                            <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com"
-                                required>
-                            @error('email')
-                                <span class="error">{{ $message }}</span>
-                                <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-                                <script>
-                                    Swal.fire({
-                                        icon: 'error',
-                                        title: 'Invalid Email',
-                                        text: "{{ $message }}",
-                                    });
-                                </script>
-                            @enderror
-                        </div>
-
-                        <!-- Password Input -->
-                        <div class="form-group">
-                            <label for="password">Password</label>
-                            <input type="password" class="form-control" id="password" name="password"
-                                placeholder="Enter password" required>
-                        </div>
-
-                        <!-- Password Confirmation Input -->
-                        <div class="form-group">
-                            <label for="password_confirmation">Confirm Password</label>
-                            <input type="password" class="form-control" id="password_confirmation"
-                                name="password_confirmation" placeholder="Confirm password" required>
-                        </div>
-
-                        <!-- Role Selection -->
-                        <div class="form-group">
-                            <label for="role">Role</label>
-                            <select class="form-control" id="role" name="role" required>
-                                <option value="admin">Admin</option>
-                                <option value="moderator">Moderator</option>
-                                <option value="user">User</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <!-- Submit Button -->
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary">Create User</button>
-                    </div>
-                </form>
-            </div>
+                <!-- Submit Button -->
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Close</button>
+                    <button type="submit" class="btn btn-primary">Create User</button>
+                </div>
+            </form>
         </div>
     </div>
+</div>
 
     <!-- User Table -->
     <div class="container">
@@ -296,5 +288,21 @@
 @endif
 
 @endsection
+
+
+<script>
+    // Function to close the modal
+    function closeModal() {
+        document.getElementById('addUserModalCenter').style.display = 'none';
+    }
+
+    // Reopen the modal in case of validation errors
+    document.addEventListener('DOMContentLoaded', function () {
+        if ({{ $errors->any() ? 'true' : 'false' }}) {
+            document.getElementById('addUserModalCenter').style.display = 'block';
+        }
+    });
+</script>
+
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
