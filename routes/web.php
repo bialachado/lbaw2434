@@ -211,5 +211,5 @@ Route::get('/test-email', function () {
     return 'Test email sent!';
 });
 
-Route::get('/suggestions', [SuggestionController::class, 'create'])->name('suggestion.create');
-Route::post('/suggestions', [SuggestionController::class, 'store'])->name('suggestion.store');
+Route::get('/suggestions', [SuggestionController::class, 'create'])->name('suggestions.create');
+Route::post('/suggestions', [SuggestionController::class, 'store'])->name('suggestions.store');

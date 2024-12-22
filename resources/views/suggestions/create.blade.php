@@ -73,6 +73,12 @@
         border-radius: 8px;
         cursor: pointer;
         transition: background-color 0.3s ease-in-out;
+
+        /* Center the button content */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
     }
 
     .suggestions-form button:hover {
@@ -115,6 +121,9 @@
     <div class="suggestions-header">
         <h1>Submit Your Suggestions</h1>
     </div>
+    <p class="suggestions-intro">
+        Have an idea or feedback on how we can make your experience better? Share your thoughts with us by filling out the form below.
+    </p>
     <form class="suggestions-form" method="POST" action="{{ route('suggestions.store') }}">
         @csrf
         <label for="suggestion">Your Suggestion:</label>
@@ -123,9 +132,7 @@
         <button type="submit">Submit Suggestion</button>
     </form>
     <p class="suggestions-intro">
-        We value your feedback! If you have any suggestions on how we can improve AskLEIC, feel free to submit them here. Your ideas help us make this platform better for everyone.
+        Your input is valuable to us and helps shape the future of AskLEIC. If you’d like to share other feedback or inquiries, feel free to email us at <strong><a href="mailto:contact@askleic.com">contact@askleic.com</a></strong>.
     </p>
-
-    <p>If you'd like to share something else, feel free to email us directly to <strong><a href="mailto:contact@askleic.com">contact@askleic.com</a></strong>.</p>
 </div>
 @endsection
