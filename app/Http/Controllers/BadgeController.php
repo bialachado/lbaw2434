@@ -14,7 +14,6 @@ class BadgeController extends Controller
     return view('pages.admin.manageBadges', compact('badges'));
 }
 
-
     
     // Armazena um novo badge
     public function store(Request $request)
@@ -24,7 +23,6 @@ class BadgeController extends Controller
         ];
 
         
-        // Validação dos campos
         $request->validate([
             'name' => 'required|string|max:255|unique:badge,name',
             'description' => 'required|string|max:1000',
@@ -41,15 +39,14 @@ class BadgeController extends Controller
     }
 
 
-    // Exibir o formulário de edição
+    // formulário 
     public function edit($id)
     {
         $badges = Badge::all(); 
-        $editBadge = Badge::findOrFail($id); // Badge a ser editado
+        $editBadge = Badge::findOrFail($id); 
         return view('pages.admin.manageBadges', compact('badges', 'editBadge'));
     }
 
-    // Atualizar um badge existente
     public function update(Request $request, $id)
     {
         $messages = [
@@ -75,7 +72,7 @@ class BadgeController extends Controller
     public function destroy($id)
 {
     $badge = Badge::findOrFail($id); 
-    $badge->delete(); // Apaga o badge
+    $badge->delete(); 
 
     return redirect()->route('admin.badges.manage')->with('success', 'Badge deleted successfully!');
 }

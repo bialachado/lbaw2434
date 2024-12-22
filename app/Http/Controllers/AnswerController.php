@@ -19,10 +19,9 @@ class AnswerController extends Controller
         $this->authorize('create', Answer::class); 
         $user = auth()->user();
 
-        // Validate content
         $request->validate([
             'content' => 'required|max:1500',
-            'question_id' => 'required|exists:question,question_id', // Ensure the question exists
+            'question_id' => 'required|exists:question,question_id', 
         ]);
     
         $question = Question::findOrFail($request->question_id);
@@ -34,31 +33,28 @@ class AnswerController extends Controller
             'created_date' => now(),
         ]);
 
-        // Link the user to the answer
         UserPostsAnswer::create([
             'user_id' => $user->user_id,
             'answer_id' => $answer->answer_id,
         ]);
 
-        // Link the answer to the question
         AnswerToQuestion::create([
             'answer_id' => $answer->answer_id,
             'question_id' => $request->question_id, 
         ]);
 
-        // **Criar notificação para o autor da pergunta**
         if ($question->author_id != $user->user_id) { 
             Notification::create([
-                'user_id' => $question->author_id, // Autor da pergunta
+                'user_id' => $question->author_id, 
                 'is_read' => false,
                 'created_at' => now(),
-                'responder_id' => $user->user_id, // Utilizador que respondeu
+                'responder_id' => $user->user_id, 
                 'question_id' => $question->question_id,
                 'message' => "O utilizador {$user->name} respondeu à sua pergunta: {$question->title}.",
             ]);
         }
 
-        // Lógica para atribuir badges
+        // Lógica para badges
         $totalQuestions = $user->questions()->count();
         $totalAnswers = $user->answers()->count();
         $totalInteractions = $user->questions()->count() + $totalAnswers;
@@ -72,7 +68,6 @@ class AnswerController extends Controller
         if ($totalInteractions == 50) {
             $user->assignBadge('Colaborador ativo');
         }
-        // Badge "Guru" - 20 Perguntas Publicadas e 10 Respostas Publicadas
         if ($totalQuestions >= 20 && $totalAnswers >= 10) {
             $user->assignBadge('Guru');
         }
@@ -80,7 +75,6 @@ class AnswerController extends Controller
        
        
 
-        // **Notificar os seguidores da pergunta**
         foreach ($question->followers as $follower) {
             if ($follower->user_id != $user->user_id && $follower->user_id != $question->author_id) {
                 Notification::create([
@@ -94,7 +88,6 @@ class AnswerController extends Controller
             }
         }
 
-        // Redirect back to the question page using the question_id
         return redirect()->route('question.show', ['id' => $request->question_id])
         ->with('success', 'Your answer has been submitted!');
 
@@ -120,8 +113,7 @@ class AnswerController extends Controller
 
     public function index()
     {
-        // Fetch answers and load the number of replies using the getReplyCount method
-        $answers = Answer::all();  // Retrieve all answers
+        $answers = Answer::all();  // all answers
     
         // Pass answers to the view
         return view('your_view', compact('answers'));
@@ -136,7 +128,7 @@ class AnswerController extends Controller
     
         $request->validate([
             'content' => 'required|max:1500',
-            'answer_id' => 'exists:askleic.answer,answer_id', // Ensure the parent answer exists
+            'answer_id' => 'exists:askleic.answer,answer_id', 
         ]);
     
         $parentAnswer = Answer::findOrFail($answerId);
@@ -177,13 +169,10 @@ class AnswerController extends Controller
 
 public function fetchReplies($answerId)
 {
-    // Retrieve the answer by its ID or throw a 404 error if not found
     $answer = Answer::findOrFail($answerId);
 
-    // Get the replies, including the author information for each reply
     $replies = $answer->answers()->with('author')->get();
 
-    // Return the replies along with their author information as JSON
     return response()->json($replies);
 }
 

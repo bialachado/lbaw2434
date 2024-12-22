@@ -15,16 +15,14 @@ class HomePageController extends Controller
 
     $allTags = Tag::all();
 
-    // Verificar o parâmetro de ordenação
     $sort = $request->input('sort', 'latest'); // Padrão: 'latest'
 
-    // Ordenar perguntas com base no parâmetro
     $latestQuestions = Question::with('tags')
         ->when($sort === 'popularity', function ($query) {
-            $query->withCount('votes') // Assumindo que existe uma relação 'votes'
-                ->orderBy('votes_count', 'desc'); // Ordenar pela contagem de votos
+            $query->withCount('votes') 
+                ->orderBy('votes_count', 'desc');
         }, function ($query) {
-            $query->orderBy('created_date', 'desc'); // Ordenar por data mais recente
+            $query->orderBy('created_date', 'desc'); 
         })
         ->take(10)
         ->get();
@@ -35,10 +33,10 @@ class HomePageController extends Controller
 
 public function loadMoreQuestions(Request $request)
 {
-    $offset = $request->input('offset', 0); // Get the offset value from the request
-    $limit = 10; // Number of questions to load
+    $offset = $request->input('offset', 0); 
+    $limit = 10; 
 
-    $moreQuestions = Question::with('tags', 'author') // Make sure to load 'author' along with 'tags'
+    $moreQuestions = Question::with('tags', 'author') 
     ->orderBy('created_date', 'desc')
     ->skip($offset)
     ->take($limit)
@@ -48,24 +46,20 @@ public function loadMoreQuestions(Request $request)
 }
 
 
-    //depois adaptar, quando tivermos tudo das tags
     public function showMyFeed()
     {
         $title = 'My Feed';
-        $allTags = Tag::all(); // Recupera todas as tags
-        $user = auth()->user(); // Obtém o usuário autenticado
+        $allTags = Tag::all(); 
+        $user = auth()->user(); 
 
-        // Perguntas criadas pelo usuário
         $personalQuestions = $user->questions()->with('tags')->get();
 
-        // Perguntas que o usuário respondeu
         $answeredQuestions = Question::whereHas('answers', function ($query) use ($user) {
             $query->whereHas('users', function ($q) use ($user) {
-                $q->where('askleic.user_posts_answer.user_id', $user->user_id); // Prefixe a coluna com o nome da tabela
+                $q->where('askleic.user_posts_answer.user_id', $user->user_id); 
             });
         })->with('tags')->get();
 
-        // ordenar todas as perguntas por `created_date` desc
         $feedQuestions = $personalQuestions->merge($answeredQuestions)->sortByDesc('created_date');
 
         return view('pages.myFeed', compact('title', 'allTags', 'feedQuestions'));

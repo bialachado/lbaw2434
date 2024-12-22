@@ -42,7 +42,7 @@ class RegisterController extends Controller
                 'required',
                 'email:rfc',  // Validates the email format using RFC 5322
                 'max:250',
-                'unique:user,email', // Checks that the email is unique in the 'user' table
+                'unique:user,email', // Checks email is unique 
             ],
             'password' => 'required|min:8|confirmed'
         ], [

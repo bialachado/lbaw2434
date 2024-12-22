@@ -18,22 +18,19 @@ class PasswordController extends Controller
 {
     $request->validate(['email' => 'required|email']);
 
-    // Manually handle the reset link creation
     $user = \DB::table('user')->where('email', $request->email)->first();
 
     if (!$user) {
         return back()->withErrors(['email' => 'No user found with this email address.']);
     }
 
-    $token = \Str::random(60); // Generate a random token
+    $token = \Str::random(60); 
 
-    // Insert or update the token in the password_resets table
     \DB::table('password_resets')->updateOrInsert(
         ['email' => $request->email],
         ['token' => $token, 'created_at' => now()]
     );
 
-    // Send an email with the token
     \Mail::send('emails.password_reset', ['token' => $token], function ($message) use ($request) {
         $message->to($request->email);
         $message->subject('Password Reset Link');
@@ -43,13 +40,11 @@ class PasswordController extends Controller
 }
 
 
-    // Show the password reset form
     public function showResetForm($token)
     {
         return view('auth.passwords.reset', ['token' => $token]);
     }
 
-    // Handle password reset
     public function resetPassword(Request $request)
     {
         $request->validate([

@@ -16,10 +16,9 @@ class IsAdmin
      */
     public function handle(Request $request, Closure $next)
     {
-        // Assuming your User model has a 'role' field and admin role is 'admin'
         
         if (auth()->user() && auth()->user()->isAdmin) {
-            return $next($request); // Allow the request to proceed
+            return $next($request); 
         }
 
         // If the user is not an admin, deny access with 403

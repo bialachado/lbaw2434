@@ -13,11 +13,10 @@ class QuestionController extends Controller
 {
     public function create()
     {
-        $this->authorize('create', Question::class); // Verifica se o user tem permissão para criar perguntas
+        $this->authorize('create', Question::class); 
 
         $tags = Tag::all();
 
-        // Retorna a view para criar perguntas
         return view('questions.create', compact('tags'));
     }
 
@@ -26,8 +25,8 @@ class QuestionController extends Controller
         $request->validate([
             'title' => 'required|max:150',
             'content'=> 'required|max:1500',
-            'tags' => 'required|array|min:1|max:5', // Deve ter entre 1 e 5 tags
-            'tags.*' => 'exists:tag,tag_id', // Certifica-se de que todas as tags existem
+            'tags' => 'required|array|min:1|max:5', 
+            'tags.*' => 'exists:tag,tag_id', 
         ]);
 
         $user = auth()->user();
@@ -90,14 +89,11 @@ class QuestionController extends Controller
 
     public function show($id)
 {
-    // Recupera a questão com suas respostas, autor e tags
     $question = Question::with(['answers', 'author', 'tags'])->findOrFail($id);
 
-    // Retorna a view com a questão, respostas e tags
     return view('pages.question', compact('question'));
 }
 
-    // Store an answer (Redirect Response)
     public function storeanswer(Request $request, $id)
     {
         $request->validate([
@@ -171,7 +167,6 @@ class QuestionController extends Controller
     }
 
 
-    //to filter tags in homepage (exact match search)
     public function filterByTags(Request $request)
     {
         $tags = $request->get('tags', []);  
@@ -234,13 +229,10 @@ class QuestionController extends Controller
 {
     $user = Auth::user();
 
-    // Obter as tags seguidas pelo utilizador
     $followedTags = $user->followedTags;
 
-    // Tags selecionadas no filtro 
     $filteredTags = $request->get('tags', []);
 
-    // Questões relacionadas às tags seguidas 
     $taggedQuestions = Question::whereHas('tags', function ($query) use ($followedTags, $filteredTags) {
         $query->whereIn('askleic.question_has_tag.tag_id', $followedTags->pluck('tag_id'));
         if (!empty($filteredTags)) {
@@ -248,14 +240,12 @@ class QuestionController extends Controller
         }
     })->with('tags')->get();
 
-    // Questões publicadas pelo utilizador 
     $personalQuestions = $user->questions()->with('tags')->when(!empty($filteredTags), function ($query) use ($filteredTags) {
         $query->whereHas('tags', function ($subQuery) use ($filteredTags) {
             $subQuery->whereIn('askleic.question_has_tag.tag_id', $filteredTags);
         });
     })->get();
 
-    // Questões que o utilizador respondeu
     $answeredQuestions = Question::whereHas('answers', function ($query) use ($user) {
         $query->where('author_id', $user->user_id);
     })->with('tags')->when(!empty($filteredTags), function ($query) use ($filteredTags) {
@@ -264,7 +254,6 @@ class QuestionController extends Controller
         });
     })->get();
 
-    // Questões seguidas pelo utilizador
     $followedQuestions = Question::whereHas('followers', function ($query) use ($user) {
         $query->where('askleic.user_follows_question.user_id', $user->user_id);
     })->with('tags')->when(!empty($filteredTags), function ($query) use ($filteredTags) {
@@ -273,14 +262,12 @@ class QuestionController extends Controller
         });
     })->get();
 
-    // Combina todas as questões e ordenar por data
     $feedQuestions = $personalQuestions
         ->merge($taggedQuestions)
         ->merge($answeredQuestions)
         ->merge($followedQuestions)
         ->sortByDesc('created_date');
 
-    // Todas as tags disponíveis para o filtro
     $allTags = Tag::all();
 
     return view('pages.myFeed', compact('feedQuestions', 'allTags', 'followedTags'))->with('title', 'My Feed');
@@ -319,15 +306,13 @@ public function unfollow($id)
 
         $user = auth()->user();
         $question = Question::findOrFail($id);
-        $voteType = $request->input('vote_type'); // 1 = Upvote, 0 = Downvote
+        $voteType = $request->input('vote_type'); 
 
-        // Criar ou atualizar o voto
         $question->votes()->updateOrCreate(
             ['user_id' => $user->user_id],
             ['vote_type' => $voteType]
         );
 
-        // Recalcular upvotes e downvotes
         $upvotes = $question->upvotesCount();
         $downvotes = $question->downvotesCount();
 
