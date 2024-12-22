@@ -17,6 +17,8 @@ use App\Http\Controllers\VerifiedUserController;
 use App\Http\Controllers\VoteController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\BadgeController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
+
 
 
 /*
@@ -194,4 +196,17 @@ Route::delete('/users/{id}/unblock', [UserController::class, 'unblock'])->name('
 
 Route::post('/users/{id}/changeRole', [UserController::class, 'changeRole'])->name('user.changeRole');
 
+
+
+Route::get('/password/reset', [ForgotPasswordController::class, 'showLinkRequestForm'])->name('password.request');
+
+Route::post('/password/email', [ForgotPasswordController::class, 'sendResetLinkEmail'])->name('password.email');
+
+Route::get('/test-email', function () {
+    Mail::raw('This is a test email from AskLeic using Mailtrap.', function ($message) {
+        $message->to('test@example.com')->subject('Test Email');
+    });
+
+    return 'Test email sent!';
+});
 
