@@ -13,6 +13,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\AnswerController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\VerifiedUserController;
+use App\Http\Controllers\SuggestionController;
 
 use App\Http\Controllers\VoteController;
 use App\Http\Controllers\NotificationController;
@@ -210,3 +211,5 @@ Route::get('/test-email', function () {
     return 'Test email sent!';
 });
 
+Route::get('/suggestions', [SuggestionController::class, 'create'])->name('suggestion.create');
+Route::post('/suggestions', [SuggestionController::class, 'store'])->name('suggestion.store');
