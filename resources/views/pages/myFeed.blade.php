@@ -32,50 +32,48 @@
         <!-- Buttons Section -->
         <div class="buttons-section">
             <!-- Botão do Modal -->
-            <button type="button" class="btn btn-bordeaux" data-toggle="modal" data-target="#exampleModalCenter">
+            <button type="button" class="btn btn-bordeaux" id="openModalButton">
                 Filter By Tag
             </button>
         </div>
 
         <!-- Modal HTML -->
-        <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalCenterTitle">Filter by Tags (Select Multiple)</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-
-            <form method="GET" action="{{ route('myFeed') }}" id="tags-filter-form">
-                <div class="modal-body">
-                    <div id="tags-container">
-                        @foreach ($allTags as $tag)
-                            <div class="form-check">
-                                <input 
-                                    type="checkbox" 
-                                    class="form-check-input tag-checkbox" 
-                                    id="tag_{{ $tag->tag_id }}" 
-                                    name="tags[]" 
-                                    value="{{ $tag->tag_id }}"
-                                    {{ in_array($tag->tag_id, request('tags', [])) ? 'checked' : '' }}>
-                                <label class="form-check-label" for="tag_{{ $tag->tag_id }}">
-                                    - {{ $tag->acronym }} - {{ $tag->full_name }}
-                                </label>
-                            </div>
-                        @endforeach
+        <div class="modal" id="exampleModalCenter" style="display: none;">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Filter by Tags (Select Multiple)</h5>
+                        <button type="button" class="close-modal" aria-label="Close">
+                            &times;
+                        </button>
                     </div>
+                    <form method="GET" action="{{ route('myFeed') }}" id="tags-filter-form">
+                        <div class="modal-body">
+                            <div id="tags-container">
+                                @foreach ($allTags as $tag)
+                                    <div class="form-check">
+                                        <input 
+                                            type="checkbox" 
+                                            class="form-check-input tag-checkbox" 
+                                            id="tag_{{ $tag->tag_id }}" 
+                                            name="tags[]" 
+                                            value="{{ $tag->tag_id }}"
+                                            {{ in_array($tag->tag_id, request('tags', [])) ? 'checked' : '' }}>
+                                        <label class="form-check-label" for="tag_{{ $tag->tag_id }}">
+                                            - {{ $tag->acronym }} - {{ $tag->full_name }}
+                                        </label>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary close-modal">Close</button>
+                            <button type="submit" class="btn btn-bordeaux">Filter</button>
+                        </div>
+                    </form>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                    <button type="submit" class="btn btn-bordeaux">Filter</button>
-                </div>
-            </form>
+            </div>
         </div>
-    </div>
-</div>
-
 
         <!-- Personalised Feed -->
         <div class="questions">
@@ -108,5 +106,31 @@
         </div>
     </div>
 </div>
+
+<script>
+    // JavaScript puro para controlar o modal
+    const modal = document.getElementById('exampleModalCenter');
+    const openModalButton = document.getElementById('openModalButton');
+    const closeModalButtons = document.querySelectorAll('.close-modal');
+
+    // Abrir o modal
+    openModalButton.addEventListener('click', () => {
+        modal.style.display = 'block';
+    });
+
+    // Fechar o modal ao clicar nos botões de fechar
+    closeModalButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+    });
+
+    // Fechar o modal ao clicar fora dele
+    window.addEventListener('click', (event) => {
+        if (event.target === modal) {
+            modal.style.display = 'none';
+        }
+    });
+</script>
 
 @endsection
