@@ -63,7 +63,7 @@
     <div class="contact-details">
         <p>For assistance or inquiries, feel free to reach out to us:</p>
         <p>Email: <a href="mailto:support@askleic.com">support@askleic.com</a></p>
-        <p>Phone: <a href="tel:+123456789">+123 456 789</a></p>
+        <p>Phone: <a href="tel:+123456789">220 123 456</a></p>
         <p>Follow us on social media:</p>
         <div class="social-icons">
             <a href="#"><i class="fa-brands fa-facebook"></i></a>
