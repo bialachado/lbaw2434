@@ -1,6 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&display=swap');
-
-/* Geral */
+/* General Styles */
 body {
     margin: 0;
     padding: 0;
@@ -9,7 +7,7 @@ body {
     color: #333;
 }
 
-/* Título Principal */
+/* Profile Title */
 .profile-title {
     text-align: center;
     color: #8C0000;
@@ -18,14 +16,14 @@ body {
     font-weight: bold;
 }
 
-/* Container Geral */
+/* Container */
 .user-profile-container {
     max-width: 900px;
     margin: 0 auto;
     padding: 20px;
 }
 
-/* Caixa Geral para My Info e My Questions */
+/* Info and Questions Box */
 .container-box {
     background-color: #ffffff;
     border-radius: 10px;
@@ -34,7 +32,7 @@ body {
     padding: 20px;
 }
 
-/* Título das Caixas */
+/* Box Titles */
 .container-box h2 {
     margin-bottom: 15px;
     color: #2c3e50;
@@ -43,19 +41,19 @@ body {
     padding-bottom: 5px;
 }
 
-/* Parágrafos */
+/* Paragraphs in Boxes */
 .container-box p {
     margin: 10px 0;
     color: #34495e;
     font-size: 1.1em;
 }
 
-/* Negrito */
+/* Strong Text */
 .container-box strong {
     color: #2c3e50;
 }
 
-/* Botão Primário (Editar Perfil) */
+/* Primary Button (Edit Profile) */
 .container-box .btn-primary {
     margin-top: 10px;
     display: inline-block;
@@ -73,12 +71,12 @@ body {
     background-color: #6a0000;
 }
 
-
-
+/* Profile Container */
 .profile-container {
     display: flex;
-    align-items: flex-start; /* Align items at the top */
-    gap: 20px; /* Space between profile picture and user info */
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap; /* Allow content to wrap on smaller screens */
 }
 
 .profile-pic {
@@ -86,6 +84,7 @@ body {
     width: 150px;
     height: 150px;
     text-align: center;
+    margin-bottom: 20px; /* Space at the bottom */
 }
 
 .profile-pic img.actual-image {
@@ -94,20 +93,17 @@ body {
     border-radius: 50%;
     object-fit: cover;
     transition: opacity 0.3s ease;
-    margin-top: 13px; /* Adjust this value to move the image lower */
-    border: 2px solid #ddd; /* Light grey border */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Optional shadow */
+    margin-top: 13px;
+    border: 2px solid #ddd;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-
-
-
+/* Info Section */
 #info-user {
-    flex-grow: 1; /* Allow the info section to take up remaining space */
+    flex-grow: 1;
 }
 
-
-/* Responsividade */
+/* Responsive Layout */
 @media (max-width: 768px) {
     .user-profile-container {
         padding: 15px;
@@ -123,6 +119,42 @@ body {
 
     .container-box h2 {
         font-size: 1.5em;
+    }
+
+    .profile-container {
+        flex-direction: column; /* Stack profile picture and info vertically on mobile */
+        align-items: center; /* Center the content */
+    }
+
+    .profile-pic {
+        width: 120px; /* Reduce profile picture size on smaller screens */
+        height: 120px;
+    }
+
+    .container-box p {
+        font-size: 1em; /* Make text a bit smaller for mobile */
+    }
+
+    .container-box .btn-primary {
+        width: 100%; /* Make buttons full-width on mobile */
+        padding: 12px; /* Increase padding for better usability on mobile */
+        font-size: 1.1em; /* Increase font size on smaller screens for readability */
+    }
+}
+
+@media (max-width: 500px) {
+    /* Additional mobile adjustments for very small screens */
+    .profile-title {
+        font-size: 1.8em;
+    }
+
+    .profile-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .container-box .btn-primary {
+        font-size: 1em; /* Adjust the font size further */
     }
 }
 
@@ -141,6 +173,7 @@ body {
     background-color: #5a6268;
 }
 
+/* Change Password Modal */
 .change-password-container {
     max-width: 600px;
     margin: 0 auto;
@@ -157,6 +190,7 @@ body {
     margin-bottom: 20px;
 }
 
+/* Form Elements */
 .form-group {
     margin-bottom: 15px;
 }
@@ -191,6 +225,7 @@ body {
     background-color: #6b0000;
 }
 
+/* Alert */
 .alert {
     padding: 10px;
     border-radius: 5px;
@@ -209,51 +244,7 @@ body {
     border: 1px solid #f5c6cb;
 }
 
-.contextual-help {
-    display: inline-block;
-    margin-left: 8px;
-    cursor: pointer;
-}
-
-.contextual-help i {
-    color: #007bff;
-    font-size: 16px;
-}
-
-.contextual-help i:hover {
-    color: #0056b3;
-}
-
-#delete_button_id
-{
-    float: right; 
-    margin-left: 10px; 
-    margin-top: -20px;
-    background-color: #8C0000;
-    
-}
-
-#delete_button_id:hover
-{
-   background-color: red;
-}
-
-.answer-item {
-    opacity: 1;
-    transition: opacity 0.5s ease-out; /* Smooth opacity transition */
-}
-
-.custom-tooltip {
-    position: absolute;
-    background-color: #333;
-    color: #fff;
-    padding: 5px 10px;
-    border-radius: 4px;
-    font-size: 12px;
-    z-index: 1000;
-    white-space: nowrap;
-}
-
+/* Modal */
 .modal {
     display: none;
     position: fixed;
@@ -263,8 +254,8 @@ body {
     height: 100%;
     z-index: 1050;
     overflow: auto;
-    backdrop-filter: blur(4px); /* Desfoque do fundo */
-    background-color: rgba(0, 0, 0, 0.5); /* Fundo escuro transparente */
+    backdrop-filter: blur(4px);
+    background-color: rgba(0, 0, 0, 0.5);
 }
 
 .modal.show {
@@ -273,23 +264,24 @@ body {
 }
 
 .modal-content {
-    background-color: #ffffff; /* Fundo branco do modal */
-    margin: 10% auto; /* Centraliza verticalmente */
+    background-color: #ffffff;
+    margin: 10% auto;
     padding: 20px;
     border-radius: 8px;
     max-width: 600px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra do modal */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     z-index: 1060;
 }
 
-.modal-header, .modal-footer {
-    background-color: #ffffff; /* Fundo branco para o cabeçalho e rodapé */
+.modal-header,
+.modal-footer {
+    background-color: #ffffff;
     border-bottom: 1px solid #ccc;
     border-top: 1px solid #ccc;
 }
 
 .modal-open {
-    overflow: hidden; /* Impede o scroll da página ao abrir o modal */
+    overflow: hidden;
 }
 
 @keyframes fadeIn {
@@ -303,6 +295,6 @@ body {
 
 .text-danger {
     color: red;
-    font-size: 1.8rem; /* Tamanho do texto opcional */
-    margin-top: 0.25rem; /* Espaço entre o campo e a mensagem */
+    font-size: 1.8rem;
+    margin-top: 0.25rem;
 }

@@ -211,11 +211,11 @@ font-size: large;
     margin-bottom: 20px;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 30px;
     background-color: #ffffff;
     padding: 10px 20px;
     border-radius: 10px;
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.1);
 }
 
 /* Label Style */
@@ -223,12 +223,12 @@ font-size: large;
     font-weight: bold;
     font-size: 1em;
     color: #8C0000;
-    margin-right: 10px;
+    margin-right: 20px;
 }
 
 /* Dropdown Style */
 .sorting-section select {
-    padding: 10px 15px;
+    padding: 7px 15px;
     border: 1px solid #8C0000;
     border-radius: 20px;
     background-color: #f0f0f0;
@@ -242,20 +242,6 @@ font-size: large;
     background-color: #8C0000;
     color: #fff;
     border-color: #990033;
-}
-
-
-.modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    display: none;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
 }
 
 .modal-dialog {

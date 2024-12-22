@@ -8,11 +8,10 @@ body {
     font-family: 'Epilogue', sans-serif;
     margin: 0;
     padding: 0;
-    
 }
 
 html, body {
-    min-width: 800px; /* Set minimum width */
+    min-width: 320px; /* Set minimum width to allow mobile screens */
     overflow-x: hidden; /* Disable horizontal scrolling */
 }
 
@@ -222,7 +221,6 @@ button, a.button {
     margin-top: 10px;
 }
 
-
 button:hover, a.button:hover {
     background-color: #6b0000;
 }
@@ -249,10 +247,7 @@ a.button.button-outline:hover {
     text-align: center;
     padding: 10px 0;
     z-index: 900;
-    
 }
-
-
 
 .nav-list {
     display: flex;
@@ -276,11 +271,12 @@ a.button.button-outline:hover {
 /* Cards Layout */
 #cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, 1fr); /* 3 cards per row by default */
     gap: 20px;
     padding: 20px;
 }
 
+/* Ensure card styles stay intact */
 #cards article.card {
     background-color: #d3edc3;
     padding: 1em;
@@ -289,8 +285,8 @@ a.button.button-outline:hover {
     transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
 }
 
+/* Hover effects for cards */
 #cards article.card:hover {
-    transform: translateY(-5px);
     box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.2);
 }
 
@@ -305,15 +301,17 @@ a.button.button-outline:hover {
     margin: 0;
 }
 
-@media (max-width: 70em) {
+/* Adjust grid layout for tablets and smaller screens */
+@media (max-width: 70em) { /* For tablet size and below */
     #cards {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, 1fr); /* 2 cards per row */
     }
 }
 
-@media (max-width: 40em) {
+/* Adjust grid layout for mobile screens */
+@media (max-width: 40em) { /* For mobile size and below */
     #cards {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr; /* 1 card per row */
     }
 }
 
@@ -325,8 +323,6 @@ a.button.button-outline:hover {
     height: 40px; /* Set height for consistent alignment */
     margin: 0; /* Remove any default margin */
     margin-top: 10px; /* Lower the search bar slightly */
-    
-
 }
 
 img{
@@ -336,7 +332,6 @@ img{
 /* Input Field */
 .search-input {
     flex: 1; /* Make the input grow to fill space */
-    
     font-size: 1em; /* Font size for input text */
     border: 1px solid #ccc; /* Add border */
     border-radius: 4px; /* Rounded corners */
@@ -372,8 +367,6 @@ img{
     color: white; /* Darker red on hover */
 }
 
-
-
 .custom-tooltip {
     position: absolute;
     background: black;
@@ -384,7 +377,7 @@ img{
     z-index: 1000;
 }
 
-
+/* Modal Background */
 .modal {
     display: none;
     position: fixed;
@@ -396,11 +389,26 @@ img{
     background-color: rgba(0, 0, 0, 0.5);
     z-index: 1050;
 }
+
+/* Modal Dialog */
 .modal-dialog {
     position: relative;
-    margin: auto;
+    margin: 5% auto; /* Add some top margin for better positioning on mobile */
     padding: 1rem;
-    max-width: 500px;
+    max-width: 90%; /* Set maximum width as a percentage for better responsiveness */
+    width: 500px; /* Default width for larger screens */
+    box-sizing: border-box; /* Ensure padding is included in the width */
+    background-color: white;
+    border-radius: 8px;
+}
+
+/* Responsive Adjustments for Mobile */
+@media (max-width: 40em) { /* For mobile size and below */
+    .modal-dialog {
+        max-width: 90%; /* Ensure modal takes up 90% of the screen width */
+        padding: 0.8rem; /* Reduce padding for mobile */
+    }
+<<<<<<< Updated upstream
 }
 
 
@@ -413,4 +421,6 @@ img{
 .notification-item.fade-out {
     opacity: 0;
     transform: translateY(-20px);
+=======
+>>>>>>> Stashed changes
 }
