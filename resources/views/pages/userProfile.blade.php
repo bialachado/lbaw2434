@@ -59,14 +59,13 @@
                 <!-- Show these buttons only if the logged-in user is viewing their own profile -->
                 @if(auth()->id() == $user->user_id)
 
-                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#changeImageModal">
-                            Change Image
-                        </button>
+                <button type="button" class="btn btn-primary open-modal" data-modal-id="changeImageModal">
+                    Change Image
+                </button>
 
-                        <div class="modal fade" id="changeImageModal" tabindex="-1" role="dialog"
-                            aria-labelledby="changeImageModalLabel" aria-hidden="true">
-                            <div class="modal-dialog" role="document">
-                                <div class="modal-content">
+                <div class="modal" id="changeImageModal" tabindex="-1" role="dialog" aria-labelledby="changeImageModalLabel" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
                                     <div class="modal-header">
                                         <h5 class="modal-title" id="changeImageModalLabel">Change Profile Picture</h5>
                                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -85,156 +84,178 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- Button to Launch Edit Profile Modal -->
-                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#editProfileModal">
-                            Edit Profile
-                        </button>
+                        
 
-                        <!-- Modal Structure -->
-                        <!-- Modal -->
-                        <div class="modal fade" id="editProfileModal" tabindex="-1" role="dialog"
-                            aria-labelledby="editProfileModalTitle" aria-hidden="true">
-                            <div class="modal-dialog modal-dialog-centered" role="document">
-                                <div class="modal-content">
+                    <!-- Button to Launch Edit Profile and Change Password Modal -->
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#editProfileModal">
+                        Edit Profile / Change Password
+                    </button>
 
-                                    <!-- Modal Header -->
-                                    <div class="modal-header">
-                                        <h5 class="modal-title" id="editProfileModalTitle">Edit Profile</h5>
-                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                            <span aria-hidden="true">&times;</span>
-                                        </button>
-                                    </div>
+                    <!-- Modal Structure -->
+                    <div class="modal fade" id="editProfileModal" tabindex="-1" role="dialog" aria-labelledby="editProfileModalTitle" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered" role="document">
+                            <div class="modal-content">
+                                <!-- Modal Header -->
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="editProfileModalTitle">Edit Profile / Change Password</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
 
-                                    <!-- Modal Body (Form) -->
+                                <!-- Modal Body -->
+                                <div class="modal-body">
+                                    <!-- Edit Profile Form -->
                                     <form method="POST" action="{{ route('user.update', ['id' => $user->user_id]) }}">
-                                        <div class="modal-body">
-                                            @csrf
-                                            @method('PUT')
+                                        @csrf
+                                        @method('PUT')
 
-                                            <!-- First Name -->
-                                            <div class="form-group">
+                                        <div class="form-group">
                                             <label for="first_name">
                                                 First Name
                                                 <span class="contextual-help" data-toggle="tooltip" title="Your first name, e.g., John.">
                                                     <i class="fas fa-info-circle"></i>
                                                 </span>
                                             </label>
-                                                <input type="text" class="form-control @error('first_name') is-invalid @enderror"
-                                                    id="first_name" name="first_name" value="{{ old('first_name', $user->first_name) }}"
-                                                    required>
-                                                @error('name')
-                                                    <span class="error">{{ $message }}</span>
-                                                    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-                                                    <script>
-                                                        Swal.fire({
-                                                            icon: 'error',
-                                                            title: 'Invalid Username',
-                                                            text: "{{ $message }}",
-                                                        });
-                                                    </script>
-                                                @enderror
-                                            </div>
+                                            <input 
+                                                type="text" 
+                                                class="form-control @error('first_name') is-invalid @enderror" 
+                                                id="first_name" 
+                                                name="first_name" 
+                                                value="{{ old('first_name', $user->first_name) }}" 
+                                                required>
+                                            @error('first_name')
+                                                <span class="text-danger">{{ $message }}</span>
+                                            @enderror
+                                        </div>
 
-                                            <!-- Last Name -->
-                                            <div class="form-group">
+                                        <div class="form-group">
                                             <label for="last_name">
                                                 Last Name
                                                 <span class="contextual-help" data-toggle="tooltip" title="Your last name, e.g., Doe.">
                                                     <i class="fas fa-info-circle"></i>
                                                 </span>
                                             </label>
-                                                <input type="text" class="form-control @error('last_name') is-invalid @enderror"
-                                                    id="last_name" name="last_name" value="{{ old('last_name', $user->last_name) }}"
-                                                    required>
-                                                @error('last_name')
-                                                    <span class="error">{{ $message }}</span>
-                                                    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-                                                    <script>
-                                                        Swal.fire({
-                                                            icon: 'error',
-                                                            title: 'Invalid Last Name',
-                                                            text: "{{ $message }}",
-                                                        });
-                                                    </script>
-                                                @enderror
-                                            </div>
+                                            <input 
+                                                type="text" 
+                                                class="form-control @error('last_name') is-invalid @enderror" 
+                                                id="last_name" 
+                                                name="last_name" 
+                                                value="{{ old('last_name', $user->last_name) }}" 
+                                                required>
+                                            @error('last_name')
+                                                <span class="text-danger">{{ $message }}</span>
+                                            @enderror
+                                        </div>
 
-                                            <!-- Username -->
-                                            <div class="form-group">
+                                        <div class="form-group">
                                             <label for="name">
                                                 Username
                                                 <span class="contextual-help" data-toggle="tooltip" title="This will be your unique display name.">
                                                     <i class="fas fa-info-circle"></i>
                                                 </span>
                                             </label>
-                                                <input type="text" class="form-control @error('name') is-invalid @enderror" id="name"
-                                                    name="name" value="{{ old('name', $user->name) }}" required>
-                                                @error('name')
-                                                    <span class="error">{{ $message }}</span>
-                                                    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-                                                    <script>
-                                                        Swal.fire({
-                                                            icon: 'error',
-                                                            title: 'Invalid Name',
-                                                            text: "{{ $message }}",
-                                                        });
-                                                    </script>
-                                                @enderror
-                                            </div>
+                                            <input 
+                                                type="text" 
+                                                class="form-control @error('name') is-invalid @enderror" 
+                                                id="name" 
+                                                name="name" 
+                                                value="{{ old('name', $user->name) }}" 
+                                                required>
+                                            @error('name')
+                                                <span class="text-danger">{{ $message }}</span>
+                                            @enderror
+                                        </div>
 
-                                            <!-- Email -->
-                                            <div class="form-group">
+                                        <div class="form-group">
                                             <label for="email">
                                                 Email
                                                 <span class="contextual-help" data-toggle="tooltip" title="Your valid email address.">
                                                     <i class="fas fa-info-circle"></i>
                                                 </span>
                                             </label>
-                                                <input type="email" class="form-control @error('email') is-invalid @enderror" id="email"
-                                                    name="email" value="{{ old('email', $user->email) }}" required>
-                                                @error('email')
-                                                    <span class="error">{{ $message }}</span>
-                                                    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-                                                    <script>
-                                                        Swal.fire({
-                                                            icon: 'error',
-                                                            title: 'Invalid Email',
-                                                            text: "{{ $message }}",
-                                                        });
-                                                    </script>
-                                                @enderror
-                                            </div>
+                                            <input 
+                                                type="email" 
+                                                class="form-control @error('email') is-invalid @enderror" 
+                                                id="email" 
+                                                name="email" 
+                                                value="{{ old('email', $user->email) }}" 
+                                                required>
+                                            @error('email')
+                                                <span class="text-danger">{{ $message }}</span>
+                                            @enderror
+                                        </div>
 
-                                            <!-- Description -->
-                                            <div class="form-group">
+                                        <div class="form-group">
                                             <label for="description">
                                                 Description
                                                 <span class="contextual-help" data-toggle="tooltip" title="Tell us a bit about yourself. Max 150 characters.">
                                                     <i class="fas fa-info-circle"></i>
                                                 </span>
-                                            </label>                                                <textarea class="form-control @error('description') is-invalid @enderror"
-                                                    id="description" name="description"
-                                                    rows="4">{{ old('description', $user->description) }}</textarea>
-                                                @error('description')
-                                                    <span class="error">{{ $message }}</span>
-                                                    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-                                                    <script>
-                                                        Swal.fire({
-                                                            icon: 'error',
-                                                            title: 'Invalid Description',
-                                                            text: "{{ $message }}",
-                                                        });
-                                                    </script>
-                                                @enderror
-                                            </div>
-
+                                            </label>
+                                            <textarea 
+                                                class="form-control @error('description') is-invalid @enderror" 
+                                                id="description" 
+                                                name="description" 
+                                                rows="4">{{ old('description', $user->description) }}</textarea>
+                                            @error('description')
+                                                <span class="text-danger">{{ $message }}</span>
+                                            @enderror
                                         </div>
 
-                                        <!-- Modal Footer -->
-                                        <div class="modal-footer">
-                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                                            <button type="submit" class="btn btn-primary">Save changes</button>
+                                        <button type="submit" class="btn btn-success">Save Profile</button>
                                     </form>
+
+                                    <hr>
+
+                                    <!-- Change Password Form -->
+                                    <form method="POST" action="{{ route('password.update', ['id' => $user->user_id]) }}">
+                                        @csrf
+                                        @method('PUT')
+
+                                        <div class="form-group">
+                                            <label for="current_password">Current Password</label>
+                                            <input 
+                                                type="password" 
+                                                class="form-control @error('current_password') is-invalid @enderror" 
+                                                id="current_password" 
+                                                name="current_password" 
+                                                required>
+                                            @error('current_password')
+                                                <span class="text-danger">{{ $message }}</span>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="new_password">New Password</label>
+                                            <input 
+                                                type="password" 
+                                                class="form-control @error('new_password') is-invalid @enderror" 
+                                                id="new_password" 
+                                                name="new_password" 
+                                                required>
+                                            @error('new_password')
+                                                <span class="text-danger">{{ $message }}</span>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="new_password_confirmation">Confirm New Password</label>
+                                            <input 
+                                                type="password" 
+                                                class="form-control" 
+                                                id="new_password_confirmation" 
+                                                name="new_password_confirmation" 
+                                                required>
+                                        </div>
+
+                                        <button type="submit" class="btn btn-primary">Change Password</button>
+                                    </form>
+                                </div>
+
+                                <!-- Modal Footer -->
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                                 </div>
                             </div>
                         </div>
@@ -242,82 +263,7 @@
 
 
 
-                    <!-- Button trigger for change password modal -->
-                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#changePasswordModalCenter">
-                        Change password
-                    </button>
 
-                    <!-- Modal -->
-                    <div class="modal fade" id="changePasswordModalCenter" tabindex="-1" role="dialog"
-                        aria-labelledby="changePasswordModalCenterTitle" aria-hidden="true">
-                        <div class="modal-dialog modal-dialog-centered" role="document">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h5 class="modal-title" id="changePasswordModalCenterTitle">Change Password</h5>
-                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                        <span aria-hidden="true">&times;</span>
-                                    </button>
-                                </div>
-
-                                <form method="POST" action="{{ route('password.update', ['id' => $user->user_id]) }}">
-                                    <div class="modal-body">
-                                        <!-- Success and Error Messages -->
-                                        @if(session('success'))
-                                            <div class="alert alert-success">
-                                                {{ session('success') }}
-                                            </div>
-                                        @endif
-
-                                        @if ($errors->any())
-                                            <div class="alert alert-danger">
-                                                <ul>
-                                                    @foreach ($errors->all() as $error)
-                                                        <li>{{ $error }}</li>
-                                                        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-                                                        <script>
-                                                            Swal.fire({
-                                                                icon: 'error',
-                                                                title: 'Error',
-                                                                text: "{{ $error }}",
-                                                            });
-                                                        </script>
-                                                    @endforeach
-                                                </ul>
-                                            </div>
-                                        @endif
-
-                                        <!-- Change Password Form -->
-                                        @csrf
-                                        @method('PUT')
-
-                                        <div class="form-group">
-                                            <label for="current_password">Current Password:</label>
-                                            <input type="password" name="current_password" id="current_password" class="form-control"
-                                                required>
-                                        </div>
-
-                                        <div class="form-group">
-                                            <label for="new_password">New Password:</label>
-                                            <input type="password" name="new_password" id="new_password" class="form-control" required>
-                                        </div>
-
-                                        <div class="form-group">
-                                            <label for="new_password_confirmation">Confirm New Password:</label>
-                                            <input type="password" name="new_password_confirmation" id="new_password_confirmation"
-                                                class="form-control" required>
-                                        </div>
-
-                                    </div>
-
-                                    <div class="modal-footer">
-                                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                                        <button type="submit" class="btn btn-primary">Save changes</button>
-                                    </div>
-                                </form>
-
-            </div>
-        </div>
-    </div>
 
                     <!-- DELETE ACCOUNT Modal -->
                     <div class="modal fade" id="deleteAccoutModal" tabindex="-1" role="dialog" aria-labelledby="deleteAccoutModalLabel"
@@ -348,308 +294,386 @@
                         </div>
                     </div>
 
-                @endif
-        @else
-            <p>User data not found.</p>
-        @endif
-</div>
-
-
-<!-- Followed Tags Section -->
-@if(auth()->id() == $user->user_id)
-<div class="container-box">
-    <h2>
-            Followed Tags
-            <span class="contextual-help" data-toggle="tooltip" title="Here are the tags you're currently following. Click on the plus to add more tags or to edit your choices.">
-            <i class="fas fa-info-circle"></i>
-        </span>
-    </h2>
-
-    @forelse ($user->followedTags as $tag)
-        <div class="tag-item">
-            <p class="tag-name"><strong>{{ $tag->full_name }}</strong> ({{ $tag->acronym }})</p>
-        </div>
-        <hr>
-    @empty
-        <p>You're not currently following any tags!</p>
-    @endforelse
-
-    <!-- Button to Add Tags -->
-    @if(auth()->id() == $user->user_id)
-        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addTagModal">
-            +
-        </button>
-    @endif
-</div>
-@endif
-
-<!-- Modal for Adding Tags -->
-<div class="modal fade" id="addTagModal" tabindex="-1" role="dialog" aria-labelledby="addTagModalTitle"
-    aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="addTagModalTitle">Add New Tags</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <form method="POST" action="{{ route('user.addTags', ['id' => $user->user_id]) }}">
-                @csrf
-                <div class="modal-body">
-                    <p>Select tags you want to follow:</p>
-                    <div class="form-group">
-                        @foreach ($tags as $tag)
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="tags[]" value="{{ $tag->tag_id }}"
-                                    id="tag{{ $tag->tag_id }}" {{ $user->followedTags->contains($tag) ? 'checked' : '' }}>
-                                <label class="form-check-label" for="tag{{ $tag->tag_id }}">
-                                    {{ $tag->full_name }} ({{ $tag->acronym }})
-                                </label>
-                            </div>
-                        @endforeach
-                    </div>
+                                @endif
+                        @else
+                            <p>User data not found.</p>
+                        @endif
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                    <button type="submit" class="btn btn-primary">Save</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
-@if(auth()->id() == $user->user_id)
-<div class="container-box">
-    <h2>
-            Followed Questions
-            <span class="contextual-help" data-toggle="tooltip" title="Here are your following questions. To follow a question, open it and click 'Follow Question'. To unfollow, open it and click 'Unfollow'. You'll be notified when new answers are added.">
-            <i class="fas fa-info-circle"></i>
-        </span>
-    </h2>
-
-    @forelse ($user->followedQuestions as $question)
-        <div class="question-item">
-            <!-- Título da Pergunta -->
-            <a href="{{ url('/questions/' . $question->question_id) }}" class="question-link">
-                <h3 class="question-title">{{ $question->title }}</h3>
-            </a>
-            <!-- Trecho do conteúdo da pergunta -->
-            <p class="question-snippet">
-                {{ Str::limit($question->content, 100) }}
-            </p>
-            <!-- Metadados da pergunta -->
-            <small class="question-meta">
-                Posted by 
-                <a href="{{ route('userProfile', $question->author->user_id) }}">
-                    {{ $question->author->first_name }} {{ $question->author->last_name }}
-                </a>
-                on {{ \Carbon\Carbon::parse($question->created_date)->format('M d, Y') }}
-            </small>
-        </div>
-        <hr>
-    @empty
-        <p>
-            @if(auth()->id() == $user->user_id)
-                You are not following any questions.
-            @else
-                {{ $user->first_name }} {{ $user->last_name }} is not following any questions.
-            @endif
-        </p>
-    @endforelse
-</div>
-@endif
-
-<!-- My Badges Section -->
-<div class="container-box">
-    <h2>
-        @if(auth()->id() == $user->user_id)
-            My Badges
-            <span class="contextual-help" data-toggle="tooltip" title="This section shows your accomplishments. Keep interacting within the app, posting, and you will achieve new badges!">
-                <i class="fas fa-info-circle"></i>
-            </span>
-        @else
-            {{ $user->first_name }} {{ $user->last_name }}'s Badges
-        @endif
-    </h2>
-
-    @if($user->badges->isNotEmpty())
-        <ul class="badge-list">
-            @foreach($user->badges as $badge)
-                <li class="badge-item">
-                    <i class="fas fa-award" style="color: gold;"></i>
-                    <strong>{{ $badge->name }}</strong>: {{ $badge->description }}
-                </li>
-            @endforeach
-        </ul>
-    @else
-        <p>
-            @if(auth()->id() == $user->user_id)
-                You have not earned any badges yet.
-            @else
-                {{ $user->first_name }} {{ $user->last_name }} has not earned any badges yet.
-            @endif
-        </p>
-    @endif
-</div>
-
-<!-- My Questions Section -->
-<div class="container-box">
-    <h2>
-        @if(auth()->id() == $user->user_id)
-            My Questions
-            <span class="contextual-help" data-toggle="tooltip" title="These are all your posted questions.">
-                <i class="fas fa-info-circle"></i>
-            </span>
-        @else
-            {{ $user->first_name }} {{ $user->last_name }}'s Questions
-        @endif
-    </h2>
-
-    @forelse ($user->questions as $question)
-        <div class="question-item">
-            <a href="{{ url('/questions/' . $question->question_id) }}" class="question-link">
-                <h3 class="question-title">{{ $question->title }}</h3>
-            </a>
-            <p class="question-snippet">
-                {{ $question->content ? Str::limit($question->content, 100) : 'No content available.' }}
-            </p>
-            <small class="question-meta">
-                Posted on {{ $question->created_date }}
-            </small>
-        </div>
-        <hr>
-    @empty
-        <p>You haven't posted any questions yet.</p>
-    @endforelse
-</div>
 
 
-
-
-<div class="container-box">
-    <h2>
-        @if(auth()->id() == $user->user_id)
-            My Answers
-            <span class="contextual-help" data-toggle="tooltip" title="These are all your answers.">
-                <i class="fas fa-info-circle"></i>
-            </span>
-        @else
-            {{ $user->first_name }} {{ $user->last_name }}'s Answers
-        @endif
-    </h2>
-    @forelse ($user->answers->reverse() as $answer)
-        <div class="answer-item">
-            <p class="answer-content">
-            @if(is_null($answer->getQuestionId()))
-                <span class="error-message">Reply's answer deleted</span>
-            @else
-                <a href="{{ url('/questions/' . $answer->getQuestionId()) }}" class="answer-link">
-                    {{ Str::limit($answer->content, 100) }}
-                </a>
-            @endif
-            </p>
-            <small class="answer-meta">
-                Posted by
-                {{ $answer->author->name }}
-                on
-                {{ $answer->created_date ? \Carbon\Carbon::parse($answer->created_date)->format('M d, Y') : 'Date not available' }}
-            </small>
-            @if((auth()->id() == $answer->author->user_id && !$answer->isVerified()) || (auth()->user()->isModerator() || auth()->user()->isAdmin()))
-                <button id="delete_button_id" data-answer-id="{{ $answer->answer_id }}" class="btn btn-danger delete-answer-btn">
-                    <i class="fas fa-trash"></i>
-                </button>
-            @endif
-        </div>
-        <hr>
-    @empty
-        <p id="empty-message" style="display:none;">You haven't posted any answers yet.</p>
-        <p>You haven't posted any answers yet.</p>
-    @endforelse
-</div>
-
-
-    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#deleteAccoutModal">
-        Delete Account
-    </button>
-@if((auth()->check() && (!auth()->user()->isVerified())) && auth()->id() == $user->user_id )
-    <button type="button" class="btn btn-primary {{ auth()->user()->isVerificationPending() ? 'pending' : '' }}"
-        data-toggle="modal" data-target="#verificationModal" {{ auth()->user()->isVerificationPending() ? 'disabled' : '' }}>
-
-        @if(auth()->user()->isVerificationPending())
-            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Pending Review
-        @else
-            Apply for Verification
-        @endif
-
-    </button>
-    <!-- User is verified, do not show the button -->
-@endif
-
-
-<!-- Modal for applying for verification -->
-<div class="modal fade" id="verificationModal" tabindex="-1" role="dialog" aria-labelledby="verificationModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="verificationModalLabel">Apply for Verification</h5>
-            </div>
-            <div class="modal-body">
-                <form action="{{ route('user.applyForVerification') }}" method="POST" enctype="multipart/form-data">
-                    @csrf
-                    <div class="form-group">
-                    <label for="degree">
-                        Degree:
-                        <span class="contextual-help" data-toggle="tooltip" title="Enter your degree, e.g., Bachelor of Science in Computer Science.">
+                <!-- Followed Tags Section -->
+                @if(auth()->id() == $user->user_id)
+                <div class="container-box">
+                    <h2>
+                            Followed Tags
+                            <span class="contextual-help" data-toggle="tooltip" title="Here are the tags you're currently following. Click on the plus to add more tags or to edit your choices.">
                             <i class="fas fa-info-circle"></i>
                         </span>
-                    </label>
-                        <input type="text" class="form-control" name="degree" id="degree"
-                            placeholder="e.g., Bachelor of Science in Computer Science" required>
-                    </div>
+                    </h2>
 
-                    <div class="form-group">
-                    <label for="school">
-                            School:
-                            <span class="contextual-help" data-toggle="tooltip" title="Enter the name of your school or institution, e.g., Porto University.">
+                    @forelse ($user->followedTags as $tag)
+                        <div class="tag-item">
+                            <p class="tag-name"><strong>{{ $tag->full_name }}</strong> ({{ $tag->acronym }})</p>
+                        </div>
+                        <hr>
+                    @empty
+                        <p>You're not currently following any tags!</p>
+                    @endforelse
+
+                    <!-- Button to Add Tags -->
+                    @if(auth()->id() == $user->user_id)
+                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addTagModal">
+                            +
+                        </button>
+                    @endif
+                </div>
+                @endif
+
+                <!-- Modal for Adding Tags -->
+                <div class="modal fade" id="addTagModal" tabindex="-1" role="dialog" aria-labelledby="addTagModalTitle"
+                    aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="addTagModalTitle">Add New Tags</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <form method="POST" action="{{ route('user.addTags', ['id' => $user->user_id]) }}">
+                                @csrf
+                                <div class="modal-body">
+                                    <p>Select tags you want to follow:</p>
+                                    <div class="form-group">
+                                        @foreach ($tags as $tag)
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="tags[]" value="{{ $tag->tag_id }}"
+                                                    id="tag{{ $tag->tag_id }}" {{ $user->followedTags->contains($tag) ? 'checked' : '' }}>
+                                                <label class="form-check-label" for="tag{{ $tag->tag_id }}">
+                                                    {{ $tag->full_name }} ({{ $tag->acronym }})
+                                                </label>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                    <button type="submit" class="btn btn-primary">Save</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                @if(auth()->id() == $user->user_id)
+                <div class="container-box">
+                    <h2>
+                            Followed Questions
+                            <span class="contextual-help" data-toggle="tooltip" title="Here are your following questions. To follow a question, open it and click 'Follow Question'. To unfollow, open it and click 'Unfollow'. You'll be notified when new answers are added.">
+                            <i class="fas fa-info-circle"></i>
+                        </span>
+                    </h2>
+
+                    @forelse ($user->followedQuestions as $question)
+                        <div class="question-item">
+                            <!-- Título da Pergunta -->
+                            <a href="{{ url('/questions/' . $question->question_id) }}" class="question-link">
+                                <h3 class="question-title">{{ $question->title }}</h3>
+                            </a>
+                            <!-- Trecho do conteúdo da pergunta -->
+                            <p class="question-snippet">
+                                {{ Str::limit($question->content, 100) }}
+                            </p>
+                            <!-- Metadados da pergunta -->
+                            <small class="question-meta">
+                                Posted by 
+                                <a href="{{ route('userProfile', $question->author->user_id) }}">
+                                    {{ $question->author->first_name }} {{ $question->author->last_name }}
+                                </a>
+                                on {{ \Carbon\Carbon::parse($question->created_date)->format('M d, Y') }}
+                            </small>
+                        </div>
+                        <hr>
+                    @empty
+                        <p>
+                            @if(auth()->id() == $user->user_id)
+                                You are not following any questions.
+                            @else
+                                {{ $user->first_name }} {{ $user->last_name }} is not following any questions.
+                            @endif
+                        </p>
+                    @endforelse
+                </div>
+                @endif
+
+                <!-- My Badges Section -->
+                <div class="container-box">
+                    <h2>
+                        @if(auth()->id() == $user->user_id)
+                            My Badges
+                            <span class="contextual-help" data-toggle="tooltip" title="This section shows your accomplishments. Keep interacting within the app, posting, and you will achieve new badges!">
                                 <i class="fas fa-info-circle"></i>
                             </span>
-                    </label>
-                        <input type="text" class="form-control" name="school" id="school"
-                            placeholder="e.g., Porto University" required>
-                    </div>
+                        @else
+                            {{ $user->first_name }} {{ $user->last_name }}'s Badges
+                        @endif
+                    </h2>
 
-                    <div class="form-group">
-                    <label for="id_picture">
-                            Upload ID (proof of teaching):
-                            <span class="contextual-help" data-toggle="tooltip" title="Upload a valid proof of teaching, such as a teaching card, university ID, or similar document.">
+                    @if($user->badges->isNotEmpty())
+                        <ul class="badge-list">
+                            @foreach($user->badges as $badge)
+                                <li class="badge-item">
+                                    <i class="fas fa-award" style="color: gold;"></i>
+                                    <strong>{{ $badge->name }}</strong>: {{ $badge->description }}
+                                </li>
+                            @endforeach
+                        </ul>
+                    @else
+                        <p>
+                            @if(auth()->id() == $user->user_id)
+                                You have not earned any badges yet.
+                            @else
+                                {{ $user->first_name }} {{ $user->last_name }} has not earned any badges yet.
+                            @endif
+                        </p>
+                    @endif
+                </div>
+
+                <!-- My Questions Section -->
+                <div class="container-box">
+                    <h2>
+                        @if(auth()->id() == $user->user_id)
+                            My Questions
+                            <span class="contextual-help" data-toggle="tooltip" title="These are all your posted questions.">
                                 <i class="fas fa-info-circle"></i>
                             </span>
-                    </label>
-                        <input type="file" class="form-control-file" name="id_picture" id="id_picture" required>
+                        @else
+                            {{ $user->first_name }} {{ $user->last_name }}'s Questions
+                        @endif
+                    </h2>
+
+                    @forelse ($user->questions as $question)
+                        <div class="question-item">
+                            <a href="{{ url('/questions/' . $question->question_id) }}" class="question-link">
+                                <h3 class="question-title">{{ $question->title }}</h3>
+                            </a>
+                            <p class="question-snippet">
+                                {{ $question->content ? Str::limit($question->content, 100) : 'No content available.' }}
+                            </p>
+                            <small class="question-meta">
+                                Posted on {{ $question->created_date }}
+                            </small>
+                        </div>
+                        <hr>
+                    @empty
+                        <p>You haven't posted any questions yet.</p>
+                    @endforelse
+                </div>
+
+
+
+
+                <div class="container-box">
+                    <h2>
+                        @if(auth()->id() == $user->user_id)
+                            My Answers
+                            <span class="contextual-help" data-toggle="tooltip" title="These are all your answers.">
+                                <i class="fas fa-info-circle"></i>
+                            </span>
+                        @else
+                            {{ $user->first_name }} {{ $user->last_name }}'s Answers
+                        @endif
+                    </h2>
+                    @forelse ($user->answers->reverse() as $answer)
+                        <div class="answer-item">
+                            <p class="answer-content">
+                            @if(is_null($answer->getQuestionId()))
+                                <span class="error-message">Reply's answer deleted</span>
+                            @else
+                                <a href="{{ url('/questions/' . $answer->getQuestionId()) }}" class="answer-link">
+                                    {{ Str::limit($answer->content, 100) }}
+                                </a>
+                            @endif
+                            </p>
+                            <small class="answer-meta">
+                                Posted by
+                                {{ $answer->author->name }}
+                                on
+                                {{ $answer->created_date ? \Carbon\Carbon::parse($answer->created_date)->format('M d, Y') : 'Date not available' }}
+                            </small>
+                            @if((auth()->id() == $answer->author->user_id && !$answer->isVerified()) || (auth()->user()->isModerator() || auth()->user()->isAdmin()))
+                                <button id="delete_button_id" data-answer-id="{{ $answer->answer_id }}" class="btn btn-danger delete-answer-btn">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            @endif
+                        </div>
+                        <hr>
+                    @empty
+                        <p id="empty-message" style="display:none;">You haven't posted any answers yet.</p>
+                        <p>You haven't posted any answers yet.</p>
+                    @endforelse
+                </div>
+
+
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#deleteAccoutModal">
+                        Delete Account
+                    </button>
+                @if((auth()->check() && (!auth()->user()->isVerified())) && auth()->id() == $user->user_id )
+                    <button type="button" class="btn btn-primary {{ auth()->user()->isVerificationPending() ? 'pending' : '' }}"
+                        data-toggle="modal" data-target="#verificationModal" {{ auth()->user()->isVerificationPending() ? 'disabled' : '' }}>
+
+                        @if(auth()->user()->isVerificationPending())
+                            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Pending Review
+                        @else
+                            Apply for Verification
+                        @endif
+
+                    </button>
+                    <!-- User is verified, do not show the button -->
+                @endif
+
+
+                <!-- Modal for applying for verification -->
+                <div class="modal fade" id="verificationModal" tabindex="-1" role="dialog" aria-labelledby="verificationModalLabel"
+                    aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="verificationModalLabel">Apply for Verification</h5>
+                            </div>
+                            <div class="modal-body">
+                                <form action="{{ route('user.applyForVerification') }}" method="POST" enctype="multipart/form-data">
+                                    @csrf
+                                    <div class="form-group">
+                                    <label for="degree">
+                                        Degree:
+                                        <span class="contextual-help" data-toggle="tooltip" title="Enter your degree, e.g., Bachelor of Science in Computer Science.">
+                                            <i class="fas fa-info-circle"></i>
+                                        </span>
+                                    </label>
+                                        <input type="text" class="form-control" name="degree" id="degree"
+                                            placeholder="e.g., Bachelor of Science in Computer Science" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                    <label for="school">
+                                            School:
+                                            <span class="contextual-help" data-toggle="tooltip" title="Enter the name of your school or institution, e.g., Porto University.">
+                                                <i class="fas fa-info-circle"></i>
+                                            </span>
+                                    </label>
+                                        <input type="text" class="form-control" name="school" id="school"
+                                            placeholder="e.g., Porto University" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                    <label for="id_picture">
+                                            Upload ID (proof of teaching):
+                                            <span class="contextual-help" data-toggle="tooltip" title="Upload a valid proof of teaching, such as a teaching card, university ID, or similar document.">
+                                                <i class="fas fa-info-circle"></i>
+                                            </span>
+                                    </label>
+                                        <input type="file" class="form-control-file" name="id_picture" id="id_picture" required>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-success mt-3">Submit Application</button>
+                                </form>
+                            </div>
+                        </div>
                     </div>
-
-                    <button type="submit" class="btn btn-success mt-3">Submit Application</button>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
+                </div>
 
 
 
-</div>
+                </div>
 
-<!-- Scripts Necessários -->
-<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    // Ativar tooltips
-    document.addEventListener('DOMContentLoaded', function () {
-        $('[data-toggle="tooltip"]').tooltip();
-    });
-</script>
+                <!-- Scripts Necessários -->
+                <script>
+                    document.addEventListener('DOMContentLoaded', () => {
+                        // Inicializar Tooltips
+                        const tooltips = document.querySelectorAll('[data-toggle="tooltip"]');
+                        tooltips.forEach(tooltip => {
+                            tooltip.addEventListener('mouseover', function () {
+                                const title = this.getAttribute('title');
+                                if (title) {
+                                    const tooltipElement = document.createElement('div');
+                                    tooltipElement.className = 'custom-tooltip';
+                                    tooltipElement.textContent = title;
+
+                                    document.body.appendChild(tooltipElement);
+
+                                    // Posicionar o tooltip
+                                    const rect = this.getBoundingClientRect();
+                                    tooltipElement.style.left = rect.left + window.scrollX + 'px';
+                                    tooltipElement.style.top = rect.top + window.scrollY - tooltipElement.offsetHeight - 5 + 'px';
+                                }
+                            });
+
+                            tooltip.addEventListener('mouseout', function () {
+                                document.querySelectorAll('.custom-tooltip').forEach(tooltipEl => tooltipEl.remove());
+                            });
+                        });
+
+                        // Inicializar Modais
+                        const openModalButtons = document.querySelectorAll('.open-modal, [data-toggle="modal"]');
+                        const closeModalButtons = document.querySelectorAll('[data-dismiss="modal"]');
+                        const modals = document.querySelectorAll('.modal');
+
+                        // Abrir Modal
+                        openModalButtons.forEach(button => {
+                            button.addEventListener('click', function () {
+                                const modalId = this.getAttribute('data-target') || this.getAttribute('data-modal-id');
+                                const modal = document.querySelector(modalId);
+                                if (modal) {
+                                    modal.style.display = 'block';
+                                    modal.setAttribute('aria-hidden', 'false'); 
+                                    modal.classList.add('show'); 
+                                    document.body.classList.add('modal-open'); // Remove scroll do fundo
+                                }
+                            });
+                        });
+
+                        // Fechar Modal
+                        closeModalButtons.forEach(button => {
+                            button.addEventListener('click', function () {
+                                const modal = this.closest('.modal');
+                                if (modal) {
+                                    modal.style.display = 'none';
+                                    modal.setAttribute('aria-hidden', 'true'); 
+                                    modal.classList.remove('show');
+                                    document.body.classList.remove('modal-open');
+                                }
+                            });
+                        });
+
+                        // Fechar Modal ao clicar fora
+                        window.addEventListener('click', event => {
+                            modals.forEach(modal => {
+                                if (event.target === modal) {
+                                    modal.style.display = 'none';
+                                    modal.setAttribute('aria-hidden', 'true');
+                                    modal.classList.remove('show');
+                                    document.body.classList.remove('modal-open');
+                                }
+                            });
+                        });
+                    });
+
+//
+                document.addEventListener('DOMContentLoaded', function () {
+                        @if ($errors->any())
+                            const modalId = '#editProfileModal'; // ID do modal que você deseja reabrir
+                            const modal = document.querySelector(modalId);
+                            if (modal) {
+                                modal.style.display = 'block';
+                                modal.setAttribute('aria-hidden', 'false');
+                                modal.classList.add('show');
+                                document.body.classList.add('modal-open');
+                            }
+                        @endif
+                    });
+        </script>
 
 
-@endsection
+
+    @endsection
