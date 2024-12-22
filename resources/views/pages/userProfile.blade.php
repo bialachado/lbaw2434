@@ -146,7 +146,6 @@
                                                 required>
                                                 @error('name')
                                                     <span class="error">{{ $message }}</span>
-                                                    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
                                                     <script>
                                                         Swal.fire({
                                                             icon: 'error',
@@ -212,7 +211,6 @@
                                                 required>
                                                 @error('email')
                                                     <span class="error">{{ $message }}</span>
-                                                    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
                                                     <script>
                                                         Swal.fire({
                                                             icon: 'error',
@@ -238,7 +236,6 @@
                                                 rows="4">{{ old('description', $user->description) }}</textarea>
                                                 @error('description')
                                                     <span class="error">{{ $message }}</span>
-                                                    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
                                                     <script>
                                                         Swal.fire({
                                                             icon: 'error',
