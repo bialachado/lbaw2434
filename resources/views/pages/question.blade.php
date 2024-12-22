@@ -5,10 +5,7 @@
 <head>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
 
-    <!-- Load jQuery (if you need it for other parts) -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-    <!-- Then load your custom script -->
+   
     <script src="{{ asset('js/confirm.js') }}"></script>
     <script src="{{ asset('js/followQuestion.js') }}"></script>
     <script src="{{ asset('js/voteQuestion.js') }}"></script>
@@ -72,17 +69,15 @@
     @auth
         <div class="vote-buttons mr-3">
             <!-- Upvote -->
-            <button class="btn btn-success btn-sm vote-btn" data-vote="1" data-question-id="{{ $question->question_id }}"
-                style="background-color: white; color: green;border-color: white;font-size: 1.4rem;background-color: #f9f9f9; border: none;">
+            <button class="btn btn-success vote-btn" data-vote="1" data-question-id="{{ $question->question_id }}">
                 <i class="fas fa-thumbs-up"></i> <span
                     id="upvotes-{{ $question->question_id }}">{{ $question->upvotesCount() }}</span>
             </button>
 
 
             <!-- Downvote -->
-            <button class="btn btn-danger btn-sm vote-btn" data-vote="0" data-question-id="{{ $question->question_id }}"
-                style="background-color: white; color: red;border-color: white;font-size: 1.4rem;background-color: #f9f9f9; border: none;">
-                <i class="fas fa-thumbs-down"></i> <span
+            <button class="btn btn-danger vote-btn" data-vote="0" data-question-id="{{ $question->question_id }}">
+            <i class="fas fa-thumbs-down"></i> <span
                     id="downvotes-{{ $question->question_id }}">{{ $question->downvotesCount() }}</span>
             </button>
         </div>
