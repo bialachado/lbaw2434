@@ -24,7 +24,6 @@ class VoteController extends Controller
 
     $question = Question::findOrFail($questionId);
 
-    // Check if the user has already voted on this question
     $existingVote = Vote::where('user_id', $user->user_id)
         ->whereHas('questions', function ($query) use ($questionId) {
             $query->where('vote_on_question.question_id', $questionId);
@@ -32,25 +31,24 @@ class VoteController extends Controller
         ->first();
 
     if ($existingVote) {
-        // Update the existing vote
+ 
         $existingVote->update(['vote_type' => $request->vote_type]);
 
         return response()->json(['message' => 'Vote successfully updated.'], 200);
     }
 
-    // Create a new vote if no existing vote
+
     $vote = Vote::create([
         'vote_type' => $request->vote_type,
         'user_id' => $user->user_id,
     ]);
 
-    // Link the vote to the question
     VoteOnQuestion::create([
         'vote_id' => $vote->vote_id,
         'question_id' => $question->question_id,
     ]);
 
-    // Notify the author if the voter is not the question author
+    
     if ($question->author_id != $user->user_id) {
         Notification::create([
             'user_id' => $question->author_id,
@@ -62,59 +60,84 @@ class VoteController extends Controller
         ]);
     }
 
-    return response()->json(['message' => 'Vote successfully created and linked to the question.'], 201);
+    $upvotes = $question->upvotesCount();
+    $downvotes = $question->downvotesCount();
+
+    return response()->json([
+        'status' => 'success',
+        'upvotes' => $upvotes,
+        'downvotes' => $downvotes,
+    ],201);
 }
 
 
-    public function createVoteAnswer(Request $request, $answerId)
-    {
+public function createVoteAnswer(Request $request, $answerId)
+{
+    $user = auth()->user();
 
-        $user = auth()->user();
+    $request->validate([
+        'vote_type' => 'required|boolean',
+    ]);
 
+    $answer = Answer::findOrFail($answerId);
 
+    // Check for an existing vote
+    $existingVote = Vote::where('user_id', $user->user_id)
+        ->whereHas('answers', function ($query) use ($answerId) {
+            $query->where('vote_on_answer.answer_id', $answerId);
+        })
+        ->first();
 
-        $request->validate([
-            'vote_type' => 'required|boolean',
-        ]);
+    if ($existingVote) {
+        // Update the existing vote
+        $existingVote->update(['vote_type' => $request->vote_type]);
 
-        $answer = Answer::findOrFail($answerId);
+        // Recalculate upvotes and downvotes
+        $upvotes = $answer->upvotesCount();
+        $downvotes = $answer->downvotesCount();
 
-
-        $existingVote = Vote::where('user_id', $user->user_id)
-            ->whereHas('answers', function ($query) use ($answerId) {
-                $query->where('vote_on_answer.answer_id', $answerId);
-            })->exists();
-
-        if ($existingVote) {
-            return response()->json(['message' => 'You have already voted on this answer.'], 400);
-        }
-
-        $vote = Vote::create([
-            'vote_type' => $request->vote_type,
-            'user_id' => $user->user_id,
-        ]);
-
-        VoteOnAnswer::create([
-            'vote_id' => $vote->vote_id,
-            'answer_id' => $answer->answer_id,
-        ]);
-
-        $author = $answer->author;
-
-        if ($answer->author_id != $user->user_id) {
-            Notification::create([
-                'user_id' => $author->user_id,
-                'answer_id' => $answer->answer_id,
-                'question_id' => $answer->getQuestionId(),
-                'responder_id' => $user->user_id,
-                'created_at' => now(),
-                'is_read' => false,
-                'message' => "Someone has voted on your answer",
-            ]);
-        }
-
-        return response()->json(['message' => 'Vote successfully created and linked to the answer.'], 201);
+        return response()->json([
+            'message' => 'Vote successfully updated.',
+            'upvotes' => $upvotes,
+            'downvotes' => $downvotes,
+        ], 200);
     }
+
+    // Create a new vote
+    $vote = Vote::create([
+        'vote_type' => $request->vote_type,
+        'user_id' => $user->user_id,
+    ]);
+
+    VoteOnAnswer::create([
+        'vote_id' => $vote->vote_id,
+        'answer_id' => $answer->answer_id,
+    ]);
+
+    // Notify the author if the voter is not the author
+    if ($answer->author_id != $user->user_id) {
+        Notification::create([
+            'user_id' => $answer->author_id,
+            'answer_id' => $answer->answer_id,
+            'question_id' => $answer->getQuestionId(),
+            'responder_id' => $user->user_id,
+            'created_at' => now(),
+            'is_read' => false,
+            'message' => "Someone has voted on your answer",
+        ]);
+    }
+
+    // Recalculate upvotes and downvotes
+    $upvotes = $answer->upvotesCount();
+    $downvotes = $answer->downvotesCount();
+
+    return response()->json([
+        'message' => 'Vote successfully created.',
+        'upvotes' => $upvotes,
+        'downvotes' => $downvotes,
+    ], 201);
+}
+
 
 
     public function voteOnQuestion(Request $request, $questionId)

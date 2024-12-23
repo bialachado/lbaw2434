@@ -8,6 +8,9 @@ document.addEventListener('DOMContentLoaded', function () {
             const questionId = button.dataset.questionId;
             const voteType = button.dataset.vote;
 
+            console.log('Question ID:', questionId);
+            console.log('Vote Type:', voteType);
+
             try {
                 const response = await fetch(`/questions/${questionId}/vote`, {
                     method: 'POST',
