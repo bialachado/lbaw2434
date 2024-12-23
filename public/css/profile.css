@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&display=swap');
+
+
 body {
     margin: 0;
     padding: 0;
@@ -31,6 +34,7 @@ body {
     padding: 20px;
 }
 
+
 .container-box h2 {
     margin-bottom: 15px;
     color: #2c3e50;
@@ -39,15 +43,18 @@ body {
     padding-bottom: 5px;
 }
 
+
 .container-box p {
     margin: 10px 0;
     color: #34495e;
     font-size: 1.1em;
 }
 
+
 .container-box strong {
     color: #2c3e50;
 }
+
 
 .container-box .btn-primary {
     margin-top: 10px;
@@ -66,11 +73,12 @@ body {
     background-color: #6a0000;
 }
 
+
+
 .profile-container {
     display: flex;
-    align-items: flex-start;
-    gap: 20px;
-    flex-wrap: wrap; 
+    align-items: flex-start; 
+    gap: 20px; 
 }
 
 .profile-pic {
@@ -78,7 +86,7 @@ body {
     width: 150px;
     height: 150px;
     text-align: center;
-    margin-bottom: 20px; 
+    justify-content: center;
 }
 
 .profile-pic img.actual-image {
@@ -87,16 +95,20 @@ body {
     border-radius: 50%;
     object-fit: cover;
     transition: opacity 0.3s ease;
-    margin-top: 13px;
-    border: 2px solid #ddd;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-top: 13px; 
+    border: 2px solid #ddd; 
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
 }
+
+
 
 
 #info-user {
-    flex-grow: 1;
+    flex-grow: 1; 
 }
 
+
+/* Responsividade */
 @media (max-width: 768px) {
     .user-profile-container {
         padding: 15px;
@@ -112,42 +124,6 @@ body {
 
     .container-box h2 {
         font-size: 1.5em;
-    }
-
-    .profile-container {
-        flex-direction: column;
-        align-items: center; 
-    }
-
-    .profile-pic {
-        width: 120px; 
-        height: 120px;
-    }
-
-    .container-box p {
-        font-size: 1em;
-    }
-
-    .container-box .btn-primary {
-        width: 100%; 
-        padding: 12px;
-        font-size: 1.1em; 
-    }
-}
-
-@media (max-width: 500px) {
- 
-    .profile-title {
-        font-size: 1.8em;
-    }
-
-    .profile-container {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .container-box .btn-primary {
-        font-size: 1em;
     }
 }
 
@@ -166,7 +142,6 @@ body {
     background-color: #5a6268;
 }
 
-
 .change-password-container {
     max-width: 600px;
     margin: 0 auto;
@@ -182,7 +157,6 @@ body {
     font-size: 2em;
     margin-bottom: 20px;
 }
-
 
 .form-group {
     margin-bottom: 15px;
@@ -218,7 +192,6 @@ body {
     background-color: #6b0000;
 }
 
-/* Alert */
 .alert {
     padding: 10px;
     border-radius: 5px;
@@ -237,7 +210,51 @@ body {
     border: 1px solid #f5c6cb;
 }
 
-/* Modal */
+.contextual-help {
+    display: inline-block;
+    margin-left: 8px;
+    cursor: pointer;
+}
+
+.contextual-help i {
+    color: #007bff;
+    font-size: 16px;
+}
+
+.contextual-help i:hover {
+    color: #0056b3;
+}
+
+#delete_button_id
+{
+    float: right; 
+    margin-left: 10px; 
+    margin-top: -20px;
+    background-color: #8C0000;
+    
+}
+
+#delete_button_id:hover
+{
+   background-color: red;
+}
+
+.answer-item {
+    opacity: 1;
+    transition: opacity 0.5s ease-out; 
+}
+
+.custom-tooltip {
+    position: absolute;
+    background-color: #333;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    z-index: 1000;
+    white-space: nowrap;
+}
+
 .modal {
     display: none;
     position: fixed;
@@ -247,7 +264,7 @@ body {
     height: 100%;
     z-index: 1050;
     overflow: auto;
-    backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px); 
     background-color: rgba(0, 0, 0, 0.5);
 }
 
@@ -257,7 +274,7 @@ body {
 }
 
 .modal-content {
-    background-color: #ffffff;
+    background-color: #ffffff; 
     margin: 10% auto;
     padding: 20px;
     border-radius: 8px;
@@ -266,15 +283,14 @@ body {
     z-index: 1060;
 }
 
-.modal-header,
-.modal-footer {
-    background-color: #ffffff;
+.modal-header, .modal-footer {
+    background-color: #ffffff; 
     border-bottom: 1px solid #ccc;
     border-top: 1px solid #ccc;
 }
 
 .modal-open {
-    overflow: hidden;
+    overflow: hidden; 
 }
 
 @keyframes fadeIn {
@@ -288,6 +304,6 @@ body {
 
 .text-danger {
     color: red;
-    font-size: 1.8rem;
-    margin-top: 0.25rem;
+    font-size: 1.8rem; 
+    margin-top: 0.25rem; 
 }

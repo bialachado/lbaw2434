@@ -155,10 +155,10 @@ Route::middleware('auth')->group(function () {
 // Vote Routes
 Route::middleware('auth')->group(function () {
     // Votos em Answers
-    Route::post('/answers/{id}/vote', [VoteController::class, 'voteOnAnswer'])->name('answers.vote');
+    Route::post('/answers/{id}/vote', [VoteController::class, 'createVoteAnswer'])->name('answers.vote');
 
     // Votos em Questions
-    Route::post('/questions/{id}/vote', [QuestionController::class, 'vote'])->name('questions.vote');
+    Route::post('/questions/{id}/vote', [VoteController::class, 'createVoteQuestion'])->name('questions.vote');
 });
 
 
